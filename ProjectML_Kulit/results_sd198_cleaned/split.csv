@@ -1,0 +1,763 @@
+path,kelas,label_asli,filename,y,ok,split
+ProjectML_Kulit/images_sd198/jamur (tinea)/037174VB.jpg,jamur (tinea),Tinea_Corporis,037174VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037207VB.jpg,jamur (tinea),Tinea_Corporis,037207VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037208VB.jpg,jamur (tinea),Tinea_Corporis,037208VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037213HB.jpg,jamur (tinea),Tinea_Corporis,037213HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/037215HB.jpg,jamur (tinea),Tinea_Corporis,037215HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037256VB.jpg,jamur (tinea),Tinea_Corporis,037256VB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/037277VB.jpg,jamur (tinea),Tinea_Corporis,037277VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037419HB.jpg,jamur (tinea),Tinea_Corporis,037419HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/037420HB.jpg,jamur (tinea),Tinea_Corporis,037420HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037476VB.jpg,jamur (tinea),Tinea_Corporis,037476VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037514VB.jpg,jamur (tinea),Tinea_Corporis,037514VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037519HB.jpg,jamur (tinea),Tinea_Corporis,037519HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037538HB.jpg,jamur (tinea),Tinea_Corporis,037538HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/037557HB.jpg,jamur (tinea),Tinea_Corporis,037557HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037559HB.jpg,jamur (tinea),Tinea_Corporis,037559HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037579HB.jpg,jamur (tinea),Tinea_Corporis,037579HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037614HB.jpg,jamur (tinea),Tinea_Corporis,037614HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/037616HB.jpg,jamur (tinea),Tinea_Corporis,037616HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/037641HB.jpg,jamur (tinea),Tinea_Corporis,037641HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037657HB.jpg,jamur (tinea),Tinea_Corporis,037657HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/037660HB.jpg,jamur (tinea),Tinea_Corporis,037660HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037746VB.jpg,jamur (tinea),Tinea_Corporis,037746VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037752VB.jpg,jamur (tinea),Tinea_Corporis,037752VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037754HB.jpg,jamur (tinea),Tinea_Corporis,037754HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/037759VB.jpg,jamur (tinea),Tinea_Corporis,037759VB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/037789HB.jpg,jamur (tinea),Tinea_Corporis,037789HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/037791VB.jpg,jamur (tinea),Tinea_Corporis,037791VB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/037796HB.jpg,jamur (tinea),Tinea_Corporis,037796HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037819HB.jpg,jamur (tinea),Tinea_Corporis,037819HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037872VB.jpg,jamur (tinea),Tinea_Corporis,037872VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037877HB.jpg,jamur (tinea),Tinea_Corporis,037877HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037878HB.jpg,jamur (tinea),Tinea_Corporis,037878HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/037879HB.jpg,jamur (tinea),Tinea_Corporis,037879HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037881HB.jpg,jamur (tinea),Tinea_Corporis,037881HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037883HB.jpg,jamur (tinea),Tinea_Corporis,037883HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/037894HB.jpg,jamur (tinea),Tinea_Corporis,037894HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/037895HB.jpg,jamur (tinea),Tinea_Corporis,037895HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/037915VB.jpg,jamur (tinea),Tinea_Corporis,037915VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037916VB.jpg,jamur (tinea),Tinea_Corporis,037916VB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/037940HB.jpg,jamur (tinea),Tinea_Corporis,037940HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037959VB.jpg,jamur (tinea),Tinea_Corporis,037959VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037997VB.jpg,jamur (tinea),Tinea_Corporis,037997VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037998VB.jpg,jamur (tinea),Tinea_Corporis,037998VB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/038007HB.jpg,jamur (tinea),Tinea_Corporis,038007HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038008HB.jpg,jamur (tinea),Tinea_Corporis,038008HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038081HB.jpg,jamur (tinea),Tinea_Corporis,038081HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/038083HB.jpg,jamur (tinea),Tinea_Corporis,038083HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038087HB.jpg,jamur (tinea),Tinea_Corporis,038087HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038127HB.jpg,jamur (tinea),Tinea_Corporis,038127HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/038130HB.jpg,jamur (tinea),Tinea_Corporis,038130HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/038139VB.jpg,jamur (tinea),Tinea_Corporis,038139VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038140HB.jpg,jamur (tinea),Tinea_Corporis,038140HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/045096VB.jpg,jamur (tinea),Tinea_Corporis,045096VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/045207VB.jpg,jamur (tinea),Tinea_Corporis,045207VB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/045209HB.jpg,jamur (tinea),Tinea_Corporis,045209HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/045210HB.jpg,jamur (tinea),Tinea_Corporis,045210HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/045212HB.jpg,jamur (tinea),Tinea_Corporis,045212HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/10370-DSC02905.jpg,jamur (tinea),Tinea_Corporis,10370-DSC02905.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/10370-DSC02906.jpg,jamur (tinea),Tinea_Corporis,10370-DSC02906.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/10410-DSC02882.jpg,jamur (tinea),Tinea_Corporis,10410-DSC02882.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/037700VB.jpg,jamur (tinea),Tinea_Cruris,037700VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037761HB.jpg,jamur (tinea),Tinea_Cruris,037761HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037762HB.jpg,jamur (tinea),Tinea_Cruris,037762HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038143HB.jpg,jamur (tinea),Tinea_Cruris,038143HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038168HB.jpg,jamur (tinea),Tinea_Cruris,038168HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/038169HB.jpg,jamur (tinea),Tinea_Cruris,038169HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038170HB.jpg,jamur (tinea),Tinea_Cruris,038170HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/038171HB.jpg,jamur (tinea),Tinea_Cruris,038171HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038172HB.jpg,jamur (tinea),Tinea_Cruris,038172HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038176HB.jpg,jamur (tinea),Tinea_Cruris,038176HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038178HB.jpg,jamur (tinea),Tinea_Cruris,038178HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038182VB.jpg,jamur (tinea),Tinea_Cruris,038182VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038184VB.jpg,jamur (tinea),Tinea_Cruris,038184VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038188VB.jpg,jamur (tinea),Tinea_Cruris,038188VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038192VB.jpg,jamur (tinea),Tinea_Cruris,038192VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038196HB.jpg,jamur (tinea),Tinea_Cruris,038196HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038198HB.jpg,jamur (tinea),Tinea_Cruris,038198HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038201HB.jpg,jamur (tinea),Tinea_Cruris,038201HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038202HB.jpg,jamur (tinea),Tinea_Cruris,038202HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038207HB.jpg,jamur (tinea),Tinea_Cruris,038207HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038208HB.jpg,jamur (tinea),Tinea_Cruris,038208HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038210HB.jpg,jamur (tinea),Tinea_Cruris,038210HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038213HB.jpg,jamur (tinea),Tinea_Cruris,038213HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038225VB.jpg,jamur (tinea),Tinea_Cruris,038225VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038227VB.jpg,jamur (tinea),Tinea_Cruris,038227VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038246HB.jpg,jamur (tinea),Tinea_Cruris,038246HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/038248HB.jpg,jamur (tinea),Tinea_Cruris,038248HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038249HB.jpg,jamur (tinea),Tinea_Cruris,038249HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038259HB.jpg,jamur (tinea),Tinea_Cruris,038259HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/10168-DSC00624.jpg,jamur (tinea),Tinea_Cruris,10168-DSC00624.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037141HB.jpg,jamur (tinea),Tinea_Faciale,037141HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037146HB.jpg,jamur (tinea),Tinea_Faciale,037146HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/037149HB.jpg,jamur (tinea),Tinea_Faciale,037149HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/037153HB.jpg,jamur (tinea),Tinea_Faciale,037153HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037154HB.jpg,jamur (tinea),Tinea_Faciale,037154HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/037159HB.jpg,jamur (tinea),Tinea_Faciale,037159HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037293VB.jpg,jamur (tinea),Tinea_Faciale,037293VB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/037346HB.jpg,jamur (tinea),Tinea_Faciale,037346HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/037351HB.jpg,jamur (tinea),Tinea_Faciale,037351HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/037353VB.jpg,jamur (tinea),Tinea_Faciale,037353VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037367VB.jpg,jamur (tinea),Tinea_Faciale,037367VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037369VB.jpg,jamur (tinea),Tinea_Faciale,037369VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037380VB.jpg,jamur (tinea),Tinea_Faciale,037380VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037381VB.jpg,jamur (tinea),Tinea_Faciale,037381VB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/037383VB.jpg,jamur (tinea),Tinea_Faciale,037383VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037432VB.jpg,jamur (tinea),Tinea_Faciale,037432VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037436VB.jpg,jamur (tinea),Tinea_Faciale,037436VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037509VB.jpg,jamur (tinea),Tinea_Faciale,037509VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037510VB.jpg,jamur (tinea),Tinea_Faciale,037510VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037635VB.jpg,jamur (tinea),Tinea_Faciale,037635VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037679VB.jpg,jamur (tinea),Tinea_Faciale,037679VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037705HB.jpg,jamur (tinea),Tinea_Faciale,037705HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037871HB.jpg,jamur (tinea),Tinea_Faciale,037871HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037874VB.jpg,jamur (tinea),Tinea_Faciale,037874VB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/037876VB.jpg,jamur (tinea),Tinea_Faciale,037876VB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/038095VB.jpg,jamur (tinea),Tinea_Faciale,038095VB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/038542VB.jpg,jamur (tinea),Tinea_Faciale,038542VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038546VB.jpg,jamur (tinea),Tinea_Faciale,038546VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038574VB.jpg,jamur (tinea),Tinea_Faciale,038574VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038575VB.jpg,jamur (tinea),Tinea_Faciale,038575VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038581HB.jpg,jamur (tinea),Tinea_Faciale,038581HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038582HB.jpg,jamur (tinea),Tinea_Faciale,038582HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038585VB.jpg,jamur (tinea),Tinea_Faciale,038585VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038586VB.jpg,jamur (tinea),Tinea_Faciale,038586VB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/038590VB.jpg,jamur (tinea),Tinea_Faciale,038590VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038592HB.jpg,jamur (tinea),Tinea_Faciale,038592HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038593VB.jpg,jamur (tinea),Tinea_Faciale,038593VB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/038594VB.jpg,jamur (tinea),Tinea_Faciale,038594VB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/038595VB.jpg,jamur (tinea),Tinea_Faciale,038595VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038596HB.jpg,jamur (tinea),Tinea_Faciale,038596HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/038597HB.jpg,jamur (tinea),Tinea_Faciale,038597HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038598VB.jpg,jamur (tinea),Tinea_Faciale,038598VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038599VB.jpg,jamur (tinea),Tinea_Faciale,038599VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038601HB.jpg,jamur (tinea),Tinea_Faciale,038601HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038604HB.jpg,jamur (tinea),Tinea_Faciale,038604HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/038605HB.jpg,jamur (tinea),Tinea_Faciale,038605HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038609VB.jpg,jamur (tinea),Tinea_Faciale,038609VB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/038611VB.jpg,jamur (tinea),Tinea_Faciale,038611VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038612VB.jpg,jamur (tinea),Tinea_Faciale,038612VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038617HB.jpg,jamur (tinea),Tinea_Faciale,038617HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038618HB.jpg,jamur (tinea),Tinea_Faciale,038618HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038620VB.jpg,jamur (tinea),Tinea_Faciale,038620VB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/038647HB.jpg,jamur (tinea),Tinea_Faciale,038647HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/038648HB.jpg,jamur (tinea),Tinea_Faciale,038648HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/10203-1.jpg,jamur (tinea),Tinea_Faciale,10203-1.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/10203-DSC00878.jpg,jamur (tinea),Tinea_Faciale,10203-DSC00878.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/10424-DSC01855.jpg,jamur (tinea),Tinea_Faciale,10424-DSC01855.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/10522-DSC02270.jpg,jamur (tinea),Tinea_Faciale,10522-DSC02270.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/10522-DSC02271.jpg,jamur (tinea),Tinea_Faciale,10522-DSC02271.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/10522-DSC02272.jpg,jamur (tinea),Tinea_Faciale,10522-DSC02272.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036811HB.jpg,jamur (tinea),Tinea_Manus,036811HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/036873HB.jpg,jamur (tinea),Tinea_Manus,036873HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/036874HB.jpg,jamur (tinea),Tinea_Manus,036874HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/036891HB.jpg,jamur (tinea),Tinea_Manus,036891HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036892HB.jpg,jamur (tinea),Tinea_Manus,036892HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/036896VB.jpg,jamur (tinea),Tinea_Manus,036896VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036908HB.jpg,jamur (tinea),Tinea_Manus,036908HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036953HB.jpg,jamur (tinea),Tinea_Manus,036953HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/036956HB.jpg,jamur (tinea),Tinea_Manus,036956HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036957HB.jpg,jamur (tinea),Tinea_Manus,036957HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/036978HB.jpg,jamur (tinea),Tinea_Manus,036978HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/036979HB.jpg,jamur (tinea),Tinea_Manus,036979HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037011HB.jpg,jamur (tinea),Tinea_Manus,037011HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037012HB.jpg,jamur (tinea),Tinea_Manus,037012HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037013HB.jpg,jamur (tinea),Tinea_Manus,037013HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037015HB.jpg,jamur (tinea),Tinea_Manus,037015HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037033VB.jpg,jamur (tinea),Tinea_Manus,037033VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037034HB.jpg,jamur (tinea),Tinea_Manus,037034HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037036HB.jpg,jamur (tinea),Tinea_Manus,037036HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037063HB.jpg,jamur (tinea),Tinea_Manus,037063HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/037066HB.jpg,jamur (tinea),Tinea_Manus,037066HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037067HB.jpg,jamur (tinea),Tinea_Manus,037067HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/037069VB.jpg,jamur (tinea),Tinea_Manus,037069VB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/037071VB.jpg,jamur (tinea),Tinea_Manus,037071VB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/037072VB.jpg,jamur (tinea),Tinea_Manus,037072VB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/037076HB.jpg,jamur (tinea),Tinea_Manus,037076HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/037077HB.jpg,jamur (tinea),Tinea_Manus,037077HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037078HB.jpg,jamur (tinea),Tinea_Manus,037078HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037079HB.jpg,jamur (tinea),Tinea_Manus,037079HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037080HB.jpg,jamur (tinea),Tinea_Manus,037080HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037081HB.jpg,jamur (tinea),Tinea_Manus,037081HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/037082HB.jpg,jamur (tinea),Tinea_Manus,037082HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037086HB.jpg,jamur (tinea),Tinea_Manus,037086HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037090HB.jpg,jamur (tinea),Tinea_Manus,037090HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037091HB.jpg,jamur (tinea),Tinea_Manus,037091HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037092HB.jpg,jamur (tinea),Tinea_Manus,037092HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037093HB.jpg,jamur (tinea),Tinea_Manus,037093HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037095HB.jpg,jamur (tinea),Tinea_Manus,037095HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/037096HB.jpg,jamur (tinea),Tinea_Manus,037096HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037099HB.jpg,jamur (tinea),Tinea_Manus,037099HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037102HB.jpg,jamur (tinea),Tinea_Manus,037102HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/037103VB.jpg,jamur (tinea),Tinea_Manus,037103VB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/037105HB.jpg,jamur (tinea),Tinea_Manus,037105HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037111HB.jpg,jamur (tinea),Tinea_Manus,037111HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/037118HB.jpg,jamur (tinea),Tinea_Manus,037118HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037121HB.jpg,jamur (tinea),Tinea_Manus,037121HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037124HB.jpg,jamur (tinea),Tinea_Manus,037124HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037128HB.jpg,jamur (tinea),Tinea_Manus,037128HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037139VB.jpg,jamur (tinea),Tinea_Manus,037139VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037140VB.jpg,jamur (tinea),Tinea_Manus,037140VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037144HB.jpg,jamur (tinea),Tinea_Manus,037144HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037152HB.jpg,jamur (tinea),Tinea_Manus,037152HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037156HB.jpg,jamur (tinea),Tinea_Manus,037156HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037257VB.jpg,jamur (tinea),Tinea_Manus,037257VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037258VB.jpg,jamur (tinea),Tinea_Manus,037258VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037272HB.jpg,jamur (tinea),Tinea_Manus,037272HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037273HB.jpg,jamur (tinea),Tinea_Manus,037273HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037274HB.jpg,jamur (tinea),Tinea_Manus,037274HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037275HB.jpg,jamur (tinea),Tinea_Manus,037275HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/10411-DSC02881.jpg,jamur (tinea),Tinea_Manus,10411-DSC02881.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036229VB.jpg,jamur (tinea),Tinea_Pedis,036229VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036308HB.jpg,jamur (tinea),Tinea_Pedis,036308HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036311VB.jpg,jamur (tinea),Tinea_Pedis,036311VB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/036312VB.jpg,jamur (tinea),Tinea_Pedis,036312VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036317VB.jpg,jamur (tinea),Tinea_Pedis,036317VB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/036318HB.jpg,jamur (tinea),Tinea_Pedis,036318HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036349HB.jpg,jamur (tinea),Tinea_Pedis,036349HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036386HB.jpg,jamur (tinea),Tinea_Pedis,036386HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036498VB.jpg,jamur (tinea),Tinea_Pedis,036498VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036587HB.jpg,jamur (tinea),Tinea_Pedis,036587HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/036628HB.jpg,jamur (tinea),Tinea_Pedis,036628HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036646HB.jpg,jamur (tinea),Tinea_Pedis,036646HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036657HB.jpg,jamur (tinea),Tinea_Pedis,036657HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/036673HB.jpg,jamur (tinea),Tinea_Pedis,036673HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036675HB.jpg,jamur (tinea),Tinea_Pedis,036675HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/036685VB.jpg,jamur (tinea),Tinea_Pedis,036685VB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/036690VB.jpg,jamur (tinea),Tinea_Pedis,036690VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036704HB.jpg,jamur (tinea),Tinea_Pedis,036704HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036715HB.jpg,jamur (tinea),Tinea_Pedis,036715HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/036719HB.jpg,jamur (tinea),Tinea_Pedis,036719HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036720HB.jpg,jamur (tinea),Tinea_Pedis,036720HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036736HB.jpg,jamur (tinea),Tinea_Pedis,036736HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036761HB.jpg,jamur (tinea),Tinea_Pedis,036761HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/036773HB.jpg,jamur (tinea),Tinea_Pedis,036773HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036777HB.jpg,jamur (tinea),Tinea_Pedis,036777HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036779HB.jpg,jamur (tinea),Tinea_Pedis,036779HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036780HB.jpg,jamur (tinea),Tinea_Pedis,036780HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/036796VB.jpg,jamur (tinea),Tinea_Pedis,036796VB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/036812HB.jpg,jamur (tinea),Tinea_Pedis,036812HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036842HB.jpg,jamur (tinea),Tinea_Pedis,036842HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036845HB.jpg,jamur (tinea),Tinea_Pedis,036845HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/036849HB.jpg,jamur (tinea),Tinea_Pedis,036849HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036885HB.jpg,jamur (tinea),Tinea_Pedis,036885HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036897HB.jpg,jamur (tinea),Tinea_Pedis,036897HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036898VB.jpg,jamur (tinea),Tinea_Pedis,036898VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036910HB.jpg,jamur (tinea),Tinea_Pedis,036910HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/036911HB.jpg,jamur (tinea),Tinea_Pedis,036911HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036919HB.jpg,jamur (tinea),Tinea_Pedis,036919HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036920HB.jpg,jamur (tinea),Tinea_Pedis,036920HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036935HB.jpg,jamur (tinea),Tinea_Pedis,036935HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036938HB.jpg,jamur (tinea),Tinea_Pedis,036938HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036940HB.jpg,jamur (tinea),Tinea_Pedis,036940HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/036947HB.jpg,jamur (tinea),Tinea_Pedis,036947HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036949HB.jpg,jamur (tinea),Tinea_Pedis,036949HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036959HB.jpg,jamur (tinea),Tinea_Pedis,036959HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036967HB.jpg,jamur (tinea),Tinea_Pedis,036967HB.jpg,2,True,test
+ProjectML_Kulit/images_sd198/jamur (tinea)/036968HB.jpg,jamur (tinea),Tinea_Pedis,036968HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036969HB.jpg,jamur (tinea),Tinea_Pedis,036969HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/036970HB.jpg,jamur (tinea),Tinea_Pedis,036970HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036971HB.jpg,jamur (tinea),Tinea_Pedis,036971HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036975HB.jpg,jamur (tinea),Tinea_Pedis,036975HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036991HB.jpg,jamur (tinea),Tinea_Pedis,036991HB.jpg,2,True,val
+ProjectML_Kulit/images_sd198/jamur (tinea)/036992HB.jpg,jamur (tinea),Tinea_Pedis,036992HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036993HB.jpg,jamur (tinea),Tinea_Pedis,036993HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/036997HB.jpg,jamur (tinea),Tinea_Pedis,036997HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037109HB.jpg,jamur (tinea),Tinea_Pedis,037109HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037489VB.jpg,jamur (tinea),Tinea_Pedis,037489VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037493VB.jpg,jamur (tinea),Tinea_Pedis,037493VB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/037832HB.jpg,jamur (tinea),Tinea_Pedis,037832HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/jamur (tinea)/038131HB.jpg,jamur (tinea),Tinea_Pedis,038131HB.jpg,2,True,train
+ProjectML_Kulit/images_sd198/eksim/040021HB.jpg,eksim,Acute_Eczema,040021HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040022HB.jpg,eksim,Acute_Eczema,040022HB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/040023VB.jpg,eksim,Acute_Eczema,040023VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040024HB.jpg,eksim,Acute_Eczema,040024HB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/040028VB.jpg,eksim,Acute_Eczema,040028VB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/040029VB.jpg,eksim,Acute_Eczema,040029VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040030VB.jpg,eksim,Acute_Eczema,040030VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040037HB.jpg,eksim,Acute_Eczema,040037HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040038VB.jpg,eksim,Acute_Eczema,040038VB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/040039VB.jpg,eksim,Acute_Eczema,040039VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040040VB.jpg,eksim,Acute_Eczema,040040VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040041VB.jpg,eksim,Acute_Eczema,040041VB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/040042VB.jpg,eksim,Acute_Eczema,040042VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040105VB.jpg,eksim,Acute_Eczema,040105VB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/029843VB.jpg,eksim,Dry_Skin_Eczema,029843VB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/029863VB.jpg,eksim,Dry_Skin_Eczema,029863VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029868VB.jpg,eksim,Dry_Skin_Eczema,029868VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029892VB.jpg,eksim,Dry_Skin_Eczema,029892VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029895VB.jpg,eksim,Dry_Skin_Eczema,029895VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029896VB.jpg,eksim,Dry_Skin_Eczema,029896VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029897HB.jpg,eksim,Dry_Skin_Eczema,029897HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029898VB.jpg,eksim,Dry_Skin_Eczema,029898VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029900VB.jpg,eksim,Dry_Skin_Eczema,029900VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029921VB.jpg,eksim,Dry_Skin_Eczema,029921VB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/029922VB.jpg,eksim,Dry_Skin_Eczema,029922VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029925VB.jpg,eksim,Dry_Skin_Eczema,029925VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029926VB.jpg,eksim,Dry_Skin_Eczema,029926VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029927VB.jpg,eksim,Dry_Skin_Eczema,029927VB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/029928VB.jpg,eksim,Dry_Skin_Eczema,029928VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029929VB.jpg,eksim,Dry_Skin_Eczema,029929VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029935VB.jpg,eksim,Dry_Skin_Eczema,029935VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029936VB.jpg,eksim,Dry_Skin_Eczema,029936VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029937VB.jpg,eksim,Dry_Skin_Eczema,029937VB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/029939VB.jpg,eksim,Dry_Skin_Eczema,029939VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029940VB.jpg,eksim,Dry_Skin_Eczema,029940VB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/029946HB.jpg,eksim,Dry_Skin_Eczema,029946HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029948VB.jpg,eksim,Dry_Skin_Eczema,029948VB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/029959HB.jpg,eksim,Dry_Skin_Eczema,029959HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029960VB.jpg,eksim,Dry_Skin_Eczema,029960VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029961VB.jpg,eksim,Dry_Skin_Eczema,029961VB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/029962HB.jpg,eksim,Dry_Skin_Eczema,029962HB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/029966VB.jpg,eksim,Dry_Skin_Eczema,029966VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029981VB.jpg,eksim,Dry_Skin_Eczema,029981VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029984VB.jpg,eksim,Dry_Skin_Eczema,029984VB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/030001VB.jpg,eksim,Dry_Skin_Eczema,030001VB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/030002VB.jpg,eksim,Dry_Skin_Eczema,030002VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/030003VB.jpg,eksim,Dry_Skin_Eczema,030003VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/030004HB.jpg,eksim,Dry_Skin_Eczema,030004HB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/030005HB.jpg,eksim,Dry_Skin_Eczema,030005HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/030006VB.jpg,eksim,Dry_Skin_Eczema,030006VB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/030007HB.jpg,eksim,Dry_Skin_Eczema,030007HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/030009HB.jpg,eksim,Dry_Skin_Eczema,030009HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/030010HB.jpg,eksim,Dry_Skin_Eczema,030010HB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/030011HB.jpg,eksim,Dry_Skin_Eczema,030011HB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/030012HB.jpg,eksim,Dry_Skin_Eczema,030012HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/030013HB.jpg,eksim,Dry_Skin_Eczema,030013HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/030014HB.jpg,eksim,Dry_Skin_Eczema,030014HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/030015HB.jpg,eksim,Dry_Skin_Eczema,030015HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/030016VB.jpg,eksim,Dry_Skin_Eczema,030016VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/030017HB.jpg,eksim,Dry_Skin_Eczema,030017HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/030020VB.jpg,eksim,Dry_Skin_Eczema,030020VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/030061HB.jpg,eksim,Dry_Skin_Eczema,030061HB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/030064VB.jpg,eksim,Dry_Skin_Eczema,030064VB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/030067HB.jpg,eksim,Dry_Skin_Eczema,030067HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/030068VB.jpg,eksim,Dry_Skin_Eczema,030068VB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/030364HB.jpg,eksim,Dry_Skin_Eczema,030364HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/030714VB.jpg,eksim,Dry_Skin_Eczema,030714VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029175HB.jpg,eksim,Dyshidrosiform_Eczema,029175HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029193HB.jpg,eksim,Dyshidrosiform_Eczema,029193HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029200VB.jpg,eksim,Dyshidrosiform_Eczema,029200VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029206HB.jpg,eksim,Dyshidrosiform_Eczema,029206HB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/029212VB.jpg,eksim,Dyshidrosiform_Eczema,029212VB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/029213HB.jpg,eksim,Dyshidrosiform_Eczema,029213HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029215HB.jpg,eksim,Dyshidrosiform_Eczema,029215HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029221HB.jpg,eksim,Dyshidrosiform_Eczema,029221HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029226HB.jpg,eksim,Dyshidrosiform_Eczema,029226HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029229HB.jpg,eksim,Dyshidrosiform_Eczema,029229HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029232HB.jpg,eksim,Dyshidrosiform_Eczema,029232HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029241HB.jpg,eksim,Dyshidrosiform_Eczema,029241HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029246HB.jpg,eksim,Dyshidrosiform_Eczema,029246HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029260HB.jpg,eksim,Dyshidrosiform_Eczema,029260HB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/029262HB.jpg,eksim,Dyshidrosiform_Eczema,029262HB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/029269HB.jpg,eksim,Dyshidrosiform_Eczema,029269HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029272HB.jpg,eksim,Dyshidrosiform_Eczema,029272HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029282HB.jpg,eksim,Dyshidrosiform_Eczema,029282HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029298HB.jpg,eksim,Dyshidrosiform_Eczema,029298HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029299HB.jpg,eksim,Dyshidrosiform_Eczema,029299HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029301HB.jpg,eksim,Dyshidrosiform_Eczema,029301HB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/029302HB.jpg,eksim,Dyshidrosiform_Eczema,029302HB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/029303HB.jpg,eksim,Dyshidrosiform_Eczema,029303HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029304HB.jpg,eksim,Dyshidrosiform_Eczema,029304HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029313HB.jpg,eksim,Dyshidrosiform_Eczema,029313HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029317HB.jpg,eksim,Dyshidrosiform_Eczema,029317HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029318HB.jpg,eksim,Dyshidrosiform_Eczema,029318HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029319VB.jpg,eksim,Dyshidrosiform_Eczema,029319VB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/029321HB.jpg,eksim,Dyshidrosiform_Eczema,029321HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029324HB.jpg,eksim,Dyshidrosiform_Eczema,029324HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029325HB.jpg,eksim,Dyshidrosiform_Eczema,029325HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029326HB.jpg,eksim,Dyshidrosiform_Eczema,029326HB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/029327HB.jpg,eksim,Dyshidrosiform_Eczema,029327HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029330VB.jpg,eksim,Dyshidrosiform_Eczema,029330VB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/029338HB.jpg,eksim,Dyshidrosiform_Eczema,029338HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029339HB.jpg,eksim,Dyshidrosiform_Eczema,029339HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029340HB.jpg,eksim,Dyshidrosiform_Eczema,029340HB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/029341HB.jpg,eksim,Dyshidrosiform_Eczema,029341HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029347HB.jpg,eksim,Dyshidrosiform_Eczema,029347HB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/029348HB.jpg,eksim,Dyshidrosiform_Eczema,029348HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029355HB.jpg,eksim,Dyshidrosiform_Eczema,029355HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029356HB.jpg,eksim,Dyshidrosiform_Eczema,029356HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029357HB.jpg,eksim,Dyshidrosiform_Eczema,029357HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029361HB.jpg,eksim,Dyshidrosiform_Eczema,029361HB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/029362HB.jpg,eksim,Dyshidrosiform_Eczema,029362HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029366HB.jpg,eksim,Dyshidrosiform_Eczema,029366HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029367HB.jpg,eksim,Dyshidrosiform_Eczema,029367HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029368HB.jpg,eksim,Dyshidrosiform_Eczema,029368HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029370HB.jpg,eksim,Dyshidrosiform_Eczema,029370HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029371HB.jpg,eksim,Dyshidrosiform_Eczema,029371HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029373HB.jpg,eksim,Dyshidrosiform_Eczema,029373HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029378HB.jpg,eksim,Dyshidrosiform_Eczema,029378HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029387HB.jpg,eksim,Dyshidrosiform_Eczema,029387HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029388HB.jpg,eksim,Dyshidrosiform_Eczema,029388HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029399HB.jpg,eksim,Dyshidrosiform_Eczema,029399HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/029400HB.jpg,eksim,Dyshidrosiform_Eczema,029400HB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/046401HB.jpg,eksim,Dyshidrosiform_Eczema,046401HB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/046402HB.jpg,eksim,Dyshidrosiform_Eczema,046402HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/046403HB.jpg,eksim,Dyshidrosiform_Eczema,046403HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/046404HB.jpg,eksim,Dyshidrosiform_Eczema,046404HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040018HB.jpg,eksim,Eczema,040018HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040072HB.jpg,eksim,Eczema,040072HB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/040074VB.jpg,eksim,Eczema,040074VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040075HB.jpg,eksim,Eczema,040075HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040097HB.jpg,eksim,Eczema,040097HB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/040106HB.jpg,eksim,Eczema,040106HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040108HB.jpg,eksim,Eczema,040108HB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/040116HB.jpg,eksim,Eczema,040116HB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/040119VB.jpg,eksim,Eczema,040119VB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/040120VB.jpg,eksim,Eczema,040120VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040121VB.jpg,eksim,Eczema,040121VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040132VB.jpg,eksim,Eczema,040132VB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/042349HB.jpg,eksim,Eczema,042349HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/042350HB.jpg,eksim,Eczema,042350HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/042717HB.jpg,eksim,Eczema,042717HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/042753VB.jpg,eksim,Eczema,042753VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/042754VB.jpg,eksim,Eczema,042754VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/042755VB.jpg,eksim,Eczema,042755VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/042762VB.jpg,eksim,Eczema,042762VB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/042766VB.jpg,eksim,Eczema,042766VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/042768HB.jpg,eksim,Eczema,042768HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/042780HB.jpg,eksim,Eczema,042780HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/042792HB.jpg,eksim,Eczema,042792HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/042798VB.jpg,eksim,Eczema,042798VB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/042807HB.jpg,eksim,Eczema,042807HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/042809VB.jpg,eksim,Eczema,042809VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/042810HB.jpg,eksim,Eczema,042810HB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/042811VB.jpg,eksim,Eczema,042811VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/042813VB.jpg,eksim,Eczema,042813VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/042814VB.jpg,eksim,Eczema,042814VB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/042815HB.jpg,eksim,Eczema,042815HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/042869HB.jpg,eksim,Eczema,042869HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/042870HB.jpg,eksim,Eczema,042870HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/042871HB.jpg,eksim,Eczema,042871HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/042880HB.jpg,eksim,Eczema,042880HB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/042910HB.jpg,eksim,Eczema,042910HB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/043855VB.jpg,eksim,Eczema,043855VB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/043855VB1.jpg,eksim,Eczema,043855VB1.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/043864VB.jpg,eksim,Eczema,043864VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/043940VB.jpg,eksim,Eczema,043940VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/043940VB2.jpg,eksim,Eczema,043940VB2.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044038HB.jpg,eksim,Eczema,044038HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044066VB.jpg,eksim,Eczema,044066VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044137VB.jpg,eksim,Eczema,044137VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044161HB.jpg,eksim,Eczema,044161HB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/044167HB.jpg,eksim,Eczema,044167HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044168VB.jpg,eksim,Eczema,044168VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044194VB.jpg,eksim,Eczema,044194VB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/044196HB.jpg,eksim,Eczema,044196HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044202HB.jpg,eksim,Eczema,044202HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044203HB.jpg,eksim,Eczema,044203HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044212HB.jpg,eksim,Eczema,044212HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044213VB.jpg,eksim,Eczema,044213VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044250VB.jpg,eksim,Eczema,044250VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044253HB.jpg,eksim,Eczema,044253HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044280VB.jpg,eksim,Eczema,044280VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044287HB.jpg,eksim,Eczema,044287HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044290VB.jpg,eksim,Eczema,044290VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044297HB.jpg,eksim,Eczema,044297HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044298HB.jpg,eksim,Eczema,044298HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/043894HB.jpg,eksim,Infantile_Atopic_Dermatitis,043894HB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/043931HB.jpg,eksim,Infantile_Atopic_Dermatitis,043931HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/043932VB.jpg,eksim,Infantile_Atopic_Dermatitis,043932VB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/043933VB.jpg,eksim,Infantile_Atopic_Dermatitis,043933VB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/043934HB.jpg,eksim,Infantile_Atopic_Dermatitis,043934HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/043959HB.jpg,eksim,Infantile_Atopic_Dermatitis,043959HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/043985VB.jpg,eksim,Infantile_Atopic_Dermatitis,043985VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/043993HB.jpg,eksim,Infantile_Atopic_Dermatitis,043993HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/043994HB.jpg,eksim,Infantile_Atopic_Dermatitis,043994HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/043995HB.jpg,eksim,Infantile_Atopic_Dermatitis,043995HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/043996HB.jpg,eksim,Infantile_Atopic_Dermatitis,043996HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044018HB.jpg,eksim,Infantile_Atopic_Dermatitis,044018HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044019HB.jpg,eksim,Infantile_Atopic_Dermatitis,044019HB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/044145HB.jpg,eksim,Infantile_Atopic_Dermatitis,044145HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044172HB.jpg,eksim,Infantile_Atopic_Dermatitis,044172HB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/044198HB.jpg,eksim,Infantile_Atopic_Dermatitis,044198HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044209VB.jpg,eksim,Infantile_Atopic_Dermatitis,044209VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044215VB.jpg,eksim,Infantile_Atopic_Dermatitis,044215VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044225VB.jpg,eksim,Infantile_Atopic_Dermatitis,044225VB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/044244HB.jpg,eksim,Infantile_Atopic_Dermatitis,044244HB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/044264HB.jpg,eksim,Infantile_Atopic_Dermatitis,044264HB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/044272VB.jpg,eksim,Infantile_Atopic_Dermatitis,044272VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044293HB.jpg,eksim,Infantile_Atopic_Dermatitis,044293HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044294VB.jpg,eksim,Infantile_Atopic_Dermatitis,044294VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044295VB.jpg,eksim,Infantile_Atopic_Dermatitis,044295VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/044296VB.jpg,eksim,Infantile_Atopic_Dermatitis,044296VB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/044299HB.jpg,eksim,Infantile_Atopic_Dermatitis,044299HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/000386HB.jpg,eksim,Nummular_Eczema,000386HB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/040622VB.jpg,eksim,Nummular_Eczema,040622VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040623HB.jpg,eksim,Nummular_Eczema,040623HB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/040625VB.jpg,eksim,Nummular_Eczema,040625VB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/040626HB.jpg,eksim,Nummular_Eczema,040626HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040627HB.jpg,eksim,Nummular_Eczema,040627HB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/040628HB.jpg,eksim,Nummular_Eczema,040628HB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/040629HB.jpg,eksim,Nummular_Eczema,040629HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040631VB.jpg,eksim,Nummular_Eczema,040631VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040633VB.jpg,eksim,Nummular_Eczema,040633VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040634VB.jpg,eksim,Nummular_Eczema,040634VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040635HB.jpg,eksim,Nummular_Eczema,040635HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040636HB.jpg,eksim,Nummular_Eczema,040636HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040637HB.jpg,eksim,Nummular_Eczema,040637HB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/040638VB.jpg,eksim,Nummular_Eczema,040638VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040640VB.jpg,eksim,Nummular_Eczema,040640VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040641HB.jpg,eksim,Nummular_Eczema,040641HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040642VB.jpg,eksim,Nummular_Eczema,040642VB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/040643VB.jpg,eksim,Nummular_Eczema,040643VB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/040645VB.jpg,eksim,Nummular_Eczema,040645VB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/040646HB.jpg,eksim,Nummular_Eczema,040646HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040647HB.jpg,eksim,Nummular_Eczema,040647HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040648VB.jpg,eksim,Nummular_Eczema,040648VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040649HB.jpg,eksim,Nummular_Eczema,040649HB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/040651VB.jpg,eksim,Nummular_Eczema,040651VB.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/040652VB.jpg,eksim,Nummular_Eczema,040652VB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/040654VB.jpg,eksim,Nummular_Eczema,040654VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040655HB.jpg,eksim,Nummular_Eczema,040655HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040656HB.jpg,eksim,Nummular_Eczema,040656HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040657HB.jpg,eksim,Nummular_Eczema,040657HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040658HB.jpg,eksim,Nummular_Eczema,040658HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040659VB.jpg,eksim,Nummular_Eczema,040659VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040663VB.jpg,eksim,Nummular_Eczema,040663VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040664VB.jpg,eksim,Nummular_Eczema,040664VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040665VB.jpg,eksim,Nummular_Eczema,040665VB.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/040666VB.jpg,eksim,Nummular_Eczema,040666VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040667HB.jpg,eksim,Nummular_Eczema,040667HB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/040668VB.jpg,eksim,Nummular_Eczema,040668VB.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/10215-1.jpg,eksim,Nummular_Eczema,10215-1.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/10215-3.jpg,eksim,Nummular_Eczema,10215-3.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/10289-DSC02404.jpg,eksim,Nummular_Eczema,10289-DSC02404.jpg,1,True,train
+ProjectML_Kulit/images_sd198/eksim/10289-DSC02405.jpg,eksim,Nummular_Eczema,10289-DSC02405.jpg,1,True,test
+ProjectML_Kulit/images_sd198/eksim/10326-DSC01666.jpg,eksim,Nummular_Eczema,10326-DSC01666.jpg,1,True,val
+ProjectML_Kulit/images_sd198/eksim/10326-DSC01667.jpg,eksim,Nummular_Eczema,10326-DSC01667.jpg,1,True,val
+ProjectML_Kulit/images_sd198/psoriasis/044349VB.jpg,psoriasis,Guttate_Psoriasis,044349VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044350HB.jpg,psoriasis,Guttate_Psoriasis,044350HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044351VB.jpg,psoriasis,Guttate_Psoriasis,044351VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044385HB.jpg,psoriasis,Guttate_Psoriasis,044385HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044386HB.jpg,psoriasis,Guttate_Psoriasis,044386HB.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/044387HB.jpg,psoriasis,Guttate_Psoriasis,044387HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044447VB.jpg,psoriasis,Guttate_Psoriasis,044447VB.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/044448HB.jpg,psoriasis,Guttate_Psoriasis,044448HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044449HB.jpg,psoriasis,Guttate_Psoriasis,044449HB.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/044469VB.jpg,psoriasis,Guttate_Psoriasis,044469VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044479VB.jpg,psoriasis,Guttate_Psoriasis,044479VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044480VB.jpg,psoriasis,Guttate_Psoriasis,044480VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044511HB.jpg,psoriasis,Guttate_Psoriasis,044511HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044512VB.jpg,psoriasis,Guttate_Psoriasis,044512VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044590VB.jpg,psoriasis,Guttate_Psoriasis,044590VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044595VB.jpg,psoriasis,Guttate_Psoriasis,044595VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044596VB.jpg,psoriasis,Guttate_Psoriasis,044596VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044668VB.jpg,psoriasis,Guttate_Psoriasis,044668VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044698VB.jpg,psoriasis,Guttate_Psoriasis,044698VB.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/044733VB.jpg,psoriasis,Guttate_Psoriasis,044733VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044745HB.jpg,psoriasis,Guttate_Psoriasis,044745HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/10479-SDC10641.jpg,psoriasis,Guttate_Psoriasis,10479-SDC10641.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/043353HB.jpg,psoriasis,Inverse_Psoriasis,043353HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/043356VB.jpg,psoriasis,Inverse_Psoriasis,043356VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/043367VB.jpg,psoriasis,Inverse_Psoriasis,043367VB.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/043392VB.jpg,psoriasis,Inverse_Psoriasis,043392VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/043409VB.jpg,psoriasis,Inverse_Psoriasis,043409VB.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/043416HB.jpg,psoriasis,Inverse_Psoriasis,043416HB.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/043468VB.jpg,psoriasis,Inverse_Psoriasis,043468VB.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/043480VB.jpg,psoriasis,Inverse_Psoriasis,043480VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/043483HB.jpg,psoriasis,Inverse_Psoriasis,043483HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/043484HB.jpg,psoriasis,Inverse_Psoriasis,043484HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/043488HB.jpg,psoriasis,Inverse_Psoriasis,043488HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044309VB.jpg,psoriasis,Inverse_Psoriasis,044309VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044310VB.jpg,psoriasis,Inverse_Psoriasis,044310VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044313VB.jpg,psoriasis,Inverse_Psoriasis,044313VB.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/044345HB.jpg,psoriasis,Inverse_Psoriasis,044345HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044353VB.jpg,psoriasis,Inverse_Psoriasis,044353VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044354VB.jpg,psoriasis,Inverse_Psoriasis,044354VB.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/044355HB.jpg,psoriasis,Inverse_Psoriasis,044355HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044356HB.jpg,psoriasis,Inverse_Psoriasis,044356HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044358VB.jpg,psoriasis,Inverse_Psoriasis,044358VB.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/044362VB.jpg,psoriasis,Inverse_Psoriasis,044362VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044374HB.jpg,psoriasis,Inverse_Psoriasis,044374HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044378HB.jpg,psoriasis,Inverse_Psoriasis,044378HB.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/044400HB.jpg,psoriasis,Inverse_Psoriasis,044400HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044405VB.jpg,psoriasis,Inverse_Psoriasis,044405VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044413VB.jpg,psoriasis,Inverse_Psoriasis,044413VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044418VB.jpg,psoriasis,Inverse_Psoriasis,044418VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044424VB.jpg,psoriasis,Inverse_Psoriasis,044424VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044426HB.jpg,psoriasis,Inverse_Psoriasis,044426HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044429HB.jpg,psoriasis,Inverse_Psoriasis,044429HB.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/044430HB.jpg,psoriasis,Inverse_Psoriasis,044430HB.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/044471VB.jpg,psoriasis,Inverse_Psoriasis,044471VB.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/044489HB.jpg,psoriasis,Inverse_Psoriasis,044489HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044497VB.jpg,psoriasis,Inverse_Psoriasis,044497VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044498HB.jpg,psoriasis,Inverse_Psoriasis,044498HB.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/044552HB.jpg,psoriasis,Inverse_Psoriasis,044552HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044558HB.jpg,psoriasis,Inverse_Psoriasis,044558HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044615VB.jpg,psoriasis,Inverse_Psoriasis,044615VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044616VB.jpg,psoriasis,Inverse_Psoriasis,044616VB.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/044639HB.jpg,psoriasis,Inverse_Psoriasis,044639HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044654VB.jpg,psoriasis,Inverse_Psoriasis,044654VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044687VB.jpg,psoriasis,Inverse_Psoriasis,044687VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044689HB.jpg,psoriasis,Inverse_Psoriasis,044689HB.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/044690VB.jpg,psoriasis,Inverse_Psoriasis,044690VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044691VB.jpg,psoriasis,Inverse_Psoriasis,044691VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044701HB.jpg,psoriasis,Inverse_Psoriasis,044701HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044702HB.jpg,psoriasis,Inverse_Psoriasis,044702HB.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/044748HB.jpg,psoriasis,Inverse_Psoriasis,044748HB.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/044752VB.jpg,psoriasis,Inverse_Psoriasis,044752VB.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/044765VB.jpg,psoriasis,Inverse_Psoriasis,044765VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044795VB.jpg,psoriasis,Inverse_Psoriasis,044795VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044812HB.jpg,psoriasis,Inverse_Psoriasis,044812HB.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/044813HB.jpg,psoriasis,Inverse_Psoriasis,044813HB.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/044814VB.jpg,psoriasis,Inverse_Psoriasis,044814VB.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/044844HB.jpg,psoriasis,Inverse_Psoriasis,044844HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044853HB.jpg,psoriasis,Inverse_Psoriasis,044853HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044855HB.jpg,psoriasis,Inverse_Psoriasis,044855HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044857VB.jpg,psoriasis,Inverse_Psoriasis,044857VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044858VB.jpg,psoriasis,Inverse_Psoriasis,044858VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044865HB.jpg,psoriasis,Inverse_Psoriasis,044865HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/043380HB.jpg,psoriasis,Psoriasis,043380HB.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/043420VB.jpg,psoriasis,Psoriasis,043420VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/043470VB.jpg,psoriasis,Psoriasis,043470VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/043471VB.jpg,psoriasis,Psoriasis,043471VB.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/044360HB.jpg,psoriasis,Psoriasis,044360HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044365VB.jpg,psoriasis,Psoriasis,044365VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044366HB.jpg,psoriasis,Psoriasis,044366HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044380VB.jpg,psoriasis,Psoriasis,044380VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044401HB.jpg,psoriasis,Psoriasis,044401HB.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/044403HB.jpg,psoriasis,Psoriasis,044403HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044408VB.jpg,psoriasis,Psoriasis,044408VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044409VB.jpg,psoriasis,Psoriasis,044409VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044414VB.jpg,psoriasis,Psoriasis,044414VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044440HB.jpg,psoriasis,Psoriasis,044440HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044466HB.jpg,psoriasis,Psoriasis,044466HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044477HB.jpg,psoriasis,Psoriasis,044477HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044529HB.jpg,psoriasis,Psoriasis,044529HB.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/044536VB.jpg,psoriasis,Psoriasis,044536VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044538HB.jpg,psoriasis,Psoriasis,044538HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044571HB.jpg,psoriasis,Psoriasis,044571HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044599HB.jpg,psoriasis,Psoriasis,044599HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044605VB.jpg,psoriasis,Psoriasis,044605VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044640HB.jpg,psoriasis,Psoriasis,044640HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044660VB.jpg,psoriasis,Psoriasis,044660VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044667HB.jpg,psoriasis,Psoriasis,044667HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044705VB.jpg,psoriasis,Psoriasis,044705VB.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/044710VB.jpg,psoriasis,Psoriasis,044710VB.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/044727HB.jpg,psoriasis,Psoriasis,044727HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044746VB.jpg,psoriasis,Psoriasis,044746VB.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/044756VB.jpg,psoriasis,Psoriasis,044756VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044760HB.jpg,psoriasis,Psoriasis,044760HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044767HB.jpg,psoriasis,Psoriasis,044767HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044771HB.jpg,psoriasis,Psoriasis,044771HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044772HB.jpg,psoriasis,Psoriasis,044772HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044783VB.jpg,psoriasis,Psoriasis,044783VB.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/044796HB.jpg,psoriasis,Psoriasis,044796HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044829VB.jpg,psoriasis,Psoriasis,044829VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044830VB.jpg,psoriasis,Psoriasis,044830VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044836VB.jpg,psoriasis,Psoriasis,044836VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044837VB.jpg,psoriasis,Psoriasis,044837VB.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/044848HB.jpg,psoriasis,Psoriasis,044848HB.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/044851VB.jpg,psoriasis,Psoriasis,044851VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044852VB.jpg,psoriasis,Psoriasis,044852VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044864HB.jpg,psoriasis,Psoriasis,044864HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044873HB.jpg,psoriasis,Psoriasis,044873HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044874HB.jpg,psoriasis,Psoriasis,044874HB.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/044875HB.jpg,psoriasis,Psoriasis,044875HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044883VB.jpg,psoriasis,Psoriasis,044883VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044884VB.jpg,psoriasis,Psoriasis,044884VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/045278HB.jpg,psoriasis,Psoriasis,045278HB.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/045482VB.jpg,psoriasis,Psoriasis,045482VB.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/045483VB.jpg,psoriasis,Psoriasis,045483VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/10195-1.jpg,psoriasis,Psoriasis,10195-1.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/10195-2.jpg,psoriasis,Psoriasis,10195-2.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/10244-06062009331.jpg,psoriasis,Psoriasis,10244-06062009331.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/10244-12062009335.jpg,psoriasis,Psoriasis,10244-12062009335.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/10244-12062009336.jpg,psoriasis,Psoriasis,10244-12062009336.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/10257-Palm[1].Ps.jpg,psoriasis,Psoriasis,10257-Palm[1].Ps.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/10359-pso_severe_legs_side.jpg,psoriasis,Psoriasis,10359-pso_severe_legs_side.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/232160-1.jpg,psoriasis,Psoriasis,232160-1.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/043418VB.jpg,psoriasis,Scalp_Psoriasis,043418VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044337HB.jpg,psoriasis,Scalp_Psoriasis,044337HB.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/044338HB.jpg,psoriasis,Scalp_Psoriasis,044338HB.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/044339HB.jpg,psoriasis,Scalp_Psoriasis,044339HB.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/044341HB.jpg,psoriasis,Scalp_Psoriasis,044341HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044376HB.jpg,psoriasis,Scalp_Psoriasis,044376HB.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/044421HB.jpg,psoriasis,Scalp_Psoriasis,044421HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044422HB.jpg,psoriasis,Scalp_Psoriasis,044422HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044437HB.jpg,psoriasis,Scalp_Psoriasis,044437HB.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/044460HB.jpg,psoriasis,Scalp_Psoriasis,044460HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044472HB.jpg,psoriasis,Scalp_Psoriasis,044472HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044473HB.jpg,psoriasis,Scalp_Psoriasis,044473HB.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/044505HB.jpg,psoriasis,Scalp_Psoriasis,044505HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044537HB.jpg,psoriasis,Scalp_Psoriasis,044537HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044541HB.jpg,psoriasis,Scalp_Psoriasis,044541HB.jpg,3,True,test
+ProjectML_Kulit/images_sd198/psoriasis/044574HB.jpg,psoriasis,Scalp_Psoriasis,044574HB.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/044602VB.jpg,psoriasis,Scalp_Psoriasis,044602VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044608HB.jpg,psoriasis,Scalp_Psoriasis,044608HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044609HB.jpg,psoriasis,Scalp_Psoriasis,044609HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044611HB.jpg,psoriasis,Scalp_Psoriasis,044611HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044625HB.jpg,psoriasis,Scalp_Psoriasis,044625HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044626HB.jpg,psoriasis,Scalp_Psoriasis,044626HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044635HB.jpg,psoriasis,Scalp_Psoriasis,044635HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044656VB.jpg,psoriasis,Scalp_Psoriasis,044656VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044699VB.jpg,psoriasis,Scalp_Psoriasis,044699VB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044700HB.jpg,psoriasis,Scalp_Psoriasis,044700HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044751VB.jpg,psoriasis,Scalp_Psoriasis,044751VB.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/044755HB.jpg,psoriasis,Scalp_Psoriasis,044755HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044757HB.jpg,psoriasis,Scalp_Psoriasis,044757HB.jpg,3,True,val
+ProjectML_Kulit/images_sd198/psoriasis/044758HB.jpg,psoriasis,Scalp_Psoriasis,044758HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044777HB.jpg,psoriasis,Scalp_Psoriasis,044777HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/psoriasis/044792HB.jpg,psoriasis,Scalp_Psoriasis,044792HB.jpg,3,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/042911HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,042911HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/042936VB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,042936VB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/042941HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,042941HB.jpg,0,True,val
+ProjectML_Kulit/images_sd198/dermatitis seboroik/042972VB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,042972VB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/042973VB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,042973VB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/042974VB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,042974VB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/042987VB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,042987VB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043000VB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043000VB.jpg,0,True,val
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043020HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043020HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043025VB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043025VB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043026HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043026HB.jpg,0,True,test
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043027HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043027HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043028HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043028HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043095HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043095HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043096HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043096HB.jpg,0,True,val
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043098HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043098HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043102HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043102HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043104HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043104HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043118HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043118HB.jpg,0,True,test
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043126HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043126HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043129HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043129HB.jpg,0,True,test
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043133HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043133HB.jpg,0,True,val
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043134HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043134HB.jpg,0,True,test
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043135HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043135HB.jpg,0,True,val
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043139HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043139HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043140HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043140HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043169HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043169HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043192VB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043192VB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043195VB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043195VB.jpg,0,True,val
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043199HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043199HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043200HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043200HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043202HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043202HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043213HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043213HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043217HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043217HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043218HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043218HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043224HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043224HB.jpg,0,True,test
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043225HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043225HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043229HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043229HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043231HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043231HB.jpg,0,True,test
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043241HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043241HB.jpg,0,True,val
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043244VB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043244VB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043253HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043253HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043265HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043265HB.jpg,0,True,val
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043266HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043266HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043269HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043269HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043270HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043270HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043281HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043281HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043282HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043282HB.jpg,0,True,test
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043283HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043283HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043284HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043284HB.jpg,0,True,test
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043285VB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043285VB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043287HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043287HB.jpg,0,True,test
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043288HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043288HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043291VB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043291VB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043297HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043297HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043299HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043299HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043300VB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043300VB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043310HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043310HB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/043315VB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,043315VB.jpg,0,True,train
+ProjectML_Kulit/images_sd198/dermatitis seboroik/045139HB.jpg,dermatitis seboroik,Seborrheic_Dermatitis,045139HB.jpg,0,True,val

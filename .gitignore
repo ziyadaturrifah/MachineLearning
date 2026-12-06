@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+SD-198.zip
+ProjectML_Kulit/images/
+ProjectML_Kulit/images_sd198/
+ProjectML_Kulit/sd198_4classes.csv
+ProjectML_Kulit/*.pt
+ProjectML_Kulit/results_sd198_cleaned/*.pt
+ProjectML_Kulit/results_sd198_cleaned/seed_experiment/

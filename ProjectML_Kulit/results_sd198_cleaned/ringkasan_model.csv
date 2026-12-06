@@ -1,0 +1,4 @@
+model,test_acc,test_macro_f1
+baseline mayoritas (jamur (tinea)),0.357,0.131
+efficientnet_b0,0.461,0.434
+resnet50,0.548,0.51
