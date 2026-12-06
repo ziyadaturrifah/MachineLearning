@@ -66,16 +66,38 @@ pip install -r requirements-demo.txt
 streamlit run demo_app.py
 ```
 
-Demo mencari `resnet50_best.pt` dan `classes.json` di
-`ProjectML_Kulit/results_sd198_cleaned/`. Demo menampilkan probabilitas empat
-kelas, pemeriksaan kualitas foto sederhana, dan peringatan untuk hasil dengan
-confidence rendah. Pengecekan kualitas ini adalah heuristik prototipe dan belum
-divalidasi klinis.
+Demo menggabungkan probabilitas ResNet50 dan EfficientNet-B0, dengan empat
+variasi input saat prediksi: asli, flip horizontal, flip vertikal, dan kedua
+flip. UI juga menyediakan mode ResNet50 saja atau ResNet50 + TTA untuk
+perbandingan saat demo. Pilihan ini bukan jaminan peningkatan akurasi.
+
+Pada checkpoint benchmark yang dipilih sebelum refit, validasi internal memberi
+macro F1 0.462 untuk ensemble+TTA versus 0.452 untuk ResNet50 saja; akurasinya
+0.500 versus 0.518. Selisih kecil dan trade-off tersebut hanya untuk memilih
+mode demo—bukan bukti performa lebih baik di populasi baru.
+
+### Checkpoint final untuk demo
+
+Setelah model pembanding dan metode prediksi dikunci, latih model deployment:
+
+```powershell
+python train_deployment.py
+```
+
+Script melatih ulang kedua model dengan seluruh data train+validation
+(647 foto), menaikkan learning rate backbone ResNet50 menjadi `5e-5`, dan
+mengecualikan split test sepenuhnya. Hasilnya disimpan di
+`ProjectML_Kulit/results_sd198_cleaned/deployment_trainval/`. Model final tidak
+dievaluasi pada test set, jadi jangan laporkan angka test untuk checkpoint
+refit ini.
+
+Pemeriksaan kualitas foto di demo adalah heuristik prototipe, belum divalidasi
+klinis. Peringatan confidence juga bukan probabilitas terkalibrasi.
 
 Ini **belum merupakan APK Android**. Aplikasi native memerlukan konversi model
 dan pengujian runtime tersendiri.
 
-## Hasil eksperimen awal
+## Hasil benchmark sebelum refit
 
 Satu eksperimen pada subset bersih menghasilkan:
 

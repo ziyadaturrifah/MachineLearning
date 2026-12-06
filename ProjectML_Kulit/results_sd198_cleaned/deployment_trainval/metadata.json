@@ -1,0 +1,20 @@
+{
+  "dataset": "SD-198 filtered four-class subset",
+  "classes": [
+    "dermatitis seboroik",
+    "eksim",
+    "jamur (tinea)",
+    "psoriasis"
+  ],
+  "train_plus_validation_images": 647,
+  "test_split_excluded": true,
+  "seed": 42,
+  "head_epochs": 3,
+  "finetune_epochs": 20,
+  "head_lr": 0.001,
+  "classifier_lr": 0.0001,
+  "backbone_lr": {
+    "efficientnet_b0": 1e-05,
+    "resnet50": 5e-05
+  }
+}

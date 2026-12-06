@@ -36,7 +36,7 @@ MODEL_CONFIG = {
         "finetune_epochs": 20,
         "head_lr": 1e-3,
         "classifier_lr": 1e-4,
-        "backbone_lr": 3e-5,
+        "backbone_lr": 5e-5,
     },
 }
 MEAN = (0.485, 0.456, 0.406)

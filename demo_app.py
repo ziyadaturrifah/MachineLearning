@@ -10,25 +10,80 @@ from torchvision import transforms
 
 
 ROOT = Path(__file__).resolve().parent
-MODEL_DIR = ROOT / "ProjectML_Kulit" / "results_sd198_cleaned"
-CHECKPOINT = MODEL_DIR / "resnet50_best.pt"
-CLASSES_FILE = MODEL_DIR / "classes.json"
+RESULTS_DIR = ROOT / "ProjectML_Kulit" / "results_sd198_cleaned"
+DEPLOYMENT_DIR = RESULTS_DIR / "deployment_trainval"
 MEAN = [0.485, 0.456, 0.406]
 STD = [0.229, 0.224, 0.225]
 CONFIDENCE_THRESHOLD = 0.70
 
 
+def resolve_model_files():
+    deployment_paths = {
+        "resnet50": DEPLOYMENT_DIR / "resnet50_trainval.pt",
+        "efficientnet_b0": DEPLOYMENT_DIR / "efficientnet_b0_trainval.pt",
+    }
+    deployment_exists = [path.is_file() for path in deployment_paths.values()]
+    if any(deployment_exists) and not all(deployment_exists):
+        raise FileNotFoundError(
+            "Final train+validation checkpoint set is incomplete. "
+            f"Expected both files in {DEPLOYMENT_DIR}."
+        )
+
+    if all(deployment_exists):
+        model_paths = deployment_paths
+        classes_file = DEPLOYMENT_DIR / "classes.json"
+        model_source = "final refit on train + validation"
+    else:
+        model_paths = {
+            "resnet50": RESULTS_DIR / "resnet50_best.pt",
+            "efficientnet_b0": RESULTS_DIR / "efficientnet_b0_best.pt",
+        }
+        missing = [str(path) for path in model_paths.values() if not path.is_file()]
+        if missing:
+            raise FileNotFoundError(
+                "Model checkpoints not found: "
+                + ", ".join(missing)
+                + ". Run the training notebook or train_deployment.py first."
+            )
+        classes_file = RESULTS_DIR / "classes.json"
+        model_source = "benchmark checkpoints selected on validation"
+
+    if not classes_file.is_file():
+        raise FileNotFoundError(f"Class list not found: {classes_file}")
+    return model_paths, classes_file, model_source
+
+
 @st.cache_resource
-def load_model():
-    classes = json.loads(CLASSES_FILE.read_text(encoding="utf-8"))
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model = timm.create_model(
-        "resnet50", pretrained=False, num_classes=len(classes)
+def load_models(resnet_path, efficientnet_path, classes_path, device_name, signature):
+    del signature
+    classes = json.loads(Path(classes_path).read_text(encoding="utf-8"))
+    device = torch.device(device_name)
+    models = {}
+    for name, checkpoint in (
+        ("resnet50", resnet_path),
+        ("efficientnet_b0", efficientnet_path),
+    ):
+        model = timm.create_model(name, pretrained=False, num_classes=len(classes))
+        model.load_state_dict(
+            torch.load(checkpoint, map_location=device, weights_only=True)
+        )
+        model.to(device).eval()
+        models[name] = model
+    return models, classes, device
+
+
+def load_demo_models():
+    model_paths, classes_file, model_source = resolve_model_files()
+    signature = tuple(path.stat().st_mtime_ns for path in model_paths.values())
+    device_name = "cuda" if torch.cuda.is_available() else "cpu"
+    models, classes, device = load_models(
+        str(model_paths["resnet50"]),
+        str(model_paths["efficientnet_b0"]),
+        str(classes_file),
+        device_name,
+        signature,
     )
-    model.load_state_dict(torch.load(CHECKPOINT, map_location=device))
-    model.to(device)
-    model.eval()
-    return model, classes, device
+    return models, classes, device, model_source
 
 
 def quality_check(image):
@@ -62,7 +117,7 @@ def improve_photo(image):
     return image
 
 
-def predict(model, classes, device, image):
+def predict(models, classes, device, image, mode):
     transform = transforms.Compose(
         [
             transforms.Resize((224, 224)),
@@ -70,29 +125,66 @@ def predict(model, classes, device, image):
             transforms.Normalize(MEAN, STD),
         ]
     )
-    tensor = transform(image).unsqueeze(0).to(device)
+    tensor = transform(image)
+    if mode == "Ensemble + flip TTA":
+        model_names = ("resnet50", "efficientnet_b0")
+        views = (
+            tensor,
+            torch.flip(tensor, dims=(-1,)),
+            torch.flip(tensor, dims=(-2,)),
+            torch.flip(tensor, dims=(-1, -2)),
+        )
+    elif mode == "ResNet50 + flip TTA":
+        model_names = ("resnet50",)
+        views = (
+            tensor,
+            torch.flip(tensor, dims=(-1,)),
+            torch.flip(tensor, dims=(-2,)),
+            torch.flip(tensor, dims=(-1, -2)),
+        )
+    elif mode == "ResNet50 saja":
+        model_names = ("resnet50",)
+        views = (tensor,)
+    else:
+        raise ValueError(f"Unsupported prediction mode: {mode}")
+
+    batch = torch.stack(views).to(device)
+    model_probabilities = []
     with torch.inference_mode():
-        logits = model(tensor)
-        probabilities = torch.softmax(logits.float(), dim=1)[0].cpu().numpy()
+        for name in model_names:
+            logits = models[name](batch)
+            per_view = torch.softmax(logits.float(), dim=1)
+            model_probabilities.append(per_view.mean(dim=0))
+        probabilities = (
+            torch.stack(model_probabilities).mean(dim=0).cpu().numpy()
+        )
     order = probabilities.argsort()[::-1]
     return [(classes[index], float(probabilities[index])) for index in order]
 
 
-st.set_page_config(page_title="Dermatology Demo", layout="wide")
-st.title("Demo Deteksi Penyakit Kulit")
-st.warning(
-    "Prototipe penelitian. Hasil bukan diagnosis dan tidak menggantikan pemeriksaan dokter."
-)
+def main():
+    st.set_page_config(page_title="Dermatology Demo", layout="wide")
+    st.title("Demo Deteksi Penyakit Kulit")
+    st.warning(
+        "Prototipe penelitian. Hasil bukan diagnosis dan tidak menggantikan pemeriksaan dokter."
+    )
 
-model, classes, device = load_model()
-uploaded = st.file_uploader(
-    "Unggah foto kulit", type=["jpg", "jpeg", "png", "webp"]
-)
+    models, classes, device, model_source = load_demo_models()
+    st.caption(f"Model: {model_source} | Perangkat: {device}")
+    mode = st.radio(
+        "Metode prediksi",
+        ("Ensemble + flip TTA", "ResNet50 + flip TTA", "ResNet50 saja"),
+        horizontal=True,
+    )
+    uploaded = st.file_uploader(
+        "Unggah foto kulit", type=["jpg", "jpeg", "png", "webp"]
+    )
 
-if uploaded:
+    if not uploaded:
+        return
+
     image = Image.open(uploaded).convert("RGB")
     quality = quality_check(image)
-
     left, right = st.columns(2)
     with left:
         st.subheader("Foto asli")
@@ -107,27 +199,33 @@ if uploaded:
         st.error(
             "Mode B - FOTO DITOLAK: foto terlalu buram atau kontras terlalu rendah."
         )
+        return
+
+    processed = improve_photo(image) if quality["mode_a"] else image
+    if quality["mode_a"]:
+        st.info("Mode A - foto ditingkatkan kecerahan/kontrasnya sebelum prediksi.")
+        st.image(
+            processed,
+            caption="Foto setelah peningkatan",
+            use_container_width=True,
+        )
+
+    predictions = predict(models, classes, device, processed, mode)
+    top_class, top_probability = predictions[0]
+
+    st.subheader("Probabilitas empat kelas")
+    for name, probability in predictions:
+        st.write(f"{name}: **{probability * 100:.1f}%**")
+        st.progress(min(max(probability, 0.0), 1.0))
+
+    if top_probability < CONFIDENCE_THRESHOLD:
+        st.warning(
+            f"Prediksi tidak cukup meyakinkan: {top_class} "
+            f"({top_probability * 100:.1f}%). Konfirmasi dengan dokter."
+        )
     else:
-        processed = improve_photo(image) if quality["mode_a"] else image
-        if quality["mode_a"]:
-            st.info("Mode A - foto ditingkatkan kecerahan/kontrasnya sebelum prediksi.")
-            st.image(processed, caption="Foto setelah peningkatan", use_container_width=True)
+        st.info(f"Prediksi utama: {top_class} ({top_probability * 100:.1f}%).")
 
-        predictions = predict(model, classes, device, processed)
-        top_class, top_probability = predictions[0]
 
-        st.subheader("Probabilitas empat kelas")
-        for name, probability in predictions:
-            st.write(f"{name}: **{probability * 100:.1f}%**")
-            st.progress(min(max(probability, 0.0), 1.0))
-
-        if top_probability < CONFIDENCE_THRESHOLD:
-            st.warning(
-                f"Prediksi tidak cukup meyakinkan: {top_class} "
-                f"({top_probability * 100:.1f}%). Konfirmasi dengan dokter."
-            )
-        else:
-            st.info(
-                f"Prediksi utama: {top_class} "
-                f"({top_probability * 100:.1f}%)."
-            )
+if __name__ == "__main__":
+    main()

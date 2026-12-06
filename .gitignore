@@ -7,4 +7,5 @@ ProjectML_Kulit/images_sd198/
 ProjectML_Kulit/sd198_4classes.csv
 ProjectML_Kulit/*.pt
 ProjectML_Kulit/results_sd198_cleaned/*.pt
+ProjectML_Kulit/results_sd198_cleaned/deployment_trainval/*.pt
 ProjectML_Kulit/results_sd198_cleaned/seed_experiment/
