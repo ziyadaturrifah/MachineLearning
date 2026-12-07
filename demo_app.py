@@ -8,6 +8,10 @@ import torch
 from PIL import Image, ImageEnhance, ImageFilter
 from torchvision import transforms
 
+from pytorch_grad_cam import GradCAM
+from pytorch_grad_cam.utils.image import show_cam_on_image
+from pytorch_grad_cam.utils.model_targets import ClassifierOutputTarget
+
 
 ROOT = Path(__file__).resolve().parent
 RESULTS_DIR = ROOT / "ProjectML_Kulit" / "results_sd198_cleaned"
@@ -161,6 +165,22 @@ def predict(models, classes, device, image, mode):
     order = probabilities.argsort()[::-1]
     return [(classes[index], float(probabilities[index])) for index in order]
 
+def gradcam_overlay(model, image, device, class_index):
+    transform = transforms.Compose(
+        [
+            transforms.Resize((224, 224)),
+            transforms.ToTensor(),
+            transforms.Normalize(MEAN, STD),
+        ]
+    )
+    tensor = transform(image).unsqueeze(0).to(device)
+    rgb = np.asarray(image.resize((224, 224)), dtype=np.float32) / 255.0
+    with GradCAM(model=model, target_layers=[model.layer4[-1]]) as cam:
+        heatmap = cam(
+            input_tensor=tensor,
+            targets=[ClassifierOutputTarget(class_index)],
+        )[0]
+    return show_cam_on_image(rgb, heatmap, use_rgb=True)
 
 def main():
     st.set_page_config(page_title="Dermatology Demo", layout="wide")
@@ -225,6 +245,16 @@ def main():
         )
     else:
         st.info(f"Prediksi utama: {top_class} ({top_probability * 100:.1f}%).")
+
+    st.subheader("Grad-CAM")
+    cam_image = gradcam_overlay(
+        models["resnet50"], processed, device, classes.index(top_class)
+    )
+    st.image(
+        cam_image,
+        caption=f"Area yang paling diperhatikan ResNet50 untuk kelas: {top_class}",
+        width=350,
+    )
 
 
 if __name__ == "__main__":
