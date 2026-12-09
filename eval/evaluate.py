@@ -267,7 +267,7 @@ def main():
 
     summary = pd.DataFrame(rows)
     summary.to_csv(out / "ringkasan_evaluasi.csv", index=False)
-    print("\n=== Ringkasan (test) ===")
+    print(f"\n=== Ringkasan ({args.subset}) ===")
     print(summary.round(3).to_string(index=False))
 
     # -------- perbandingan berpasangan
