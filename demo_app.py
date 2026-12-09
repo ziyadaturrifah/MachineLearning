@@ -17,159 +17,139 @@ from quality import quality as photo_quality
 
 ROOT = Path(__file__).resolve().parent
 RESULTS_DIR = ROOT / "ProjectML_Kulit" / "results_sd198_cleaned"
-DEPLOYMENT_DIR = RESULTS_DIR / "deployment_trainval"
+MODELS_DIR = ROOT / "models"
+CLASSES_FILE = RESULTS_DIR / "classes.json"
 MEAN = [0.485, 0.456, 0.406]
 STD = [0.229, 0.224, 0.225]
 CONFIDENCE_THRESHOLD = 0.70
+DISCLAIMER = "Hasil ini bukan diagnosis. Konfirmasi dengan pemeriksaan penunjang."
+
+# Model hasil train/train.py (models/) didahulukan; checkpoint lama di
+# results_sd198_cleaned/ hanya cadangan. Lihat eval/README.md untuk angka test.
+MODEL_FILES = {
+    # Model final: ConvNeXt-Tiny seed 2, dipilih dari macro-F1 validasi tertinggi.
+    "convnext_tiny": [MODELS_DIR / "convnext_tiny_s2_best.pt"],
+    "efficientnet_b0": [MODELS_DIR / "efficientnet_b0_best.pt", RESULTS_DIR / "efficientnet_b0_best.pt"],
+    "resnet50": [MODELS_DIR / "resnet50_best.pt", RESULTS_DIR / "resnet50_best.pt"],
+}
+MODEL_LABELS = {
+    "convnext_tiny": "ConvNeXt-Tiny",
+    "efficientnet_b0": "EfficientNet-B0",
+    "resnet50": "ResNet50",
+}
+# Hasil test set model di folder models/ (results/v3/ringkasan_evaluasi.csv).
+TEST_ACCURACY = {"convnext_tiny": 0.835, "efficientnet_b0": 0.783, "resnet50": 0.670}
+
+TRANSFORM = transforms.Compose(
+    [transforms.Resize((224, 224)), transforms.ToTensor(), transforms.Normalize(MEAN, STD)]
+)
 
 
-def resolve_model_files():
-    deployment_paths = {
-        "resnet50": DEPLOYMENT_DIR / "resnet50_trainval.pt",
-        "efficientnet_b0": DEPLOYMENT_DIR / "efficientnet_b0_trainval.pt",
-    }
-    deployment_exists = [path.is_file() for path in deployment_paths.values()]
-    if any(deployment_exists) and not all(deployment_exists):
-        raise FileNotFoundError(
-            "Final train+validation checkpoint set is incomplete. "
-            f"Expected both files in {DEPLOYMENT_DIR}."
-        )
-
-    if all(deployment_exists):
-        model_paths = deployment_paths
-        classes_file = DEPLOYMENT_DIR / "classes.json"
-        model_source = "final refit on train + validation"
-    else:
-        model_paths = {
-            "resnet50": RESULTS_DIR / "resnet50_best.pt",
-            "efficientnet_b0": RESULTS_DIR / "efficientnet_b0_best.pt",
-        }
-        missing = [str(path) for path in model_paths.values() if not path.is_file()]
-        if missing:
-            raise FileNotFoundError(
-                "Model checkpoints not found: "
-                + ", ".join(missing)
-                + ". Run the training notebook or train_deployment.py first."
-            )
-        classes_file = RESULTS_DIR / "classes.json"
-        model_source = "benchmark checkpoints selected on validation"
-
-    if not classes_file.is_file():
-        raise FileNotFoundError(f"Class list not found: {classes_file}")
-    return model_paths, classes_file, model_source
+def available_models():
+    """Kembalikan {arsitektur: path} untuk model yang file-nya ada."""
+    found = {}
+    for arch, candidates in MODEL_FILES.items():
+        for path in candidates:
+            if path.is_file():
+                found[arch] = path
+                break
+    return found
 
 
 @st.cache_resource
-def load_models(resnet_path, efficientnet_path, classes_path, device_name, signature):
+def load_models(paths, device_name, signature):
     del signature
-    classes = json.loads(Path(classes_path).read_text(encoding="utf-8"))
+    classes = json.loads(CLASSES_FILE.read_text(encoding="utf-8"))
     device = torch.device(device_name)
     models = {}
-    for name, checkpoint in (
-        ("resnet50", resnet_path),
-        ("efficientnet_b0", efficientnet_path),
-    ):
-        model = timm.create_model(name, pretrained=False, num_classes=len(classes))
-        model.load_state_dict(
-            torch.load(checkpoint, map_location=device, weights_only=True)
-        )
-        model.to(device).eval()
-        models[name] = model
+    for arch, checkpoint in paths:
+        model = timm.create_model(arch, pretrained=False, num_classes=len(classes))
+        model.load_state_dict(torch.load(checkpoint, map_location=device, weights_only=True))
+        models[arch] = model.to(device).eval()
     return models, classes, device
 
 
 def load_demo_models():
-    model_paths, classes_file, model_source = resolve_model_files()
-    signature = tuple(path.stat().st_mtime_ns for path in model_paths.values())
+    found = available_models()
+    if not found:
+        raise FileNotFoundError(
+            "Tidak ada file model. Letakkan convnext_tiny_s2_best.pt (dari GitHub Releases) "
+            f"di {MODELS_DIR}, atau latih dengan python train/train.py."
+        )
+    paths = tuple((arch, str(path)) for arch, path in found.items())
+    signature = tuple(Path(p).stat().st_mtime_ns for _, p in paths)
     device_name = "cuda" if torch.cuda.is_available() else "cpu"
-    models, classes, device = load_models(
-        str(model_paths["resnet50"]),
-        str(model_paths["efficientnet_b0"]),
-        str(classes_file),
-        device_name,
-        signature,
-    )
-    return models, classes, device, model_source
+    return load_models(paths, device_name, signature)
 
 
-def predict(models, classes, device, image, mode):
-    transform = transforms.Compose(
-        [
-            transforms.Resize((224, 224)),
-            transforms.ToTensor(),
-            transforms.Normalize(MEAN, STD),
-        ]
-    )
-    tensor = transform(image)
-    if mode == "Ensemble + flip TTA":
-        model_names = ("resnet50", "efficientnet_b0")
-        views = (
-            tensor,
-            torch.flip(tensor, dims=(-1,)),
-            torch.flip(tensor, dims=(-2,)),
-            torch.flip(tensor, dims=(-1, -2)),
-        )
-    elif mode == "ResNet50 + flip TTA":
-        model_names = ("resnet50",)
-        views = (
-            tensor,
-            torch.flip(tensor, dims=(-1,)),
-            torch.flip(tensor, dims=(-2,)),
-            torch.flip(tensor, dims=(-1, -2)),
-        )
-    elif mode == "ResNet50 saja":
-        model_names = ("resnet50",)
-        views = (tensor,)
-    else:
-        raise ValueError(f"Unsupported prediction mode: {mode}")
+def prediction_options(models):
+    """Pilihan model sesuai file yang tersedia (model final di urutan pertama)."""
+    options = {}
+    for arch in MODEL_FILES:
+        if arch in models:
+            label = MODEL_LABELS[arch]
+            if arch == "convnext_tiny":
+                label += " (model final)"
+            options[label] = (arch,)
+    if len(models) > 1:
+        options[f"Ensemble {len(models)} model"] = tuple(models)
+    return options
 
-    batch = torch.stack(views).to(device)
-    model_probabilities = []
+
+def predict(models, classes, device, image, model_names):
+    """Rata-rata probabilitas softmax dari model yang dipilih, urut dari terbesar."""
+    batch = TRANSFORM(image).unsqueeze(0).to(device)
     with torch.inference_mode():
-        for name in model_names:
-            logits = models[name](batch)
-            per_view = torch.softmax(logits.float(), dim=1)
-            model_probabilities.append(per_view.mean(dim=0))
-        probabilities = (
-            torch.stack(model_probabilities).mean(dim=0).cpu().numpy()
-        )
+        probabilities = torch.stack(
+            [torch.softmax(models[name](batch).float(), dim=1)[0] for name in model_names]
+        ).mean(dim=0).cpu().numpy()
     order = probabilities.argsort()[::-1]
     return [(classes[index], float(probabilities[index])) for index in order]
 
+
+def gradcam_layers(model):
+    """Lapisan target Grad-CAM sesuai arsitektur.
+
+    ConvNeXt: gabungan dua tahap terakhir (14x14 dan 7x7). Tahap terakhir saja
+    hanya 7x7 sehingga peta panasnya berupa satu bercak berbentuk belah ketupat.
+    """
+    if hasattr(model, "layer4"):        # ResNet
+        return [model.layer4[-1]]
+    if hasattr(model, "stages"):        # ConvNeXt
+        return [model.stages[-2], model.stages[-1]]
+    if hasattr(model, "conv_head"):     # EfficientNet
+        return [model.conv_head]
+    raise ValueError(f"Lapisan Grad-CAM untuk {type(model).__name__} belum diatur")
+
+
 def gradcam_overlay(model, image, device, class_index):
-    transform = transforms.Compose(
-        [
-            transforms.Resize((224, 224)),
-            transforms.ToTensor(),
-            transforms.Normalize(MEAN, STD),
-        ]
-    )
-    tensor = transform(image).unsqueeze(0).to(device)
+    tensor = TRANSFORM(image).unsqueeze(0).to(device)
     rgb = np.asarray(image.resize((224, 224)), dtype=np.float32) / 255.0
-    with GradCAM(model=model, target_layers=[model.layer4[-1]]) as cam:
-        heatmap = cam(
-            input_tensor=tensor,
-            targets=[ClassifierOutputTarget(class_index)],
-        )[0]
+    with GradCAM(model=model, target_layers=gradcam_layers(model)) as cam:
+        heatmap = cam(input_tensor=tensor, targets=[ClassifierOutputTarget(class_index)])[0]
     return show_cam_on_image(rgb, heatmap, use_rgb=True)
+
 
 def main():
     st.set_page_config(page_title="Dermatology Demo", layout="wide")
     st.title("Demo Deteksi Penyakit Kulit")
     st.warning(
-        "Prototipe penelitian. Hasil bukan diagnosis dan tidak menggantikan pemeriksaan dokter."
+        "Prototipe penelitian untuk membantu dokter membedakan dermatitis seboroik, "
+        f"eksim, tinea, dan psoriasis. {DISCLAIMER}"
     )
 
-    models, classes, device, model_source = load_demo_models()
-    st.caption(f"Model: {model_source} | Perangkat: {device}")
-    mode = st.radio(
-        "Metode prediksi",
-        ("Ensemble + flip TTA", "ResNet50 + flip TTA", "ResNet50 saja"),
-        horizontal=True,
+    models, classes, device = load_demo_models()
+    options = prediction_options(models)
+    choice = st.radio("Model", list(options), horizontal=True)
+    model_names = options[choice]
+    accuracy = [f"{MODEL_LABELS[a]} {TEST_ACCURACY[a]:.0%}" for a in model_names
+                if a in TEST_ACCURACY and str(available_models()[a]).startswith(str(MODELS_DIR))]
+    st.caption(
+        f"Perangkat: {device}"
+        + (f" | Akurasi pada 115 foto uji SD-198: {', '.join(accuracy)}" if accuracy else "")
+        + ". Foto dari ponsel atau klinik bisa memberi hasil lebih rendah."
     )
-    uploaded = st.file_uploader(
-        "Unggah foto kulit", type=["jpg", "jpeg", "png", "webp"]
-    )
+    uploaded = st.file_uploader("Unggah foto kulit", type=["jpg", "jpeg", "png", "webp"])
 
     if not uploaded:
         return
@@ -192,15 +172,11 @@ def main():
 
     if quality["action"] == "enhance":
         st.info(quality["message"])
-        st.image(
-            processed,
-            caption="Foto setelah peningkatan kecerahan (Mode A)",
-            use_container_width=True,
-        )
+        st.image(processed, caption="Foto setelah peningkatan kecerahan (Mode A)", use_container_width=True)
     elif quality["status"] != "ok":
         st.warning(quality["message"])
 
-    predictions = predict(models, classes, device, processed, mode)
+    predictions = predict(models, classes, device, processed, model_names)
     top_class, top_probability = predictions[0]
 
     st.subheader("Probabilitas empat kelas")
@@ -210,21 +186,22 @@ def main():
 
     if top_probability < CONFIDENCE_THRESHOLD:
         st.warning(
-            f"Prediksi tidak cukup meyakinkan: {top_class} "
-            f"({top_probability * 100:.1f}%). Konfirmasi dengan dokter."
+            f"Prediksi tidak cukup meyakinkan: {top_class} ({top_probability * 100:.1f}%). "
+            "Pertimbangkan diagnosis banding dari dua kelas teratas."
         )
     else:
         st.info(f"Prediksi utama: {top_class} ({top_probability * 100:.1f}%).")
+    st.error(DISCLAIMER)
 
+    cam_arch = model_names[0]
     st.subheader("Grad-CAM")
-    cam_image = gradcam_overlay(
-        models["resnet50"], processed, device, classes.index(top_class)
-    )
+    cam_image = gradcam_overlay(models[cam_arch], processed, device, classes.index(top_class))
     st.image(
         cam_image,
-        caption=f"Area yang paling diperhatikan ResNet50 untuk kelas: {top_class}",
+        caption=f"Area yang paling diperhatikan {MODEL_LABELS[cam_arch]} untuk kelas: {top_class}",
         width=350,
     )
+    st.caption("Peta panas membantu memeriksa model, bukan bukti bahwa prediksinya benar.")
 
 
 if __name__ == "__main__":
