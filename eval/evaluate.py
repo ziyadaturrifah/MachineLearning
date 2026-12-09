@@ -201,6 +201,8 @@ def parse_args():
     ap.add_argument("--weights-dir", type=Path, default=DATA_DIR,
                     help="folder berisi <arsitektur>_best.pt")
     ap.add_argument("--models", nargs="+", default=["resnet50", "efficientnet_b0", "ensemble"])
+    ap.add_argument("--ensemble", nargs="+", default=None,
+                    help="anggota ensemble (default: semua model di --models)")
     ap.add_argument("--img-size", type=int, default=224)
     ap.add_argument("--tta", action="store_true", help="rata-rata dengan flip horizontal/vertikal")
     ap.add_argument("--tag", default="", help="subfolder hasil, misalnya v2")
@@ -226,15 +228,16 @@ def main():
 
     images = [Image.open(ROOT / p).convert("RGB") for p in test_df["path"]]
 
+    # anggota ensemble = semua model yang disebut di --models (atau --ensemble jika diberikan)
     archs = [m for m in args.models if m != "ensemble"]
-    if "ensemble" in args.models:
-        archs = sorted(set(archs) | {"resnet50", "efficientnet_b0"}, key=["resnet50", "efficientnet_b0"].index)
+    members = args.ensemble or archs or ["resnet50", "efficientnet_b0"]
+    archs = list(dict.fromkeys(archs + (members if "ensemble" in args.models else [])))
     models = {a: load_model(a, args.weights_dir / f"{a}_best.pt", len(classes), device) for a in archs}
 
     def run(imgs):
         probs = {a: predict_probs(m, imgs, args.img_size, device, tta=args.tta) for a, m in models.items()}
         if "ensemble" in args.models:
-            probs["ensemble"] = np.mean([probs[a] for a in archs], axis=0)
+            probs["ensemble"] = np.mean([probs[a] for a in members], axis=0)
         return {k: v for k, v in probs.items() if k in args.models}
 
     probs = run(images)
@@ -318,7 +321,7 @@ def main():
         return path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.name
 
     meta = {"split": rel(args.split),
-            "weights_dir": rel(args.weights_dir), "models": args.models, "tta": args.tta,
+            "weights_dir": rel(args.weights_dir), "models": args.models, "ensemble": members, "tta": args.tta,
             "img_size": args.img_size, "device": str(device), "n_test": int(len(y))}
     (out / "evaluasi_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     print(f"\nHasil tersimpan di {out}")
