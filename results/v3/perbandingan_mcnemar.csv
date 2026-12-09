@@ -1,0 +1,16 @@
+model_a,model_b,hanya_a_benar,hanya_b_benar,p_mcnemar
+convnext_tiny_s2,convnext_tiny,5,4,1.0
+convnext_tiny_s2,convnext_tiny_s1,4,7,0.548828125
+convnext_tiny_s2,efficientnet_b0,12,6,0.237884521484375
+convnext_tiny_s2,resnet50,23,4,0.000310748815536499
+convnext_tiny_s2,ensemble,2,4,0.6875
+convnext_tiny,convnext_tiny_s1,4,8,0.3876953125
+convnext_tiny,efficientnet_b0,10,5,0.30175781249999994
+convnext_tiny,resnet50,22,4,0.0005335211753845215
+convnext_tiny,ensemble,1,4,0.375
+convnext_tiny_s1,efficientnet_b0,14,5,0.063568115234375
+convnext_tiny_s1,resnet50,24,2,1.049041748046875e-05
+convnext_tiny_s1,ensemble,5,4,1.0
+efficientnet_b0,resnet50,16,3,0.004425048828125
+efficientnet_b0,ensemble,4,12,0.076812744140625
+resnet50,ensemble,3,24,4.9233436584472656e-05
