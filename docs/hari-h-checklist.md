@@ -12,6 +12,15 @@ bisa dilakukan **tanpa internet**.
 - [ ] Buat akun demo dan kasus contoh (lihat `app/README.md`).
 - [ ] Jalankan `streamlit run app_dokter.py`, login, analisis satu foto sampai Grad-CAM tampil.
 
+## Demo lewat HP (tunnel HTTPS)
+- [ ] Sekali saja: pastikan `tools\cloudflared.exe` ada (unduh dari rilis resmi Cloudflare:
+      https://github.com/cloudflare/cloudflared/releases/latest, berkas
+      `cloudflared-windows-amd64.exe`, simpan sebagai `tools\cloudflared.exe`; folder ini tidak ikut Git).
+- [ ] Jalankan `.\jalankan_demo.ps1`, tunggu baris `https://....trycloudflare.com`, buka link itu di HP.
+- [ ] Kode undangan pendaftaran dicetak di terminal; akun demo ada di `instance\demo_login.txt`.
+- [ ] Link berubah setiap skrip dijalankan dan butuh internet; siapkan video cadangan.
+- [ ] Hentikan dengan Ctrl+C setelah demo. Jangan memakai foto pasien sungguhan.
+
 ## H-1: siapkan cadangan
 - [ ] Salin seluruh folder proyek + model ke flashdisk (jangan hanya andalkan GitHub).
 - [ ] Rekam video demo 2-3 menit (login, analisis, foto ditolak, dasbor, performa).

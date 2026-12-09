@@ -40,10 +40,10 @@ def cmd_create_user(args) -> int:
 
 def cmd_demo_user(args) -> int:
     db.init_db()
-    if db.get_user(DEMO_USERNAME) and config.DEMO_LOGIN_FILE.exists() and not args.reset:
+    if db.get_user(DEMO_USERNAME) and config.DEMO_LOGIN_FILE.exists() and not (args.reset or args.password):
         print(f"Akun demo sudah ada. Kredensial ada di {config.DEMO_LOGIN_FILE}")
         return 0
-    password = secrets.token_urlsafe(12)
+    password = args.password or secrets.token_urlsafe(12)
     existing = db.get_user(DEMO_USERNAME)
     if existing:
         db.set_password_hash(existing["id"], auth.hash_password(password))
@@ -120,6 +120,7 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(func=cmd_create_user)
     p = sub.add_parser("demo-user", help="buat akun demo dengan kata sandi acak")
     p.add_argument("--reset", action="store_true", help="buat ulang kata sandi")
+    p.add_argument("--password", help="tetapkan kata sandi demo sendiri (hanya untuk akun demo lokal)")
     p.set_defaults(func=cmd_demo_user)
     p = sub.add_parser("demo-cases", help="isi dasbor dengan kasus contoh dari foto uji SD-198")
     p.add_argument("--images-root", default=str(config.ROOT), help="folder yang berisi ProjectML_Kulit/images_sd198")

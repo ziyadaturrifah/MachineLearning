@@ -18,3 +18,4 @@ results/**/local_only/
 
 # data lokal aplikasi dokter (akun, riwayat, foto): jangan di-commit
 instance/
+tools/
