@@ -5,12 +5,14 @@ import numpy as np
 import streamlit as st
 import timm
 import torch
-from PIL import Image, ImageEnhance, ImageFilter
+from PIL import Image
 from torchvision import transforms
 
 from pytorch_grad_cam import GradCAM
 from pytorch_grad_cam.utils.image import show_cam_on_image
 from pytorch_grad_cam.utils.model_targets import ClassifierOutputTarget
+
+from quality import quality as photo_quality
 
 
 ROOT = Path(__file__).resolve().parent
@@ -88,37 +90,6 @@ def load_demo_models():
         signature,
     )
     return models, classes, device, model_source
-
-
-def quality_check(image):
-    gray = np.asarray(image.convert("L"), dtype=np.float32)
-    brightness = float(gray.mean())
-    contrast = float(gray.std())
-    edge = np.asarray(image.convert("L").filter(ImageFilter.FIND_EDGES), dtype=np.float32)
-    edge_score = float(edge.std())
-
-    mode_a = brightness < 65 or brightness > 210 or contrast < 25
-    mode_b = contrast < 12 or edge_score < 8
-    return {
-        "brightness": brightness,
-        "contrast": contrast,
-        "edge_score": edge_score,
-        "mode_a": mode_a,
-        "mode_b": mode_b,
-    }
-
-
-def improve_photo(image):
-    np_image = np.asarray(image.convert("RGB"), dtype=np.float32)
-    mean = float(np_image.mean())
-
-    if mean < 100:
-        image = ImageEnhance.Brightness(image).enhance(1.25)
-    elif mean > 180:
-        image = ImageEnhance.Brightness(image).enhance(0.85)
-
-    image = ImageEnhance.Contrast(image).enhance(1.12)
-    return image
 
 
 def predict(models, classes, device, image, mode):
@@ -204,31 +175,30 @@ def main():
         return
 
     image = Image.open(uploaded).convert("RGB")
-    quality = quality_check(image)
+    processed, quality = photo_quality.prepare(image)
     left, right = st.columns(2)
     with left:
         st.subheader("Foto asli")
         st.image(image, use_container_width=True)
     with right:
         st.subheader("Pemeriksaan kualitas")
-        st.write(f"Kecerahan: **{quality['brightness']:.1f}**")
-        st.write(f"Kontras: **{quality['contrast']:.1f}**")
-        st.write(f"Ketajaman: **{quality['edge_score']:.1f}**")
+        st.write(f"Kecerahan: **{quality['brightness']:.1f}** (gelap jika < {photo_quality.DARK_THRESHOLD:.0f})")
+        st.write(f"Ketajaman: **{quality['sharpness']:.1f}** (buram jika < {photo_quality.BLUR_THRESHOLD:.0f})")
+        st.write(f"Status: **{quality['status']}**")
 
-    if quality["mode_b"]:
-        st.error(
-            "Mode B - FOTO DITOLAK: foto terlalu buram atau kontras terlalu rendah."
-        )
+    if processed is None:
+        st.error(quality["message"])
         return
 
-    processed = improve_photo(image) if quality["mode_a"] else image
-    if quality["mode_a"]:
-        st.info("Mode A - foto ditingkatkan kecerahan/kontrasnya sebelum prediksi.")
+    if quality["action"] == "enhance":
+        st.info(quality["message"])
         st.image(
             processed,
-            caption="Foto setelah peningkatan",
+            caption="Foto setelah peningkatan kecerahan (Mode A)",
             use_container_width=True,
         )
+    elif quality["status"] != "ok":
+        st.warning(quality["message"])
 
     predictions = predict(models, classes, device, processed, mode)
     top_class, top_probability = predictions[0]

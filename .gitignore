@@ -9,3 +9,9 @@ ProjectML_Kulit/*.pt
 ProjectML_Kulit/results_sd198_cleaned/*.pt
 ProjectML_Kulit/results_sd198_cleaned/deployment_trainval/*.pt
 ProjectML_Kulit/results_sd198_cleaned/seed_experiment/
+
+# model hasil train/train.py (unggah ke GitHub Releases)
+models/*.pt
+# turunan gambar dataset, jangan di-commit
+results/**/local_only/
+.pytest_cache/
