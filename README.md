@@ -98,6 +98,15 @@ kombinasi itu belum dievaluasi pada test set.
 Pemeriksaan kualitas foto belum divalidasi klinis, dan angka keyakinan model
 bukan probabilitas terkalibrasi. Ini **belum merupakan APK Android**.
 
+## Aplikasi dokter (login dan dasbor)
+
+Selain demo sederhana, ada aplikasi lengkap dengan login dokter, analisis foto,
+riwayat kasus, dan dasbor. Panduan ada di [app/README.md](app/README.md).
+
+```powershell
+streamlit run app_dokter.py
+```
+
 ## Hasil
 
 Hasil final di test set (115 foto), detail di [eval/README.md](eval/README.md)
