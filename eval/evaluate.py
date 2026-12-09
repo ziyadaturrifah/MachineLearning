@@ -139,7 +139,7 @@ def summary_row(name, y, p):
     lo, hi = wilson(k, n)
     f_lo, f_hi = bootstrap_macro_f1(y, p)
     return {
-        "model": name, "n_test": n, "akurasi": k / n, "akurasi_ci_low": lo, "akurasi_ci_high": hi,
+        "model": name, "n": n, "akurasi": k / n, "akurasi_ci_low": lo, "akurasi_ci_high": hi,
         "macro_f1": f1_score(y, p, average="macro", zero_division=0),
         "macro_f1_ci_low": f_lo, "macro_f1_ci_high": f_hi,
     }
@@ -205,6 +205,8 @@ def parse_args():
                     help="anggota ensemble (default: semua model di --models)")
     ap.add_argument("--img-size", type=int, default=224)
     ap.add_argument("--tta", action="store_true", help="rata-rata dengan flip horizontal/vertikal")
+    ap.add_argument("--subset", default="test", choices=["test", "val"],
+                    help="bagian data yang dievaluasi (val untuk memilih model)")
     ap.add_argument("--tag", default="", help="subfolder hasil, misalnya v2")
     ap.add_argument("--no-brightness", action="store_true", help="lewati uji kecerahan")
     return ap.parse_args()
@@ -222,9 +224,9 @@ def main():
     classes = json.loads(args.classes.read_text(encoding="utf-8"))
     frame = pd.read_csv(args.split)
     train_df = frame[frame["split"] == "train"]
-    test_df = frame[frame["split"] == "test"].reset_index(drop=True)
+    test_df = frame[frame["split"] == args.subset].reset_index(drop=True)
     y = test_df["y"].to_numpy()
-    print(f"Perangkat: {device} | test: {len(test_df)} foto | kelas: {classes}")
+    print(f"Perangkat: {device} | {args.subset}: {len(test_df)} foto | kelas: {classes}")
 
     images = [Image.open(ROOT / p).convert("RGB") for p in test_df["path"]]
 
@@ -252,7 +254,7 @@ def main():
         table, cm = metrics_table(y, p, classes)
         table.to_csv(out / f"{name}_per_kelas.csv", index=False)
         pd.DataFrame(cm, index=classes, columns=classes).to_csv(out / f"{name}_confusion.csv")
-        plot_confusion(cm, classes, f"{name} (test, n={len(y)})", out / f"{name}_confusion.png")
+        plot_confusion(cm, classes, f"{name} ({args.subset}, n={len(y)})", out / f"{name}_confusion.png")
         confused_pairs(cm, classes).to_csv(out / f"{name}_pasangan_tertukar.csv", index=False)
         wrong = test_df.assign(prediksi=[classes[i] for i in p], yakin=pr.max(1))
         wrong[wrong["prediksi"] != wrong["kelas"]][["filename", "label_asli", "kelas", "prediksi", "yakin"]] \
@@ -322,7 +324,7 @@ def main():
 
     meta = {"split": rel(args.split),
             "weights_dir": rel(args.weights_dir), "models": args.models, "ensemble": members, "tta": args.tta,
-            "img_size": args.img_size, "device": str(device), "n_test": int(len(y))}
+            "img_size": args.img_size, "device": str(device), "subset": args.subset, "n": int(len(y))}
     (out / "evaluasi_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     print(f"\nHasil tersimpan di {out}")
 
