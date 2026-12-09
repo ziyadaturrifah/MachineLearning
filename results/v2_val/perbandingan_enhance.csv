@@ -1,0 +1,11 @@
+faktor_gelap,varian,akurasi_val,model,n
+1.0,asli,0.8596491228070176,convnext_tiny,114
+0.6,gelap,0.8596491228070176,convnext_tiny,114
+0.6,gamma_L + CLAHE,0.7543859649122807,convnext_tiny,114
+0.6,gamma_L,0.8508771929824561,convnext_tiny,114
+0.4,gelap,0.8245614035087719,convnext_tiny,114
+0.4,gamma_L + CLAHE,0.7631578947368421,convnext_tiny,114
+0.4,gamma_L,0.8421052631578947,convnext_tiny,114
+0.25,gelap,0.7894736842105263,convnext_tiny,114
+0.25,gamma_L + CLAHE,0.8245614035087719,convnext_tiny,114
+0.25,gamma_L,0.8245614035087719,convnext_tiny,114

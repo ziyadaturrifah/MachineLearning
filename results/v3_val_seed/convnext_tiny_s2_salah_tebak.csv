@@ -1,0 +1,10 @@
+filename,label_asli,kelas,prediksi,yakin
+043000VB.jpg,Seborrheic_Dermatitis,dermatitis seboroik,psoriasis,0.92617184
+042941HB.jpg,Seborrheic_Dermatitis,dermatitis seboroik,psoriasis,0.88855785
+043416HB.jpg,Inverse_Psoriasis,psoriasis,jamur (tinea),0.8073041
+038130HB.jpg,Tinea_Corporis,jamur (tinea),eksim,0.7285383
+10326-DSC01667.jpg,Nummular_Eczema,eksim,psoriasis,0.608439
+029921VB.jpg,Dry_Skin_Eczema,eksim,jamur (tinea),0.5796008
+037293VB.jpg,Tinea_Faciale,jamur (tinea),dermatitis seboroik,0.514174
+044437HB.jpg,Scalp_Psoriasis,psoriasis,dermatitis seboroik,0.49772722
+10215-1.jpg,Nummular_Eczema,eksim,jamur (tinea),0.45627636

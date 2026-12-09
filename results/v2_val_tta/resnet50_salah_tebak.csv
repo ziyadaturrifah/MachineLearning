@@ -1,0 +1,31 @@
+filename,label_asli,kelas,prediksi,yakin
+044471VB.jpg,Inverse_Psoriasis,psoriasis,dermatitis seboroik,0.9717601
+044437HB.jpg,Scalp_Psoriasis,psoriasis,dermatitis seboroik,0.87586296
+042941HB.jpg,Seborrheic_Dermatitis,dermatitis seboroik,psoriasis,0.8278841
+044358VB.jpg,Inverse_Psoriasis,psoriasis,dermatitis seboroik,0.80486226
+043000VB.jpg,Seborrheic_Dermatitis,dermatitis seboroik,psoriasis,0.72751963
+038130HB.jpg,Tinea_Corporis,jamur (tinea),eksim,0.7203176
+029319VB.jpg,Dyshidrosiform_Eczema,eksim,jamur (tinea),0.67658615
+037916VB.jpg,Tinea_Corporis,jamur (tinea),eksim,0.65390056
+029921VB.jpg,Dry_Skin_Eczema,eksim,jamur (tinea),0.62771827
+038586VB.jpg,Tinea_Faciale,jamur (tinea),dermatitis seboroik,0.6017622
+037419HB.jpg,Tinea_Corporis,jamur (tinea),eksim,0.5943146
+043416HB.jpg,Inverse_Psoriasis,psoriasis,dermatitis seboroik,0.5658967
+044161HB.jpg,Eczema,eksim,psoriasis,0.5398838
+036892HB.jpg,Tinea_Manus,jamur (tinea),psoriasis,0.51736856
+029326HB.jpg,Dyshidrosiform_Eczema,eksim,jamur (tinea),0.5003896
+036317VB.jpg,Tinea_Pedis,jamur (tinea),eksim,0.5000737
+044172HB.jpg,Infantile_Atopic_Dermatitis,eksim,dermatitis seboroik,0.4994228
+038620VB.jpg,Tinea_Faciale,jamur (tinea),dermatitis seboroik,0.47548112
+037069VB.jpg,Tinea_Manus,jamur (tinea),eksim,0.45439506
+042880HB.jpg,Eczema,eksim,jamur (tinea),0.4505877
+044814VB.jpg,Inverse_Psoriasis,psoriasis,dermatitis seboroik,0.45047802
+037538HB.jpg,Tinea_Corporis,jamur (tinea),psoriasis,0.42931476
+10326-DSC01667.jpg,Nummular_Eczema,eksim,psoriasis,0.42286006
+10410-DSC02882.jpg,Tinea_Corporis,jamur (tinea),eksim,0.41845986
+044616VB.jpg,Inverse_Psoriasis,psoriasis,dermatitis seboroik,0.4153178
+038246HB.jpg,Tinea_Cruris,jamur (tinea),eksim,0.40538305
+037293VB.jpg,Tinea_Faciale,jamur (tinea),dermatitis seboroik,0.36609387
+037998VB.jpg,Tinea_Corporis,jamur (tinea),eksim,0.35744005
+043133HB.jpg,Seborrheic_Dermatitis,dermatitis seboroik,jamur (tinea),0.34901124
+038095VB.jpg,Tinea_Faciale,jamur (tinea),dermatitis seboroik,0.34035408

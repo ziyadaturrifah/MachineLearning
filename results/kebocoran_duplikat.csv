@@ -1,0 +1,3 @@
+foto_a,split_a,kelas_a,foto_b,split_b,kelas_b,jarak_hamming
+043855VB.jpg,val,eksim,043855VB1.jpg,train,eksim,0
+043940VB.jpg,train,eksim,043940VB2.jpg,train,eksim,0
