@@ -8,10 +8,24 @@ tabel serta gambar ke `results/`.
 
 ```powershell
 # dari root repo, setelah dataset disiapkan (python prepare_sd198.py)
-python eval/evaluate.py                                   # model lama (folder results_sd198_cleaned)
-python eval/evaluate.py --weights-dir models --tag v2     # model hasil train/train.py
-python eval/evaluate.py --weights-dir models --tag v2_tta --tta
+python eval/evaluate.py --tag v1_model_lama               # checkpoint lama (folder results_sd198_cleaned)
+
+# model hasil train/train.py: pilih model dulu di data VALIDASI ...
+python eval/evaluate.py --weights-dir models --models resnet50 efficientnet_b0 convnext_tiny ensemble --subset val --no-brightness --tag v2_val
+python eval/compare_enhance.py                            # varian Mode A di data validasi
+# ... baru buka test set sekali
+python eval/evaluate.py --weights-dir models --models resnet50 efficientnet_b0 convnext_tiny ensemble --tag v2
+
+python eval/check_leakage.py                              # cek foto kembar antar-split
 ```
+
+## Hasil yang dilaporkan
+
+| Folder | Isi |
+|---|---|
+| `results/v1_model_lama/` | checkpoint lama yang dibagikan (akurasi test 41,7%; tidak cocok dengan angka 54,8% di README lama) |
+| `results/v2_val/`, `results/v2_val_tta/` | pemilihan model di data validasi; `perbandingan_enhance.csv` = alasan CLAHE dimatikan |
+| `results/v2/` | **hasil final di test set** (ConvNeXt-Tiny dipilih sebelum test dibuka) |
 
 File model yang dicari: `<weights-dir>/resnet50_best.pt` dan
 `<weights-dir>/efficientnet_b0_best.pt`. Pilih model dengan `--models`, misalnya
