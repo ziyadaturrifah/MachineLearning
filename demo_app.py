@@ -27,7 +27,8 @@ DISCLAIMER = "Hasil ini bukan diagnosis. Konfirmasi dengan pemeriksaan penunjang
 # Model hasil train/train.py (models/) didahulukan; checkpoint lama di
 # results_sd198_cleaned/ hanya cadangan. Lihat eval/README.md untuk angka test.
 MODEL_FILES = {
-    "convnext_tiny": [MODELS_DIR / "convnext_tiny_best.pt"],
+    # Model final: ConvNeXt-Tiny seed 2, dipilih dari macro-F1 validasi tertinggi.
+    "convnext_tiny": [MODELS_DIR / "convnext_tiny_s2_best.pt"],
     "efficientnet_b0": [MODELS_DIR / "efficientnet_b0_best.pt", RESULTS_DIR / "efficientnet_b0_best.pt"],
     "resnet50": [MODELS_DIR / "resnet50_best.pt", RESULTS_DIR / "resnet50_best.pt"],
 }
@@ -36,8 +37,8 @@ MODEL_LABELS = {
     "efficientnet_b0": "EfficientNet-B0",
     "resnet50": "ResNet50",
 }
-# Hasil test set model di folder models/ (results/v2/ringkasan_evaluasi.csv).
-TEST_ACCURACY = {"convnext_tiny": 0.826, "efficientnet_b0": 0.783, "resnet50": 0.670}
+# Hasil test set model di folder models/ (results/v3/ringkasan_evaluasi.csv).
+TEST_ACCURACY = {"convnext_tiny": 0.835, "efficientnet_b0": 0.783, "resnet50": 0.670}
 
 TRANSFORM = transforms.Compose(
     [transforms.Resize((224, 224)), transforms.ToTensor(), transforms.Normalize(MEAN, STD)]
@@ -72,7 +73,7 @@ def load_demo_models():
     found = available_models()
     if not found:
         raise FileNotFoundError(
-            "Tidak ada file model. Letakkan convnext_tiny_best.pt (dari GitHub Releases) "
+            "Tidak ada file model. Letakkan convnext_tiny_s2_best.pt (dari GitHub Releases) "
             f"di {MODELS_DIR}, atau latih dengan python train/train.py."
         )
     paths = tuple((arch, str(path)) for arch, path in found.items())
