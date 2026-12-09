@@ -92,6 +92,19 @@ def eval_transform(size: int):
     )
 
 
+def model_spec(name: str, default_size: int) -> tuple[str, int]:
+    """Arsitektur timm dan ukuran gambar untuk nama model.
+
+    Jika results/training/<nama>_config.json ada (hasil train/train.py), ambil
+    arch dan img_size dari sana; jika tidak, nama dianggap nama arsitektur.
+    """
+    cfg = ROOT / "results" / "training" / f"{name}_config.json"
+    if cfg.is_file():
+        meta = json.loads(cfg.read_text(encoding="utf-8"))
+        return meta["arch"], int(meta.get("img_size", default_size))
+    return name, default_size
+
+
 def load_model(arch: str, weights: Path, n_classes: int, device):
     model = timm.create_model(arch, pretrained=False, num_classes=n_classes)
     state = torch.load(weights, map_location="cpu", weights_only=True)
@@ -252,10 +265,11 @@ def main():
     archs = [m for m in args.models if m != "ensemble"]
     members = args.ensemble or archs or ["resnet50", "efficientnet_b0"]
     archs = list(dict.fromkeys(archs + (members if "ensemble" in args.models else [])))
-    models = {a: load_model(a, args.weights_dir / f"{a}_best.pt", len(classes), device) for a in archs}
+    specs = {a: model_spec(a, args.img_size) for a in archs}
+    models = {a: load_model(specs[a][0], args.weights_dir / f"{a}_best.pt", len(classes), device) for a in archs}
 
     def run(imgs):
-        probs = {a: predict_probs(m, imgs, args.img_size, device, tta=args.tta) for a, m in models.items()}
+        probs = {a: predict_probs(m, imgs, specs[a][1], device, tta=args.tta) for a, m in models.items()}
         if "ensemble" in args.models:
             probs["ensemble"] = np.mean([probs[a] for a in members], axis=0)
         return {k: v for k, v in probs.items() if k in args.models}
