@@ -49,6 +49,8 @@ DEFAULT_SPLIT = DATA_DIR / "split.csv"
 DEFAULT_CLASSES = DATA_DIR / "classes.json"
 MEAN, STD = (0.485, 0.456, 0.406), (0.229, 0.224, 0.225)
 DARKEN_FACTORS = (0.6, 0.4, 0.25)
+# ambang keyakinan yang dipakai demo (demo_app.CONFIDENCE_THRESHOLD), ditetapkan sebelum evaluasi
+CONFIDENCE_THRESHOLD = 0.70
 SEED = 42
 
 
@@ -143,6 +145,22 @@ def summary_row(name, y, p):
         "macro_f1": f1_score(y, p, average="macro", zero_division=0),
         "macro_f1_ci_low": f_lo, "macro_f1_ci_high": f_hi,
     }
+
+
+def confidence_table(y, probs, threshold=CONFIDENCE_THRESHOLD):
+    """Akurasi pada foto yang yakin (>= ambang) vs tidak yakin, plus akurasi top-2."""
+    conf = probs.max(1)
+    correct = probs.argmax(1) == y
+    top2 = (np.argsort(-probs, axis=1)[:, :2] == y[:, None]).any(1)
+    rows = []
+    for group, mask in (("yakin (>= ambang)", conf >= threshold), ("tidak yakin (< ambang)", conf < threshold),
+                        ("semua", np.ones_like(correct))):
+        k, n = int(correct[mask].sum()), int(mask.sum())
+        lo, hi = wilson(k, n)
+        rows.append({"kelompok": group, "ambang": threshold, "n": n, "benar": k,
+                     "akurasi": k / n if n else float("nan"), "ci_low": lo, "ci_high": hi,
+                     "akurasi_top2": float(top2[mask].mean()) if n else float("nan")})
+    return pd.DataFrame(rows)
 
 
 def plot_confusion(cm, classes, title, path):
@@ -262,6 +280,7 @@ def main():
         error_grid(test_df, pr, classes, local / f"{name}_contoh_salah.png")
         pd.DataFrame(pr, columns=classes).assign(filename=test_df["filename"], y=y) \
             .to_csv(out / f"{name}_probabilitas_test.csv", index=False)
+        confidence_table(y, pr).to_csv(out / f"{name}_analisis_keyakinan.csv", index=False)
         print(f"\n=== {name} ===")
         print(table.round(3).to_string(index=False))
 
