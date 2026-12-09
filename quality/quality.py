@@ -44,6 +44,10 @@ REJECT_UNUSABLE = True
 # ===== PENINGKATAN KECERAHAN (Mode A) =====
 TARGET_BRIGHTNESS = 135.0     # target rata-rata kanal V setelah enhance
 MAX_GAMMA_BOOST = 3.0         # batas koreksi gamma supaya foto tidak "pecah"
+# CLAHE dimatikan secara bawaan: pada data validasi, CLAHE menurunkan akurasi
+# ConvNeXt-Tiny pada foto gelap (mis. 0,825 -> 0,763 pada faktor gelap 0,4),
+# sedangkan koreksi gamma saja memulihkannya (0,842). Lihat docs/bab_preprocessing.md.
+USE_CLAHE = False
 CLAHE_CLIP_LIMIT = 2.0
 CLAHE_TILE_GRID = (8, 8)
 
@@ -137,7 +141,7 @@ def enhance(img: ImageLike) -> Image.Image:
       1. Koreksi gamma pada kanal L (ruang warna LAB) sampai rata-rata kecerahan
          mendekati TARGET_BRIGHTNESS. Hanya kanal L yang diubah, jadi rona warna
          (kanal a dan b) tetap sama.
-      2. CLAHE ringan pada kanal L untuk memulihkan kontras lokal.
+      2. Opsional (USE_CLAHE): CLAHE ringan pada kanal L untuk kontras lokal.
     Foto yang sudah cukup terang dikembalikan tanpa perubahan kecerahan.
     """
     rgb = _to_rgb_array(img)
@@ -154,8 +158,9 @@ def enhance(img: ImageLike) -> Image.Image:
         lut = np.array([((i / 255.0) ** gamma) * 255.0 for i in range(256)], dtype=np.float32)
         l_channel = cv2.LUT(l_channel, np.clip(lut, 0, 255).astype(np.uint8))
 
-    clahe = cv2.createCLAHE(clipLimit=CLAHE_CLIP_LIMIT, tileGridSize=CLAHE_TILE_GRID)
-    l_channel = clahe.apply(l_channel)
+    if USE_CLAHE:
+        clahe = cv2.createCLAHE(clipLimit=CLAHE_CLIP_LIMIT, tileGridSize=CLAHE_TILE_GRID)
+        l_channel = clahe.apply(l_channel)
 
     out = cv2.cvtColor(cv2.merge([l_channel, a_channel, b_channel]), cv2.COLOR_LAB2RGB)
     return Image.fromarray(out)

@@ -31,10 +31,23 @@ ubah satu baris di `quality.py`: `REJECT_UNUSABLE = False`. Dengan begitu foto
 sangat gelap tetap dinaikkan kecerahannya dan foto buram tetap diprediksi
 dengan peringatan.
 
-`enhance` mengoreksi gamma **hanya pada kanal L (ruang warna LAB)** lalu
-menerapkan CLAHE ringan. Kanal warna a dan b tidak diubah, sehingga warna lesi
-(merah, kecokelatan, bersisik putih) tetap terjaga. Koreksi gamma dibatasi
-(`MAX_GAMMA_BOOST = 3`) supaya foto tidak terlalu terang atau pecah.
+`enhance` mengoreksi gamma **hanya pada kanal L (ruang warna LAB)**. Kanal
+warna a dan b tidak diubah, sehingga warna lesi (merah, kecokelatan, bersisik
+putih) tetap terjaga. Koreksi gamma dibatasi (`MAX_GAMMA_BOOST = 3`) supaya foto
+tidak terlalu terang atau pecah.
+
+CLAHE tersedia tetapi **dimatikan** (`USE_CLAHE = False`). Pada data validasi
+(114 foto, ConvNeXt-Tiny), foto yang digelapkan lalu diberi gamma + CLAHE justru
+lebih sering salah ditebak daripada foto gelapnya sendiri, sedangkan gamma saja
+memulihkan akurasi:
+
+| Faktor gelap | Foto gelap | Gamma + CLAHE | Gamma saja |
+|---|---:|---:|---:|
+| 0,60 | 0,860 | 0,754 | 0,851 |
+| 0,40 | 0,825 | 0,763 | 0,842 |
+| 0,25 | 0,789 | 0,825 | 0,825 |
+
+(akurasi validasi; foto asli 0,860)
 
 ## Mengapa ambangnya 85 dan 20
 
