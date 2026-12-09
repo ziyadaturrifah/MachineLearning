@@ -23,7 +23,7 @@ python eval/check_leakage.py                              # cek foto kembar anta
 
 | Folder | Isi |
 |---|---|
-| `results/v1_model_lama/` | checkpoint lama yang dibagikan (akurasi test 41,7%; tidak cocok dengan angka 54,8% di README lama) |
+| `results/v1_model_lama/` | checkpoint lama yang diterima lewat berkas bersama (akurasi test 41,7%). Checkpoint ResNet50 asli di laptop pembuat notebook tetap memberi 54,8% saat dievaluasi ulang pada 9 Des 2026, jadi kemungkinan berkas yang dibagikan berbeda versi |
 | `results/v2_val/`, `results/v2_val_tta/` | pemilihan model di data validasi; `perbandingan_enhance.csv` = alasan CLAHE dimatikan |
 | `results/v2/` | putaran 2 di test set (ConvNeXt-Tiny seed 42) |
 | `results/v3_val_seed/`, `results/v3_val_semua/` | putaran 3: 5 kandidat ConvNeXt (3 seed, 288 px, ConvNeXt-Small) dan ensemble, di data validasi |

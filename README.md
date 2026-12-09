@@ -49,79 +49,100 @@ Minta dokter mengonfirmasi pemetaan subtipe sebelum menarik kesimpulan klinis.
 
    Script menghasilkan `ProjectML_Kulit/images_sd198/` dan
    `ProjectML_Kulit/sd198_4classes.csv`. Artefak lokal ini tidak dilacak Git.
-5. Buka `Training_Penyakit_Kulit_VSCode.ipynb`, pilih kernel environment, dan
-   jalankan cell dari atas ke bawah. Training akan menyimpan model, split,
-   riwayat, dan metrik ke `ProjectML_Kulit/results_sd198_cleaned/`.
+5. Latih model dengan `train/train.py` (lihat [train/README.md](train/README.md)).
+   Model tersimpan di `models/`, riwayat dan konfigurasi di `results/training/`.
 
-Notebook melatih 3 epoch classifier ditambah 20 epoch fine-tuning untuk masing-
-masing EfficientNet-B0 dan ResNet50. Evaluasi model menggunakan split stratified
-70% train, 15% validation, dan 15% test.
+Semua model memakai split stratified yang sama di
+`ProjectML_Kulit/results_sd198_cleaned/split.csv`: 70% train, 15% validation,
+dan 15% test (115 foto). Model dipilih dari data validasi; test set hanya dibuka
+sekali di akhir.
+
+## Unduh model
+
+File model (`*.pt`) tidak ada di repo karena ukurannya besar. Unduh dari
+[Releases tag model-v3](https://github.com/ziyadaturrifah/MachineLearning/releases/tag/model-v3)
+lalu taruh di folder `models/`:
+
+| File | Wajib? | Keterangan |
+|---|---|---|
+| `convnext_tiny_s2_best.pt` | **wajib** | model final yang dipakai demo |
+| `efficientnet_b0_best.pt` | opsional | model pembanding |
+| `resnet50_best.pt` | opsional | model pembanding |
+
+Kalau `models/convnext_tiny_s2_best.pt` tidak ada, demo menampilkan peringatan
+merah dan memakai checkpoint lama di `ProjectML_Kulit/results_sd198_cleaned/`,
+yang jauh lebih lemah. Model hanya untuk keperluan akademik kelompok karena
+lisensi mirror dataset belum jelas.
 
 ## Menjalankan demo web
-
-Setelah notebook selesai melatih model:
 
 ```powershell
 pip install -r requirements-demo.txt
 streamlit run demo_app.py
 ```
 
-Demo menggabungkan probabilitas ResNet50 dan EfficientNet-B0, dengan empat
-variasi input saat prediksi: asli, flip horizontal, flip vertikal, dan kedua
-flip. UI juga menyediakan mode ResNet50 saja atau ResNet50 + TTA untuk
-perbandingan saat demo. Pilihan ini bukan jaminan peningkatan akurasi.
+Alur demo:
 
-Pada checkpoint benchmark yang dipilih sebelum refit, validasi internal memberi
-macro F1 0.462 untuk ensemble+TTA versus 0.452 untuk ResNet50 saja; akurasinya
-0.500 versus 0.518. Selisih kecil dan trade-off tersebut hanya untuk memilih
-mode demo—bukan bukti performa lebih baik di populasi baru.
+1. Dokter mengunggah foto lesi.
+2. Modul [quality/](quality/README.md) memeriksa kecerahan dan ketajaman. Foto
+   agak gelap dinaikkan kecerahannya (Mode A); foto sangat gelap atau buram
+   ditolak dan diminta foto ulang (Mode B). Kebijakan menolak masih menunggu
+   persetujuan dokter.
+3. Model ConvNeXt-Tiny menampilkan probabilitas empat kelas, peringatan jika
+   keyakinan di bawah 70%, dan pengingat konfirmasi dengan pemeriksaan penunjang.
+4. Grad-CAM menunjukkan area foto yang paling diperhatikan model.
 
-### Checkpoint final untuk demo
+Pilihan "Ensemble" hanya muncul jika ada lebih dari satu model di `models/`, dan
+kombinasi itu belum dievaluasi pada test set.
 
-Setelah model pembanding dan metode prediksi dikunci, latih model deployment:
+Pemeriksaan kualitas foto belum divalidasi klinis, dan angka keyakinan model
+bukan probabilitas terkalibrasi. Ini **belum merupakan APK Android**.
 
-```powershell
-python train_deployment.py
-```
+## Hasil
 
-Script melatih ulang kedua model dengan seluruh data train+validation
-(647 foto), menaikkan learning rate backbone ResNet50 menjadi `5e-5`, dan
-mengecualikan split test sepenuhnya. Hasilnya disimpan di
-`ProjectML_Kulit/results_sd198_cleaned/deployment_trainval/`. Model final tidak
-dievaluasi pada test set, jadi jangan laporkan angka test untuk checkpoint
-refit ini.
+Hasil final di test set (115 foto), detail di [eval/README.md](eval/README.md)
+dan `results/v3/`:
 
-Pemeriksaan kualitas foto di demo adalah heuristik prototipe, belum divalidasi
-klinis. Peringatan confidence juga bukan probabilitas terkalibrasi.
-
-Ini **belum merupakan APK Android**. Aplikasi native memerlukan konversi model
-dan pengujian runtime tersendiri.
-
-## Hasil benchmark sebelum refit
-
-Satu eksperimen pada subset bersih menghasilkan:
-
-| Model | Akurasi test | Macro F1 |
+| Model | Akurasi test (IK 95%) | Macro-F1 |
 |---|---:|---:|
-| Baseline kelas mayoritas | 35.7% | 0.131 |
-| EfficientNet-B0 | 46.1% | 0.434 |
-| ResNet50 | 54.8% | 0.510 |
+| Baseline kelas mayoritas | 35,7% | 0,131 |
+| ResNet50 | 67,0% | 0,636 |
+| EfficientNet-B0 | 78,3% | 0,761 |
+| **ConvNeXt-Tiny seed 2 (model final)** | **83,5%** (75,6–89,2) | **0,824** |
+| Ensemble 3 seed ConvNeXt-Tiny | 85,2% | 0,833 |
 
-Angka ini hasil prototipe, bukan klaim performa klinis. Test set telah dilihat
-berulang saat pengembangan sehingga skor berpotensi optimistis; SD-198 juga tidak
-menyediakan ID pasien, jumlah data terbatas dan kelas tidak seimbang. Jangan
-menganggap hasil ini sebagai validasi independen. Evaluasi dokter dan data uji
-eksternal yang sesuai tetap diperlukan.
+Model final dipilih dari macro-F1 validasi tertinggi, sebelum test set dibuka.
+Tiga seed ConvNeXt-Tiny memberi akurasi test 82,6–86,1% dan tidak berbeda
+bermakna (McNemar, semua p > 0,35). Pasangan yang paling sering tertukar adalah
+eksim dan tinea, sesuai kendala yang disampaikan dokter.
 
-Eksperimen multi-seed tambahan bersifat opsional dan belum menjadi dasar angka
-laporan final.
+Sensitivitas per kelas model final: dermatitis seboroik 89% (hanya 9 foto test),
+eksim 85%, tinea 80%, psoriasis 85%.
+
+Versi awal proyek (notebook, sebelum perbaikan training) mendapat 54,8% untuk
+ResNet50 dan 46,1% untuk EfficientNet-B0. Penyebab rendahnya dijelaskan di
+[train/README.md](train/README.md).
+
+### Keterbatasan
+
+- Angka ini hasil prototipe, bukan klaim performa klinis.
+- SD-198 tidak menyediakan ID pasien, jadi foto pasien yang sama bisa ada di
+  train dan test. Cek foto kembar menemukan satu pasangan identik antara val dan
+  train (`results/kebocoran_duplikat.csv`).
+- Data sedikit (762 foto) dan kelas tidak seimbang; dermatitis seboroik hanya 60
+  foto.
+- Foto SD-198 berasal dari atlas daring, belum tentu mirip foto ponsel di
+  tempat praktik. Evaluasi dokter dan data uji eksternal tetap diperlukan.
 
 ## Berkas proyek
 
-- `Training_Penyakit_Kulit_VSCode.ipynb` — pipeline training/evaluasi.
 - `prepare_sd198.py` — ekstraksi subset dataset dan pembuatan manifest.
-- `demo_app.py` — prototipe demo browser berbasis Streamlit.
-- `run_seed_experiment.py` — runner eksperimen multi-seed opsional.
+- `train/` — training model ([README](train/README.md)).
+- `eval/` — evaluasi, cek kebocoran data, dan cek watermark ([README](eval/README.md)).
+- `quality/` — modul kualitas foto beserta tesnya ([README](quality/README.md)).
+- `demo_app.py` — demo browser berbasis Streamlit.
+- `results/` — semua tabel dan gambar hasil evaluasi.
+- `Training_Penyakit_Kulit_VSCode.ipynb`, `train_deployment.py`,
+  `run_seed_experiment.py` — pipeline versi awal, disimpan sebagai riwayat.
 
-Dataset, foto, checkpoint model, dan cache tidak disertakan. Setelah training,
-checkpoint disimpan lokal karena ukuran dan status izin distribusinya.
+Dataset, foto, checkpoint model, dan cache tidak disertakan di repo.
