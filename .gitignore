@@ -15,3 +15,6 @@ models/*.pt
 # turunan gambar dataset, jangan di-commit
 results/**/local_only/
 .pytest_cache/
+
+# data lokal aplikasi dokter (akun, riwayat, foto): jangan di-commit
+instance/
