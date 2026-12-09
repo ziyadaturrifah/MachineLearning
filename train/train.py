@@ -204,7 +204,11 @@ def main():
               f"val acc {acc:.3f} macroF1 {f1:.3f}{flag}", flush=True)
 
     pd.DataFrame(hist).to_csv(args.out_results / f"{name}_history.csv", index=False)
-    meta = {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(args).items()}
+    def rel(path: Path) -> str:  # path relatif supaya tidak memuat folder pribadi
+        path = path.resolve()
+        return path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.name
+
+    meta = {k: (rel(v) if isinstance(v, Path) else v) for k, v in vars(args).items()}
     meta.update(backbone_lr=backbone_lr, best_val_macro_f1=best, classes=classes,
                 minutes=round((time.time() - t0) / 60, 1))
     (args.out_results / f"{name}_config.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
