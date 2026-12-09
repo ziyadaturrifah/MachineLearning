@@ -45,7 +45,7 @@ Aturan ditetapkan sebelum melihat angka: macro-F1 validasi tertinggi; jika ensem
 
 Seed 2 dipilih. Seed 1 kebetulan lebih tinggi di test, tetapi memilih berdasarkan
 test berarti test ikut dipakai untuk tuning. Selisih antar-seed (82,6–86,1%) dan
-McNemar (semua p > 0,5) menunjukkan ketiganya setara secara statistik: kemampuan
+McNemar antar-seed (semua p > 0,35) menunjukkan ketiganya setara secara statistik: kemampuan
 model di data ini sekitar 83–86%.
 
 Nama model bebas (misalnya `convnext_tiny_s2`): arsitektur dan ukuran gambar
