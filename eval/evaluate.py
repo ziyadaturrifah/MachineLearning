@@ -313,8 +313,12 @@ def main():
         ax.legend(fontsize=7); ax.grid(alpha=0.3)
         fig.tight_layout(); fig.savefig(out / "uji_kecerahan.png", dpi=150); plt.close(fig)
 
-    meta = {"split": str(args.split.relative_to(ROOT)) if args.split.is_relative_to(ROOT) else str(args.split),
-            "weights_dir": str(args.weights_dir), "models": args.models, "tta": args.tta,
+    def rel(path: Path) -> str:  # simpan path relatif supaya tidak memuat folder pribadi
+        path = path.resolve()
+        return path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.name
+
+    meta = {"split": rel(args.split),
+            "weights_dir": rel(args.weights_dir), "models": args.models, "tta": args.tta,
             "img_size": args.img_size, "device": str(device), "n_test": int(len(y))}
     (out / "evaluasi_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     print(f"\nHasil tersimpan di {out}")
