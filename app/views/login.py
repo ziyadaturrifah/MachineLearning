@@ -46,7 +46,7 @@ def render() -> None:
     with right:
         flash = st.session_state.pop("flash", None)
         with st.container(key="card_login"):
-            theme.html_block('<div class="login-h">Selamat datang, dok</div>'
+            theme.html_block('<div class="login-h">Selamat datang, Dokter</div>'
                              '<div class="login-p">Masuk untuk membuka analisis foto, riwayat, dan dasbor.</div>')
             if flash:
                 st.info(flash, icon=":material/schedule:")
