@@ -106,21 +106,25 @@ def predict(models, classes, device, image, model_names):
     return [(classes[index], float(probabilities[index])) for index in order]
 
 
-def gradcam_layer(model):
-    """Lapisan konvolusi terakhir untuk Grad-CAM, sesuai arsitektur."""
+def gradcam_layers(model):
+    """Lapisan target Grad-CAM sesuai arsitektur.
+
+    ConvNeXt: gabungan dua tahap terakhir (14x14 dan 7x7). Tahap terakhir saja
+    hanya 7x7 sehingga peta panasnya berupa satu bercak berbentuk belah ketupat.
+    """
     if hasattr(model, "layer4"):        # ResNet
-        return model.layer4[-1]
+        return [model.layer4[-1]]
     if hasattr(model, "stages"):        # ConvNeXt
-        return model.stages[-1]
+        return [model.stages[-2], model.stages[-1]]
     if hasattr(model, "conv_head"):     # EfficientNet
-        return model.conv_head
+        return [model.conv_head]
     raise ValueError(f"Lapisan Grad-CAM untuk {type(model).__name__} belum diatur")
 
 
 def gradcam_overlay(model, image, device, class_index):
     tensor = TRANSFORM(image).unsqueeze(0).to(device)
     rgb = np.asarray(image.resize((224, 224)), dtype=np.float32) / 255.0
-    with GradCAM(model=model, target_layers=[gradcam_layer(model)]) as cam:
+    with GradCAM(model=model, target_layers=gradcam_layers(model)) as cam:
         heatmap = cam(input_tensor=tensor, targets=[ClassifierOutputTarget(class_index)])[0]
     return show_cam_on_image(rgb, heatmap, use_rgb=True)
 
