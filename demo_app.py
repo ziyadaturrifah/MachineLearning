@@ -82,17 +82,30 @@ def load_demo_models():
     return load_models(paths, device_name, signature)
 
 
+def is_current_model(arch):
+    """True jika model diambil dari models/ (hasil train/train.py), bukan checkpoint lama."""
+    path = available_models().get(arch)
+    return path is not None and path.parent == MODELS_DIR
+
+
 def prediction_options(models):
-    """Pilihan model sesuai file yang tersedia (model final di urutan pertama)."""
+    """Pilihan model sesuai file yang tersedia (model final di urutan pertama).
+
+    Ensemble hanya memakai model dari models/. Checkpoint lama jauh lebih lemah,
+    jadi mencampurnya dengan model final justru menurunkan hasil.
+    """
     options = {}
     for arch in MODEL_FILES:
         if arch in models:
             label = MODEL_LABELS[arch]
             if arch == "convnext_tiny":
                 label += " (model final)"
+            elif not is_current_model(arch):
+                label += " (checkpoint lama)"
             options[label] = (arch,)
-    if len(models) > 1:
-        options[f"Ensemble {len(models)} model"] = tuple(models)
+    current = tuple(arch for arch in models if is_current_model(arch))
+    if len(current) > 1:
+        options[f"Ensemble {len(current)} model"] = current
     return options
 
 
@@ -132,22 +145,32 @@ def gradcam_overlay(model, image, device, class_index):
 
 def main():
     st.set_page_config(page_title="Dermatology Demo", layout="wide")
-    st.title("Demo Deteksi Penyakit Kulit")
+    st.title("Demo Pendukung Diagnosis Penyakit Kulit")
     st.warning(
         "Prototipe penelitian untuk membantu dokter membedakan dermatitis seboroik, "
         f"eksim, tinea, dan psoriasis. {DISCLAIMER}"
     )
 
     models, classes, device = load_demo_models()
+    if "convnext_tiny" not in models:
+        st.error(
+            f"Model final (convnext_tiny_s2_best.pt) tidak ditemukan di {MODELS_DIR}. "
+            "Demo memakai checkpoint lama yang jauh lebih lemah. Unduh model dari "
+            "GitHub Releases (tag model-v3), lihat README bagian 'Unduh model'."
+        )
     options = prediction_options(models)
     choice = st.radio("Model", list(options), horizontal=True)
     model_names = options[choice]
-    accuracy = [f"{MODEL_LABELS[a]} {TEST_ACCURACY[a]:.0%}" for a in model_names
-                if a in TEST_ACCURACY and str(available_models()[a]).startswith(str(MODELS_DIR))]
+    if len(model_names) > 1:
+        accuracy_note = " | Kombinasi ensemble ini belum dievaluasi pada test set"
+    elif model_names[0] in TEST_ACCURACY and is_current_model(model_names[0]):
+        arch = model_names[0]
+        accuracy_note = f" | Akurasi pada 115 foto uji SD-198: {MODEL_LABELS[arch]} {TEST_ACCURACY[arch]:.0%}"
+    else:
+        accuracy_note = ""
     st.caption(
-        f"Perangkat: {device}"
-        + (f" | Akurasi pada 115 foto uji SD-198: {', '.join(accuracy)}" if accuracy else "")
-        + ". Foto dari ponsel atau klinik bisa memberi hasil lebih rendah."
+        f"Perangkat: {device}{accuracy_note}. "
+        "Foto dari ponsel atau klinik bisa memberi hasil lebih rendah."
     )
     uploaded = st.file_uploader("Unggah foto kulit", type=["jpg", "jpeg", "png", "webp"])
 
