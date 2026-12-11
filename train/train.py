@@ -40,7 +40,7 @@ import torch
 from PIL import Image
 from sklearn.metrics import f1_score
 from torch import nn
-from torch.utils.data import DataLoader, Dataset
+from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
 from torchvision import transforms
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -111,6 +111,12 @@ def main():
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--trainval", action="store_true",
                     help="latih dengan train+val (tanpa pemilihan checkpoint; untuk model final demo)")
+    ap.add_argument("--init-from", type=Path, default=None,
+                    help="lanjutkan dari bobot model yang sudah dilatih (misalnya model final lama)")
+    ap.add_argument("--sd198-weight", type=float, default=1.0,
+                    help="porsi sampling foto SD-198 dibanding sumber lain (butuh kolom sumber di split)")
+    ap.add_argument("--select-sources", nargs="+", default=None,
+                    help="pilih checkpoint dari rata-rata macro-F1 validasi per sumber ini (misalnya sd198 scin)")
     ap.add_argument("--out-models", type=Path, default=ROOT / "models")
     ap.add_argument("--out-results", type=Path, default=ROOT / "results" / "training")
     args = ap.parse_args()
@@ -146,16 +152,27 @@ def main():
 
     workers = 0 if os.name == "nt" else 2
     g = torch.Generator().manual_seed(args.seed)
+    sample_w = np.ones(len(train_df))
+    if args.sd198_weight != 1.0:
+        sample_w = np.where(train_df["sumber"].to_numpy() == "sd198", args.sd198_weight, 1.0)
+        sampler = WeightedRandomSampler(sample_w, num_samples=len(train_df), replacement=True, generator=g)
+        loader_kw = {"sampler": sampler}
+    else:
+        loader_kw = {"shuffle": True, "generator": g}
     train_dl = DataLoader(SkinDS(tr_imgs, train_df["y"].tolist(), train_tf), batch_size=args.batch_size,
-                          shuffle=True, drop_last=True, num_workers=workers, generator=g, pin_memory=True)
+                          drop_last=True, num_workers=workers, pin_memory=True, **loader_kw)
     val_dl = DataLoader(SkinDS(va_imgs, val_df["y"].tolist(), eval_tf), batch_size=32,
                         num_workers=workers, pin_memory=True)
 
-    counts = np.bincount(train_df["y"], minlength=len(classes))
+    counts = np.bincount(train_df["y"], weights=sample_w, minlength=len(classes))
     class_w = torch.tensor(counts.sum() / (len(counts) * counts), dtype=torch.float32, device=device)
     crit = nn.CrossEntropyLoss(weight=class_w, label_smoothing=args.label_smoothing)
 
-    model = build_model(args.arch, len(classes), args.drop_rate).to(device)
+    model = build_model(args.arch, len(classes), args.drop_rate)
+    if args.init_from:
+        model.load_state_dict(torch.load(args.init_from, map_location="cpu", weights_only=True))
+    model = model.to(device)
+    val_src = val_df["sumber"].to_numpy() if "sumber" in val_df else None
     head_params = list(model.get_classifier().parameters())
     head_ids = {id(p) for p in head_params}
     backbone_params = [p for p in model.parameters() if id(p) not in head_ids]
@@ -195,7 +212,13 @@ def main():
         yv, pv = predict(model, val_dl, device)
         acc = float((pv.argmax(1) == yv).mean())
         f1 = float(f1_score(yv, pv.argmax(1), average="macro"))
-        hist.append({"epoch": epoch, "train_loss": total_loss / seen, "val_acc": acc, "val_macro_f1": f1})
+        row = {"epoch": epoch, "train_loss": total_loss / seen, "val_acc": acc, "val_macro_f1": f1}
+        if args.select_sources:
+            per = [float(f1_score(yv[val_src == src], pv.argmax(1)[val_src == src], average="macro"))
+                   for src in args.select_sources]
+            row.update({f"val_f1_{src}": v for src, v in zip(args.select_sources, per)})
+            f1 = row["val_skor_pilih"] = float(np.mean(per))
+        hist.append(row)
         flag = ""
         if args.trainval or f1 > best:
             best = f1 if not args.trainval else best

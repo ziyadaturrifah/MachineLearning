@@ -1,0 +1,5 @@
+sumber,model_a,model_b,hanya_a_benar,hanya_b_benar,p_mcnemar
+Semua,convnext_tiny_s2,gabungan,11,38,0.00014197068519905542
+SD-198,convnext_tiny_s2,gabungan,4,5,1.0
+SCIN (foto ponsel),convnext_tiny_s2,gabungan,7,27,0.0008213953115046024
+Fitzpatrick17k,convnext_tiny_s2,gabungan,0,6,0.03125

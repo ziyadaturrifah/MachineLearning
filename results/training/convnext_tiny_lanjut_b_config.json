@@ -1,0 +1,32 @@
+{
+  "arch": "convnext_tiny.fb_in22k",
+  "name": "convnext_tiny_lanjut_b",
+  "split": "ProjectML_Kulit/results_gabungan/split.csv",
+  "classes": [
+    "dermatitis seboroik",
+    "eksim",
+    "jamur (tinea)",
+    "psoriasis"
+  ],
+  "epochs": 15,
+  "head_epochs": 0,
+  "batch_size": 16,
+  "img_size": 224,
+  "head_lr": 0.0002,
+  "backbone_lr": 6e-05,
+  "weight_decay": 0.05,
+  "label_smoothing": 0.1,
+  "drop_rate": 0.3,
+  "seed": 2,
+  "trainval": false,
+  "init_from": "convnext_tiny_s2_best.pt",
+  "sd198_weight": 3.0,
+  "select_sources": [
+    "sd198",
+    "scin"
+  ],
+  "out_models": "models",
+  "out_results": "results/training",
+  "best_val_macro_f1": 0.7163131492971944,
+  "minutes": 9.1
+}
