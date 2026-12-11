@@ -12,6 +12,7 @@ from pytorch_grad_cam import GradCAM
 from pytorch_grad_cam.utils.image import show_cam_on_image
 from pytorch_grad_cam.utils.model_targets import ClassifierOutputTarget
 
+from ood import gate as ood_gate
 from quality import quality as photo_quality
 
 
@@ -318,27 +319,75 @@ def uncertain_card(predictions, final_model):
     note(DISCLAIMER)
 
 
-def rejected_view(image, quality):
-    reason = "Foto terlalu gelap" if quality["status"] == "dark" else "Foto buram"
-    detail = (
-        "Foto terlalu gelap sehingga hasil analisis tidak dapat diandalkan."
-        if quality["status"] == "dark"
-        else "Foto terdeteksi buram sehingga hasil analisis tidak dapat diandalkan."
-    )
+QUALITY_STEPS = (
+    "Pegang ponsel dengan stabil menggunakan kedua tangan",
+    "Ketuk layar pada area lesi hingga gambar fokus",
+    "Gunakan pencahayaan terang dengan jarak 15–30 cm",
+)
+UNKNOWN_STEPS = (
+    "Pastikan foto berisi lesi kulit, bukan benda, hewan, atau latar lain",
+    "Ambil foto dari dekat sehingga lesi memenuhi sebagian besar foto",
+    "Sistem hanya mengenali dermatitis seboroik, eksim, tinea, dan psoriasis",
+)
+
+
+def rejected_view(image, badge, title, detail, steps, button):
     left, right = st.columns([1, 1.15], gap="large")
     with left:
         st.image(image, use_container_width=True)
     with right:
-        html(f'<span class="ck-badge ck-bad">{reason}</span>')
+        html(f'<span class="ck-badge ck-bad">{badge}</span>')
+        items = "".join(
+            f'<div class="ck-step"><span class="ck-num">{i}</span>{text}</div>'
+            for i, text in enumerate(steps, start=1)
+        )
         html(f"""
-<h2 class="ck-h" style="font-size:28px;margin:12px 0 8px;line-height:1.15">Foto belum dapat dianalisis</h2>
-<p style="margin:0;font-size:14.5px;line-height:1.5;color:#3F5650">{detail} Silakan ambil ulang foto dengan memperhatikan panduan berikut.</p>
-<div class="ck-steps">
-  <div class="ck-step"><span class="ck-num">1</span>Pegang ponsel dengan stabil menggunakan kedua tangan</div>
-  <div class="ck-step"><span class="ck-num">2</span>Ketuk layar pada area lesi hingga gambar fokus</div>
-  <div class="ck-step"><span class="ck-num">3</span>Gunakan pencahayaan terang dengan jarak 15–30 cm</div>
-</div>""")
-        st.button("Ambil ulang foto", type="primary", use_container_width=True, on_click=reset_photo)
+<h2 class="ck-h" style="font-size:28px;margin:12px 0 8px;line-height:1.15">{title}</h2>
+<p style="margin:0;font-size:14.5px;line-height:1.5;color:#3F5650">{detail}</p>
+<div class="ck-steps">{items}</div>""")
+        st.button(button, type="primary", use_container_width=True, on_click=reset_photo)
+
+
+def quality_rejected(image, quality):
+    dark = quality["status"] == "dark"
+    rejected_view(
+        image,
+        "Foto terlalu gelap" if dark else "Foto buram",
+        "Foto belum dapat dianalisis",
+        ("Foto terlalu gelap" if dark else "Foto terdeteksi buram")
+        + " sehingga hasil analisis tidak dapat diandalkan. "
+        "Silakan ambil ulang foto dengan memperhatikan panduan berikut.",
+        QUALITY_STEPS,
+        "Ambil ulang foto",
+    )
+
+
+def unknown_rejected(image):
+    rejected_view(
+        image,
+        "Tidak dikenali",
+        "Foto tidak dikenali sebagai lesi kulit",
+        "Foto ini terlalu berbeda dari foto lesi yang dipelajari sistem, sehingga tidak dianalisis "
+        "agar tidak menghasilkan tebakan yang menyesatkan. Penyakit kulit di luar empat jenis "
+        "yang dipelajari juga dapat ditolak.",
+        UNKNOWN_STEPS,
+        "Unggah foto lain",
+    )
+
+
+@st.cache_resource
+def load_gate(signature):
+    del signature
+    return ood_gate.load_bank()
+
+
+def is_unknown(models, device, image):
+    """True jika foto di luar sebaran data latih (penjaga foto, ood/gate.py)."""
+    if "convnext_tiny" not in models or not ood_gate.BANK_FILE.is_file():
+        return False
+    bank, k, threshold = load_gate(ood_gate.BANK_FILE.stat().st_mtime_ns)
+    features = ood_gate.embed(models["convnext_tiny"], TRANSFORM(image).unsqueeze(0).to(device))
+    return bool(ood_gate.knn_score(features, bank, k)[0] > threshold)
 
 
 def reset_photo():
@@ -364,6 +413,11 @@ def main():
             "Foto dari ponsel atau klinik bisa memberi hasil lebih rendah daripada foto uji. "
             f"Perangkat: {device}."
         )
+        if not ood_gate.BANK_FILE.is_file() or "convnext_tiny" not in models:
+            st.caption(
+                "Penjaga foto tidak aktif: letakkan feature_bank_convnext_tiny_s2.npz "
+                "(dari GitHub Releases) di folder models/."
+            )
 
     key = st.session_state.get("photo_key", 0)
     placeholder_hero = st.empty()
@@ -389,7 +443,10 @@ def main():
     image = Image.open(source).convert("RGB")
     processed, quality = photo_quality.prepare(image)
     if processed is None:
-        rejected_view(image, quality)
+        quality_rejected(image, quality)
+        return
+    if is_unknown(models, device, processed):
+        unknown_rejected(image)
         return
 
     predictions = predict(models, classes, device, processed, model_names)
