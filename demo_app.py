@@ -1,5 +1,4 @@
 import json
-import re
 from pathlib import Path
 
 import numpy as np
@@ -131,13 +130,12 @@ def gradcam_overlay(model, image, device, class_index):
     return show_cam_on_image(rgb, heatmap, use_rgb=True)
 
 
-PHOTO_GUIDE = """
-- **Cahaya:** foto di tempat terang, sebaiknya cahaya alami dari jendela. Hindari lampu kilat.
-- **Jarak:** sekitar 15–30 cm dari kulit, dengan lesi memenuhi sebagian besar foto.
-- **Fokus:** ketuk layar pada lesi sampai gambar tajam, lalu tahan ponsel dengan stabil.
-- **Sudut:** foto tegak lurus dari atas lesi, jangan miring.
-- **Satu lesi per foto.** Jika ada beberapa lesi, foto satu per satu.
-"""
+DISPLAY_NAMES = {
+    "dermatitis seboroik": "Dermatitis seboroik",
+    "eksim": "Eksim",
+    "jamur (tinea)": "Tinea",
+    "psoriasis": "Psoriasis",
+}
 
 CLASS_HINTS = {
     frozenset({"eksim", "jamur (tinea)"}): (
@@ -145,57 +143,212 @@ CLASS_HINTS = {
     ),
 }
 
+ICON_INFO = (
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+    'stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle>'
+    '<path d="M12 8v5M12 16.5v.5"></path></svg>'
+)
+ICON_CHECK = (
+    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" '
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>'
+)
 
-def clean_message(message):
-    """Hapus istilah internal (Mode A/B) dari pesan modul kualitas."""
-    return re.sub(r"\s*\(Mode [AB]\)", "", message)
+STYLE = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap');
+html, body, .stApp, .stMarkdown, p, label, button, input { font-family: Inter, sans-serif; }
+.ck-step, .ck-bar, .ck-card, .ck-tip, .ck-amber p, .ck-small, .ck-note, .ck-badge, .ck-chip, .ck-pill { font-family: Inter, sans-serif; }
+.block-container { max-width: 820px; padding-top: 2.2rem; padding-bottom: 3rem; }
+h1, h2, h3, .ck-h { font-family: 'Space Grotesk', sans-serif !important; color: #0E2A22; }
+[data-testid="stFileUploaderDropzone"] { background: #FFFFFF; border: 2px dashed #3FB68B; border-radius: 24px; }
+[data-testid="stExpander"] details { background: #FFFFFF; border: none; border-radius: 18px; }
+.stButton > button { border-radius: 16px; min-height: 50px; font-weight: 600; }
+.stTabs [data-baseweb="tab-list"] { gap: 6px; }
+.stTabs [data-baseweb="tab"] { background: #FFFFFF; border-radius: 999px; padding: 6px 16px; }
+[data-testid="stImage"] img { border-radius: 22px; }
+.ck-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.ck-brand { display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; }
+.ck-logo { width: 38px; height: 38px; border-radius: 12px; background: #0E2A22; display: flex; align-items: center; justify-content: center; }
+.ck-pill { font-size: 12px; font-weight: 600; background: #FFFFFF; border: 1.5px solid #0E2A22; border-radius: 999px; padding: 6px 12px; }
+.ck-title { margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.08; letter-spacing: -0.02em; color: #0E2A22; }
+.ck-mark { background: #9BE7C4; padding: 0 8px; border-radius: 10px; }
+.ck-lead { margin: 0 0 14px; font-size: 16px; line-height: 1.5; color: #3F5650; }
+.ck-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.ck-chip { font-size: 13px; font-weight: 600; border-radius: 999px; padding: 7px 13px; }
+.ck-tips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 6px 0 16px; }
+.ck-tip { background: #FFFFFF; border-radius: 18px; padding: 14px 12px; font-size: 14px; font-weight: 600; line-height: 1.35; color: #0E2A22; }
+.ck-tip svg { display: block; margin-bottom: 8px; }
+.ck-note { display: flex; gap: 10px; align-items: flex-start; background: #0E2A22; color: #E3F1EB; border-radius: 18px; padding: 13px 15px; font-size: 13px; line-height: 1.45; }
+.ck-note svg { color: #9BE7C4; flex-shrink: 0; margin-top: 1px; }
+.ck-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 6px 11px; }
+.ck-ok { background: #D7F5E6; color: #0F5B3A; }
+.ck-warn { background: #FFE9A8; color: #5A3E00; }
+.ck-bad { background: #FFD9D6; color: #8A1C14; }
+.ck-card-dark { background: #0E2A22; color: #FFFFFF; border-radius: 26px; padding: 20px; margin: 10px 0 12px; }
+.ck-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ck-big { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 46px; line-height: 1; }
+.ck-pct { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 32px; line-height: 1; color: #9BE7C4; }
+.ck-track { height: 10px; background: #23463B; border-radius: 999px; overflow: hidden; margin: 14px 0 12px; }
+.ck-fill { height: 100%; background: #9BE7C4; border-radius: 999px; }
+.ck-small { font-size: 12.5px; line-height: 1.45; color: #C4DDD3; }
+.ck-card { background: #FFFFFF; border-radius: 22px; padding: 16px 18px; margin-bottom: 12px; }
+.ck-card h4 { margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: #0E2A22; }
+.ck-bar { display: flex; align-items: center; gap: 10px; font-size: 13.5px; margin: 8px 0; color: #0E2A22; }
+.ck-bar span:first-child { width: 140px; }
+.ck-bar .t { flex: 1; height: 8px; background: #E1EFE9; border-radius: 999px; overflow: hidden; }
+.ck-bar .f { height: 100%; background: #3FB68B; border-radius: 999px; }
+.ck-bar span:last-child { width: 42px; text-align: right; font-weight: 600; }
+.ck-amber { background: #FFE9A8; border-radius: 26px; padding: 18px 20px; margin: 10px 0 12px; color: #3D2A00; }
+.ck-amber .ck-h { font-weight: 700; font-size: 23px; color: #3D2A00; margin-bottom: 6px; }
+.ck-amber p { margin: 0; font-size: 13.5px; line-height: 1.45; color: #5A3E00; }
+.ck-vs { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.ck-opt { border-radius: 22px; padding: 16px; }
+.ck-opt small { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; }
+.ck-opt .n { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.1; margin: 8px 0 6px; }
+.ck-opt .p { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; }
+.ck-opt .t { height: 8px; border-radius: 999px; margin-top: 10px; overflow: hidden; }
+.ck-opt .f { height: 100%; border-radius: 999px; }
+.ck-vsdot { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 36px; height: 36px; border-radius: 999px; background: #9BE7C4; border: 2px solid #0E2A22; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 12px; color: #0E2A22; }
+.ck-steps { background: #FFFFFF; border-radius: 22px; padding: 4px 16px; margin: 12px 0; }
+.ck-step { display: flex; gap: 12px; align-items: center; padding: 12px 0; font-size: 14.5px; line-height: 1.4; color: #0E2A22; }
+.ck-step + .ck-step { border-top: 1px solid #E1EFE9; }
+.ck-num { width: 28px; height: 28px; border-radius: 999px; background: #0E2A22; color: #9BE7C4; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+@media (max-width: 640px) { .ck-title { font-size: 32px; } .ck-big { font-size: 38px; } .ck-tips { grid-template-columns: 1fr; } }
+</style>
+"""
+
+HEADER = """
+<div class="ck-top">
+  <div class="ck-brand">
+    <div class="ck-logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9BE7C4" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></div>
+    CekKulit
+  </div>
+  <span class="ck-pill">Prototipe penelitian</span>
+</div>
+"""
+
+HERO = """
+<h1 class="ck-title">Analisis foto<br><span class="ck-mark">lesi kulit.</span></h1>
+<p class="ck-lead">Sistem pendukung untuk membantu membedakan empat penyakit kulit yang memiliki gambaran serupa.</p>
+<div class="ck-chips">
+  <span class="ck-chip" style="background:#DCEBFF;color:#14407A">Dermatitis seboroik</span>
+  <span class="ck-chip" style="background:#FFE1D2;color:#8A3410">Eksim</span>
+  <span class="ck-chip" style="background:#D7F5E6;color:#0F5B3A">Tinea</span>
+  <span class="ck-chip" style="background:#FFF0B8;color:#6B4A00">Psoriasis</span>
+</div>
+"""
+
+TIPS = """
+<h3 style="font-size:17px;margin:4px 0 0">Panduan pengambilan foto</h3>
+<div class="ck-tips">
+  <div class="ck-tip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7A54" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>Pencahayaan terang tanpa lampu kilat</div>
+  <div class="ck-tip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7A54" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"></path></svg>Jarak 15–30 cm dari kulit</div>
+  <div class="ck-tip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7A54" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"></path><circle cx="12" cy="12" r="2.5"></circle></svg>Fokus pada area lesi, satu lesi per foto</div>
+</div>
+"""
 
 
-def show_quality(quality):
+def html(markup):
+    st.markdown(markup, unsafe_allow_html=True)
+
+
+def note(text):
+    html(f'<div class="ck-note">{ICON_INFO}<span>{text}</span></div>')
+
+
+def quality_badge(quality):
     if quality["status"] == "ok":
-        st.success("✓ Kualitas foto baik")
-    elif quality["action"] == "enhance":
-        st.info("✓ Foto agak gelap, kecerahan sudah dinaikkan otomatis")
-    with st.expander("Rincian kualitas foto"):
-        st.write(f"Kecerahan: {quality['brightness']:.0f} (dianggap gelap jika di bawah {photo_quality.DARK_THRESHOLD:.0f})")
-        st.write(f"Ketajaman: {quality['sharpness']:.0f} (dianggap buram jika di bawah {photo_quality.BLUR_THRESHOLD:.0f})")
+        return f'<span class="ck-badge ck-ok">{ICON_CHECK}Foto layak</span>'
+    return f'<span class="ck-badge ck-warn">{ICON_CHECK}Kecerahan dinaikkan otomatis</span>'
 
 
-def show_result(predictions, final_model):
-    """final_model: angka benar/salah di data uji hanya berlaku untuk model final."""
-    (first, p1), (second, p2) = predictions[0], predictions[1]
-    if p1 >= CONFIDENCE_THRESHOLD:
-        st.success(f"### {first}\nKemungkinan terbesar · keyakinan **{p1:.0%}**")
-        st.caption(
-            "Keyakinan tinggi."
-            + (" Pada foto uji, hasil dengan keyakinan setinggi ini benar sekitar 9 dari 10 kali."
-               if final_model else "")
-        )
-    else:
-        st.warning(
-            f"### Kurang yakin\nDua kemungkinan teratas: **{first}** ({p1:.0%}) atau **{second}** ({p2:.0%})"
-        )
-        st.caption(
-            ("Pada foto uji, hasil yang kurang yakin hanya benar sekitar 6 dari 10 kali. "
-             if final_model else "")
-            + "Pertimbangkan keduanya sebagai diagnosis banding dan lakukan pemeriksaan lanjutan."
-        )
-    hint = CLASS_HINTS.get(frozenset({first, second}))
+def name(cls):
+    return DISPLAY_NAMES.get(cls, cls)
+
+
+def confident_card(predictions, final_model):
+    cls, p = predictions[0]
+    reliability = (
+        "Pada data uji, hasil dengan tingkat keyakinan ini benar pada sekitar 9 dari 10 kasus. "
+        if final_model else ""
+    )
+    html(f"""
+<div class="ck-card-dark">
+  <div class="ck-row"><span class="ck-badge" style="background:#9BE7C4;color:#0E2A22">Keyakinan tinggi</span>
+  <span class="ck-small">Kemungkinan terbesar</span></div>
+  <div class="ck-row" style="margin-top:14px;align-items:flex-end"><span class="ck-big">{name(cls)}</span><span class="ck-pct">{p:.0%}</span></div>
+  <div class="ck-track"><div class="ck-fill" style="width:{p * 100:.0f}%"></div></div>
+  <div class="ck-small">{reliability}{DISCLAIMER}</div>
+</div>""")
+    rows = "".join(
+        f'<div class="ck-bar"><span>{name(c)}</span><div class="t"><div class="f" style="width:{q * 100:.0f}%"></div></div><span>{q:.0%}</span></div>'
+        for c, q in predictions[1:]
+    )
+    html(f'<div class="ck-card"><h4>Kemungkinan lain</h4>{rows}</div>')
+
+
+def uncertain_card(predictions, final_model):
+    (c1, p1), (c2, p2) = predictions[0], predictions[1]
+    reliability = (
+        " Pada data uji, hasil dengan tingkat keyakinan ini benar pada sekitar 6 dari 10 kasus."
+        if final_model else ""
+    )
+    html(f"""
+<div class="ck-amber">
+  <div class="ck-h">Hasil kurang meyakinkan</div>
+  <p>Pertimbangkan kedua kemungkinan berikut sebagai diagnosis banding.{reliability}</p>
+</div>
+<div class="ck-vs">
+  <div class="ck-opt" style="background:#0E2A22;color:#FFFFFF"><small style="color:#A9C9BC">KEMUNGKINAN 1</small>
+    <div class="n">{name(c1)}</div><div class="p" style="color:#9BE7C4">{p1:.0%}</div>
+    <div class="t" style="background:#23463B"><div class="f" style="width:{p1 * 100:.0f}%;background:#9BE7C4"></div></div></div>
+  <div class="ck-opt" style="background:#FFFFFF;border:2px solid #0E2A22;color:#0E2A22"><small style="color:#4E625C">KEMUNGKINAN 2</small>
+    <div class="n">{name(c2)}</div><div class="p" style="color:#0B6B4A">{p2:.0%}</div>
+    <div class="t" style="background:#E1EFE9"><div class="f" style="width:{p2 * 100:.0f}%;background:#0B7A54"></div></div></div>
+  <div class="ck-vsdot">vs</div>
+</div>""")
+    hint = CLASS_HINTS.get(frozenset({c1, c2}))
     if hint:
-        st.info(hint)
-    with st.expander("Rincian keempat kelas"):
-        for name, probability in predictions:
-            st.write(f"{name}: **{probability:.1%}**")
-            st.progress(min(max(probability, 0.0), 1.0))
+        html(f'<div class="ck-card"><h4>Saran pemeriksaan lanjutan</h4><div style="font-size:13.5px;line-height:1.45;color:#4E625C">{hint}</div></div>')
+    rest = "".join(
+        f'<div class="ck-bar"><span>{name(c)}</span><div class="t"><div class="f" style="width:{q * 100:.0f}%"></div></div><span>{q:.0%}</span></div>'
+        for c, q in predictions[2:]
+    )
+    html(f'<div class="ck-card"><h4>Kemungkinan lain</h4>{rest}</div>')
+    note(DISCLAIMER)
+
+
+def rejected_view(image, quality):
+    reason = "Foto terlalu gelap" if quality["status"] == "dark" else "Foto buram"
+    detail = (
+        "Foto terlalu gelap sehingga hasil analisis tidak dapat diandalkan."
+        if quality["status"] == "dark"
+        else "Foto terdeteksi buram sehingga hasil analisis tidak dapat diandalkan."
+    )
+    left, right = st.columns([1, 1.15], gap="large")
+    with left:
+        st.image(image, use_container_width=True)
+    with right:
+        html(f'<span class="ck-badge ck-bad">{reason}</span>')
+        html(f"""
+<h2 class="ck-h" style="font-size:28px;margin:12px 0 8px;line-height:1.15">Foto belum dapat dianalisis</h2>
+<p style="margin:0;font-size:14.5px;line-height:1.5;color:#3F5650">{detail} Silakan ambil ulang foto dengan memperhatikan panduan berikut.</p>
+<div class="ck-steps">
+  <div class="ck-step"><span class="ck-num">1</span>Pegang ponsel dengan stabil menggunakan kedua tangan</div>
+  <div class="ck-step"><span class="ck-num">2</span>Ketuk layar pada area lesi hingga gambar fokus</div>
+  <div class="ck-step"><span class="ck-num">3</span>Gunakan pencahayaan terang dengan jarak 15–30 cm</div>
+</div>""")
+        st.button("Ambil ulang foto", type="primary", use_container_width=True, on_click=reset_photo)
+
+
+def reset_photo():
+    st.session_state["photo_key"] = st.session_state.get("photo_key", 0) + 1
 
 
 def main():
-    st.set_page_config(page_title="Deteksi Penyakit Kulit", page_icon="🩺", layout="wide")
-    st.title("Deteksi Penyakit Kulit")
-    st.caption(
-        "Prototipe penelitian untuk membantu dokter membedakan dermatitis seboroik, eksim, "
-        "tinea, dan psoriasis dari foto."
-    )
+    st.set_page_config(page_title="CekKulit · Deteksi Penyakit Kulit", page_icon="🩺", layout="centered")
+    html(STYLE)
+    html(HEADER)
 
     models, classes, device = load_demo_models()
     options = prediction_options(models)
@@ -212,60 +365,65 @@ def main():
             f"Perangkat: {device}."
         )
 
-    tab_upload, tab_camera = st.tabs(["📁 Unggah foto", "📷 Ambil dengan kamera"])
+    key = st.session_state.get("photo_key", 0)
+    placeholder_hero = st.empty()
+    tab_upload, tab_camera = st.tabs(["Unggah foto", "Ambil dengan kamera"])
     with tab_upload:
-        uploaded = st.file_uploader("Pilih foto lesi kulit", type=["jpg", "jpeg", "png", "webp"])
+        uploaded = st.file_uploader(
+            "Unggah foto lesi (JPG, PNG, atau WEBP, satu lesi per foto)",
+            type=["jpg", "jpeg", "png", "webp"], key=f"upload_{key}",
+        )
     with tab_camera:
         captured = None
-        if st.toggle("Nyalakan kamera"):
-            captured = st.camera_input("Arahkan kamera ke lesi kulit")
+        if st.toggle("Nyalakan kamera", key=f"cam_on_{key}"):
+            captured = st.camera_input("Arahkan kamera ke lesi kulit", key=f"camera_{key}")
     source = uploaded or captured
 
-    with st.expander("📋 Panduan memotret lesi", expanded=source is None):
-        st.markdown(PHOTO_GUIDE)
-
     if source is None:
-        st.info(DISCLAIMER)
+        with placeholder_hero.container():
+            html(HERO)
+        html(TIPS)
+        note(DISCLAIMER)
         return
 
     image = Image.open(source).convert("RGB")
     processed, quality = photo_quality.prepare(image)
-
     if processed is None:
-        left, right = st.columns([1, 1])
-        with left:
-            st.image(image, caption="Foto yang diunggah", use_container_width=True)
-        with right:
-            st.error(f"**Foto belum bisa dianalisis.** {clean_message(quality['message'])}")
-            st.markdown("Lihat **Panduan memotret lesi** di atas, lalu coba lagi.")
+        rejected_view(image, quality)
         return
 
     predictions = predict(models, classes, device, processed, model_names)
-    top_class = predictions[0][0]
+    top_class, top_probability = predictions[0]
+    final_model = model_names == ("convnext_tiny",)
 
-    left, right = st.columns([1, 1])
+    left, right = st.columns([1, 1.15], gap="large")
     with left:
-        st.image(processed, caption="Foto yang dianalisis", use_container_width=True)
-    with right:
-        st.subheader("Hasil")
-        show_result(predictions, final_model=model_names == ("convnext_tiny",))
-        show_quality(quality)
-        st.error(DISCLAIMER)
-
-    st.subheader("Area yang paling diperhatikan model")
-    cam_arch = model_names[0]
-    cam_image = gradcam_overlay(models[cam_arch], processed, device, classes.index(top_class))
-    left, right = st.columns([1, 1])
-    with left:
-        st.image(cam_image, caption=f"Peta perhatian untuk kelas: {top_class}", use_container_width=True)
-    with right:
-        st.markdown(
-            "Warna **merah** menandai bagian foto yang paling memengaruhi hasil, "
-            "**biru** yang paling sedikit.\n\n"
-            "Peta ini membantu memeriksa apakah model melihat lesi, bukan latar belakang. "
-            "Peta ini bukan bukti bahwa hasilnya benar."
+        view = st.segmented_control(
+            "Tampilan foto", ["Foto", "Peta perhatian"], default="Foto",
+            label_visibility="collapsed", key=f"view_{key}",
         )
-        st.caption(f"Metode Grad-CAM, model {MODEL_LABELS[cam_arch]}.")
+        if view == "Peta perhatian":
+            cam_arch = model_names[0]
+            cam_image = gradcam_overlay(models[cam_arch], processed, device, classes.index(top_class))
+            st.image(cam_image, use_container_width=True)
+            st.caption(
+                f"Merah: bagian yang paling memengaruhi hasil {name(top_class)}; biru: paling sedikit. "
+                f"Peta ini bukan bukti bahwa hasilnya benar (Grad-CAM, {MODEL_LABELS[cam_arch]})."
+            )
+        else:
+            st.image(processed, use_container_width=True)
+            if quality["action"] == "enhance":
+                st.caption("Foto agak gelap; kecerahan sudah dinaikkan otomatis sebelum dianalisis.")
+    with right:
+        html(f'<div class="ck-row"><h3 style="margin:0;font-size:20px">Hasil analisis</h3>{quality_badge(quality)}</div>')
+        if top_probability >= CONFIDENCE_THRESHOLD:
+            confident_card(predictions, final_model)
+        else:
+            uncertain_card(predictions, final_model)
+        st.button("Analisis foto lain", type="primary", use_container_width=True, on_click=reset_photo)
+        with st.expander("Rincian kualitas foto"):
+            st.write(f"Kecerahan: {quality['brightness']:.0f} (dianggap gelap jika di bawah {photo_quality.DARK_THRESHOLD:.0f})")
+            st.write(f"Ketajaman: {quality['sharpness']:.0f} (dianggap buram jika di bawah {photo_quality.BLUR_THRESHOLD:.0f})")
 
 
 if __name__ == "__main__":
