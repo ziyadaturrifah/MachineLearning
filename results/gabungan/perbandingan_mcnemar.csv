@@ -1,0 +1,5 @@
+sumber,model_a,model_b,hanya_a_benar,hanya_b_benar,p_mcnemar
+Semua,convnext_tiny_s2,convnext_tiny_gab_s2,21,51,0.0005349642016498918
+SD-198,convnext_tiny_s2,convnext_tiny_gab_s2,8,7,1.0
+SCIN (foto ponsel),convnext_tiny_s2,convnext_tiny_gab_s2,12,38,0.00030586400160359517
+Fitzpatrick17k,convnext_tiny_s2,convnext_tiny_gab_s2,1,6,0.125
