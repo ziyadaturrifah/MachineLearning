@@ -1,7 +1,12 @@
 """Bangun bank fitur penjaga foto dan uji kemampuannya menolak foto asing.
 
-Jalankan dari root repo setelah dataset disiapkan (python prepare_sd198.py):
-    python ood/build_bank.py --non-skin <folder foto bukan kulit>
+Jalankan dari root repo setelah dataset gabungan disiapkan
+(docs/panduan-training-gabungan.md):
+    python ood/build_bank.py --split ProjectML_Kulit/results_gabungan/split.csv --non-skin <folder foto bukan kulit>
+
+Tanpa --split, bank dibangun dari 533 foto latih SD-198 saja (versi lama). Versi itu
+menolak 11% foto ponsel SCIN asli sebagai bukan kulit, jadi untuk aplikasi pakai
+split gabungan (1.363 foto latih: SD-198, SCIN, Fitzpatrick17k).
 
 Keluaran:
     models/feature_bank_convnext_tiny_s2.npz   (bank fitur + k + ambang; unggah ke Releases)
@@ -10,6 +15,7 @@ Keluaran:
 
 Kelompok uji:
     val, test              : foto lesi empat kelas (seharusnya lolos)
+    test <sumber>          : foto uji per sumber, bila split punya kolom "sumber"
     penyakit kulit lain    : contoh dari 194 kelas SD-198 lainnya (seharusnya ditolak)
     bukan kulit            : foto barang/pemandangan dari --non-skin (seharusnya ditolak)
 
@@ -84,6 +90,8 @@ def other_skin_diseases(archive, used_labels, n, seed=0):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--split", type=Path, default=SPLIT,
+                    help="split.csv yang foto latihnya dijadikan bank (default: SD-198 saja)")
     ap.add_argument("--archive", type=Path, default=ROOT / "SD-198.zip")
     ap.add_argument("--n-other", type=int, default=600)
     ap.add_argument("--non-skin", type=Path, help="folder foto bukan kulit untuk pengujian")
@@ -97,7 +105,7 @@ def main():
     model.load_state_dict(torch.load(WEIGHTS, map_location=device, weights_only=True))
     model = model.to(device).eval()
 
-    split = pd.read_csv(SPLIT)
+    split = pd.read_csv(args.split)
     load = lambda paths: [Image.open(ROOT / p).convert("RGB") for p in paths]
     groups = {}
     train = split[split["split"] == "train"]
@@ -105,6 +113,9 @@ def main():
     for subset in ("val", "test"):
         part = split[split["split"] == subset]
         groups[subset] = (part["filename"].tolist(), load(part["path"]))
+    if "sumber" in split.columns and split["sumber"].nunique() > 1:
+        for source, part in split[split["split"] == "test"].groupby("sumber", sort=False):
+            groups[f"test {source}"] = (part["filename"].tolist(), load(part["path"]))
     others = other_skin_diseases(args.archive, set(split["label_asli"]), args.n_other)
     groups["penyakit kulit lain"] = ([x for x, _ in others], [im for _, im in others])
     if args.non_skin:
@@ -129,7 +140,7 @@ def main():
                "tanpa_peringatan": float((s <= threshold).mean()),
                "dengan_peringatan": float(((s > threshold) & (s <= reject)).mean()),
                "ditolak": float((s > reject).mean())}
-        if name not in ("val", "test"):
+        if name not in ("val", "test") and not name.startswith("test "):
             row["auroc_knn"] = auroc(scores["test"], s)
             row["auroc_keyakinan_softmax"] = auroc(-msp["test"], -msp[name])
         rows.append(row)

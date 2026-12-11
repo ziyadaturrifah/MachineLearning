@@ -59,16 +59,17 @@ sekali di akhir.
 
 ## Unduh model
 
-File model (`*.pt`) tidak ada di repo karena ukurannya besar. Unduh dari dua rilis lalu taruh semuanya di folder `models/`:
-[model-v3](https://github.com/ziyadaturrifah/MachineLearning/releases/tag/model-v3) dan
-[model-v4](https://github.com/ziyadaturrifah/MachineLearning/releases/tag/model-v4) (dua model data gabungan):
+File model (`*.pt`) tidak ada di repo karena ukurannya besar. Unduh dari tiga rilis lalu taruh semuanya di folder `models/`:
+[model-v3](https://github.com/ziyadaturrifah/MachineLearning/releases/tag/model-v3),
+[model-v4](https://github.com/ziyadaturrifah/MachineLearning/releases/tag/model-v4) (dua model data gabungan), dan
+[penjaga-v2](https://github.com/ziyadaturrifah/MachineLearning/releases/tag/penjaga-v2) (data penjaga foto):
 
 | File | Wajib? | Keterangan |
 |---|---|---|
 | `convnext_tiny_s2_best.pt` | **wajib** | model dasar; juga dipakai penjaga foto dan Grad-CAM cadangan |
 | `convnext_tiny_gabsel_w2_s2_best.pt` (rilis model-v4) | disarankan | model data gabungan; bersama dua file lain membentuk model final (gabungan 3 model, [hasil](results/gabungan_baru/RINGKASAN.md)). Tanpa file ini demo memakai `convnext_tiny_s2` saja |
 | `convnext_tiny_gabsel_boost_s4_best.pt` (rilis model-v4) | disarankan | model data gabungan ketiga untuk model final |
-| `feature_bank_convnext_tiny_s2.npz` | **wajib untuk penjaga foto** | data penjaga foto ([ood/](ood/README.md)); tanpa file ini foto yang bukan lesi kulit tidak ditolak |
+| `feature_bank_convnext_tiny_s2.npz` (rilis penjaga-v2) | **wajib untuk penjaga foto** | data penjaga foto dari foto latih data gabungan ([ood/](ood/README.md)); tanpa file ini foto yang bukan lesi kulit tidak ditolak. File bernama sama di model-v3 adalah versi lama (SD-198 saja) yang menolak 11% foto ponsel asli |
 | `efficientnet_b0_best.pt` | opsional | model pembanding |
 | `resnet50_best.pt` | opsional | model pembanding |
 

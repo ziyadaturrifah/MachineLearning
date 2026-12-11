@@ -3,7 +3,7 @@
 Model klasifikasi hanya mengenal empat kelas, sehingga foto apa pun (barang,
 hewan, kulit sehat) tetap dipaksa masuk ke salah satunya. Penjaga ini
 membandingkan fitur foto baru (lapisan sebelum klasifikasi ConvNeXt-Tiny)
-dengan fitur 533 foto latih. Jika kemiripan dengan tetangga ke-k terlalu
+dengan fitur 1.363 foto latih data gabungan (SD-198, SCIN, Fitzpatrick17k). Jika kemiripan dengan tetangga ke-k terlalu
 rendah, foto dianggap di luar sebaran dan tidak diprediksi.
 
 Metode: Sun et al., "Out-of-Distribution Detection with Deep Nearest

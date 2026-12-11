@@ -1,0 +1,13 @@
+sumber,status,n,dari,persen,ditebak_benar
+sd198,lolos,110,115,95.7,97
+sd198,peringatan,1,115,0.9,1
+sd198,ditolak,4,115,3.5,1
+scin,lolos,192,218,88.1,146
+scin,peringatan,12,218,5.5,9
+scin,ditolak,14,218,6.4,14
+fitzpatrick17k,lolos,24,24,100.0,22
+fitzpatrick17k,peringatan,0,24,0.0,0
+fitzpatrick17k,ditolak,0,24,0.0,0
+semua,lolos,326,357,91.3,265
+semua,peringatan,13,357,3.6,10
+semua,ditolak,18,357,5.0,15
