@@ -1,0 +1,22 @@
+{
+  "split": "ProjectML_Kulit/results_sd198_cleaned/split.csv",
+  "weights_dir": "models",
+  "models": [
+    "convnext_tiny_s2",
+    "convnext_tiny",
+    "convnext_tiny_s1",
+    "efficientnet_b0",
+    "resnet50",
+    "ensemble"
+  ],
+  "ensemble": [
+    "convnext_tiny",
+    "convnext_tiny_s1",
+    "convnext_tiny_s2"
+  ],
+  "tta": false,
+  "img_size": 224,
+  "device": "cuda",
+  "subset": "test",
+  "n": 115
+}

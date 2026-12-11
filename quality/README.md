@@ -37,9 +37,9 @@ putih) tetap terjaga. Koreksi gamma dibatasi (`MAX_GAMMA_BOOST = 3`) supaya foto
 tidak terlalu terang atau pecah.
 
 CLAHE tersedia tetapi **dimatikan** (`USE_CLAHE = False`). Pada data validasi
-(114 foto, ConvNeXt-Tiny), foto yang digelapkan lalu diberi gamma + CLAHE justru
-lebih sering salah ditebak daripada foto gelapnya sendiri, sedangkan gamma saja
-memulihkan akurasi:
+(114 foto, ConvNeXt-Tiny), foto yang agak gelap (faktor 0,6 dan 0,4) lalu diberi
+gamma + CLAHE justru lebih sering salah ditebak daripada foto gelapnya sendiri.
+Gamma saja tidak pernah lebih buruk dari gamma + CLAHE dan memulihkan akurasi:
 
 | Faktor gelap | Foto gelap | Gamma + CLAHE | Gamma saja |
 |---|---:|---:|---:|

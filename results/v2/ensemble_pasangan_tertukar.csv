@@ -1,0 +1,9 @@
+label_sebenarnya,ditebak_sebagai,jumlah,persen_dari_kelas
+jamur (tinea),eksim,7,0.17073170731707318
+eksim,jamur (tinea),3,0.07692307692307693
+eksim,dermatitis seboroik,2,0.05128205128205128
+dermatitis seboroik,eksim,2,0.2222222222222222
+jamur (tinea),dermatitis seboroik,2,0.04878048780487805
+psoriasis,eksim,2,0.07692307692307693
+psoriasis,jamur (tinea),2,0.07692307692307693
+psoriasis,dermatitis seboroik,1,0.038461538461538464

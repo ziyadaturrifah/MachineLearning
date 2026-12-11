@@ -4,6 +4,13 @@ primaryColor = "#0B7A54"
 backgroundColor = "#EEF7F3"
 secondaryBackgroundColor = "#FFFFFF"
 textColor = "#0E2A22"
+font = "sans-serif"
 
 [client]
 toolbarMode = "minimal"
+
+[server]
+maxUploadSize = 25
+
+[browser]
+gatherUsageStats = false

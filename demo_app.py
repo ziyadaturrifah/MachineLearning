@@ -83,17 +83,30 @@ def load_demo_models():
     return load_models(paths, device_name, signature)
 
 
+def is_current_model(arch):
+    """True jika model diambil dari models/ (hasil train/train.py), bukan checkpoint lama."""
+    path = available_models().get(arch)
+    return path is not None and path.parent == MODELS_DIR
+
+
 def prediction_options(models):
-    """Pilihan model sesuai file yang tersedia (model final di urutan pertama)."""
+    """Pilihan model sesuai file yang tersedia (model final di urutan pertama).
+
+    Gabungan hanya memakai model dari models/. Checkpoint lama jauh lebih lemah,
+    jadi mencampurnya dengan model final justru menurunkan hasil.
+    """
     options = {}
     for arch in MODEL_FILES:
         if arch in models:
             label = MODEL_LABELS[arch]
             if arch == "convnext_tiny":
                 label += " (model final)"
+            elif not is_current_model(arch):
+                label += " (checkpoint lama)"
             options[label] = (arch,)
-    if len(models) > 1:
-        options[f"Gabungan {len(models)} model"] = tuple(models)
+    current = tuple(arch for arch in models if is_current_model(arch))
+    if len(current) > 1:
+        options[f"Gabungan {len(current)} model"] = current
     return options
 
 
@@ -403,15 +416,23 @@ def main():
     html(HEADER)
 
     models, classes, device = load_demo_models()
+    if "convnext_tiny" not in models:
+        st.error(
+            f"Model final (convnext_tiny_s2_best.pt) tidak ditemukan di folder models/. "
+            "Demo memakai checkpoint lama yang jauh lebih lemah. Unduh model dari "
+            "GitHub Releases (tag model-v3), lihat README bagian 'Unduh model'."
+        )
     options = prediction_options(models)
     with st.sidebar:
         st.header("Pengaturan lanjutan")
         choice = st.radio("Model yang dipakai", list(options))
         model_names = options[choice]
-        accuracy = [f"{MODEL_LABELS[a]} {TEST_ACCURACY[a] * 100:.1f}%".replace(".", ",") for a in model_names
-                    if a in TEST_ACCURACY and str(available_models()[a]).startswith(str(MODELS_DIR))]
-        if accuracy:
-            st.caption(f"Akurasi pada 115 foto uji SD-198: {', '.join(accuracy)}.")
+        if len(model_names) > 1:
+            st.caption("Kombinasi gabungan ini belum dievaluasi pada foto uji.")
+        elif model_names[0] in TEST_ACCURACY and is_current_model(model_names[0]):
+            arch = model_names[0]
+            accuracy = f"{TEST_ACCURACY[arch] * 100:.1f}".replace(".", ",")
+            st.caption(f"Akurasi pada 115 foto uji SD-198: {MODEL_LABELS[arch]} {accuracy}%.")
         st.caption(
             "Foto dari ponsel atau klinik bisa memberi hasil lebih rendah daripada foto uji. "
             f"Perangkat: {device}."
