@@ -9,3 +9,4 @@ ProjectML_Kulit/*.pt
 ProjectML_Kulit/results_sd198_cleaned/*.pt
 ProjectML_Kulit/results_sd198_cleaned/deployment_trainval/*.pt
 ProjectML_Kulit/results_sd198_cleaned/seed_experiment/
+ProjectML_Kulit/images_ext/

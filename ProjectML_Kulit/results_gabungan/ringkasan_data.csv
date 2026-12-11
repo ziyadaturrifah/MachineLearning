@@ -1,0 +1,10 @@
+sumber,split,dermatitis seboroik,eksim,jamur (tinea),psoriasis
+fitzpatrick17k,test,7,1,0,16
+fitzpatrick17k,train,35,6,0,72
+fitzpatrick17k,val,7,1,0,16
+scin,test,7,157,26,28
+scin,train,19,531,86,81
+scin,val,2,111,22,20
+sd198,test,9,39,41,26
+sd198,train,42,180,189,122
+sd198,val,9,39,40,26
