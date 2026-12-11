@@ -92,3 +92,33 @@ File: `perbandingan_mcnemar.csv` (vs model lama), `mcnemar_vs_gabungan_lama.csv`
 
 Sumber data: lihat bagian "Sumber data" di `docs/panduan-training-gabungan.md`
 (SCIN, Fitzpatrick17k, SD-198).
+
+## 5. Putaran 3: tambah data latih SCIN berbobot rendah (tidak dipakai)
+
+Permintaan dokter: perbanyak data latih. Satu-satunya tambahan yang bisa kami ambil dari sumber
+yang sama adalah kasus SCIN yang diagnosis teratasnya tinea, psoriasis, atau dermatitis seboroik dengan
+bobot dermatolog 0,3-0,5 (belum dipakai karena ambang awal >= 0,5). `data/tambah_scin_lemah.py`
+menambah 73 kasus (175 foto) hanya ke data latih: tinea SCIN 86 -> 162 foto, psoriasis 81 -> 177.
+Baris val dan test tidak berubah (dicek di skrip), dan satu foto yang hampir kembar dengan foto
+val/test dibuang. Split: `ProjectML_Kulit/results_gabungan_plus/split.csv`. Skrip: `train/run_percobaan3.sh`.
+
+| Seed | Tanpa tambahan | Dengan tambahan |
+|---:|---:|---:|
+| 2 | 0,696 | 0,689 |
+| 3 | 0,713 | 0,690 |
+| 4 | 0,733 | 0,671 |
+| rata-rata | 0,714 | 0,683 |
+
+Di validasi (nilai ulang dengan `eval/val_gabungan.py`, `results/gabungan/validasi_putaran3.csv`)
+F1 SCIN tinea dan psoriasis rata-rata juga tidak membaik (tinea 0,476 -> 0,456; psoriasis 0,489 -> 0,463).
+Kemungkinan penyebab: label bobot rendah lebih berisik (dermatolog tidak sepakat), jadi menambah
+jumlah foto tidak menambah sinyal. **Kesimpulan: tidak dipakai; model final tetap gabungan di bagian 2.**
+Dengan hanya 3 seed per kelompok, selisihnya masuk dalam derau antar-seed (sekitar 0,04), tetapi
+tidak ada bukti perbaikan.
+
+## 6. Usia sebagai masukan model (tidak dikerjakan)
+
+Usia tersedia di SCIN, tetapi hanya untuk 26 kasus tinea dan 29 psoriasis (dari 61 dan 65 kasus yang
+dipakai). SD-198 dan Fitzpatrick17k tidak punya usia. Dengan pembagian per kasus, data sebanyak itu
+tidak cukup untuk melatih maupun membuktikan manfaat usia. Disarankan: kumpulkan usia bersama foto
+klinik dari dokter, lalu coba.
