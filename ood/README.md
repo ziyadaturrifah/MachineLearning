@@ -42,7 +42,7 @@ Foto uji data gabungan, keputusan penjaga dan prediksi model final
 |---|---:|---:|---:|---:|
 | Validasi gabungan (lesi 4 kelas) | 293 | 94,9% | 2,0% | 3,1% |
 | Test gabungan (lesi 4 kelas) | 357 | 91,3% | 3,6% | 5,0% |
-| Penyakit kulit lain (194 kelas SD-198 lainnya) | 600 | 80,0% | 5,7% | 14,3% |
+| Penyakit kulit lain (600 foto dari 182 kelas SD-198 di luar 16 subtipe yang dipakai) | 600 | 80,0% | 5,7% | 14,3% |
 | Bukan kulit (pemandangan, benda, foto krim) | 145 | 0% | 1,4% | **98,6%** |
 
 - Foto ponsel yang masih ditolak kebanyakan foto jarak jauh dengan latar besar

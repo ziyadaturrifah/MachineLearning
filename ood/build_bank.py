@@ -16,7 +16,7 @@ Keluaran:
 Kelompok uji:
     val, test              : foto lesi empat kelas (seharusnya lolos)
     test <sumber>          : foto uji per sumber, bila split punya kolom "sumber"
-    penyakit kulit lain    : contoh dari 194 kelas SD-198 lainnya (seharusnya ditolak)
+    penyakit kulit lain    : contoh dari 182 kelas SD-198 di luar 16 subtipe yang dipakai (seharusnya ditolak)
     bukan kulit            : foto barang/pemandangan dari --non-skin (seharusnya ditolak)
 
 Set "bukan kulit" ikut dipakai menentukan ambang tolak, jadi angka penolakannya
