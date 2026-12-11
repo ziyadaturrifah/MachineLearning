@@ -101,7 +101,9 @@ def _detail(user: dict, row: pd.Series) -> None:
             if row["notes"]:
                 st.caption(f"Catatan: {row['notes']}")
             if row["status"] == "ditolak":
-                theme.html_block(theme.notice("Foto ditolak pada pemeriksaan kualitas, jadi tidak ada prediksi.", "warn", "alert"))
+                reason = ("Foto tidak dikenali sebagai lesi kulit" if row["quality_action"] == "unknown"
+                          else "Foto ditolak pada pemeriksaan kualitas")
+                theme.html_block(theme.notice(f"{reason}, jadi tidak ada prediksi.", "warn", "alert"))
             else:
                 probs = json.loads(row["probs_json"]) if row["probs_json"] else {}
                 theme.html_block(theme.prob_bars(sorted(probs.items(), key=lambda item: item[1], reverse=True)))

@@ -99,9 +99,11 @@ def render() -> None:
         with st.container(key="card_quality_chart"):
             theme.html_block('<div class="card-title">Kualitas foto</div><div class="card-sub">Hasil pemeriksaan sebelum analisis</div>')
             counts = frame["quality_action"].value_counts()
-            labels = ["Langsung dianalisis", "Diperbaiki (Mode A)", "Ditolak (Mode B)"]
-            values = [int(counts.get("predict", 0)), int(counts.get("enhance", 0)), int(counts.get("reject", 0))]
-            st.altair_chart(charts.donut_chart(labels, values, ["#16a34a", "#f59e0b", "#dc2626"]), width="stretch")
+            labels = ["Langsung dianalisis", "Diperbaiki (Mode A)", "Ditolak (Mode B)", "Bukan lesi kulit"]
+            values = [int(counts.get("predict", 0)), int(counts.get("enhance", 0)), int(counts.get("reject", 0)),
+                      int(counts.get("unknown", 0))]
+            st.altair_chart(charts.donut_chart(labels, values, ["#16a34a", "#f59e0b", "#dc2626", "#64748b"]),
+                            width="stretch")
     with c4:
         with st.container(key="card_agree"):
             theme.html_block('<div class="card-title">Model dibanding acuan</div>'
