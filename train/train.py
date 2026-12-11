@@ -117,6 +117,8 @@ def main():
                     help="porsi sampling foto SD-198 dibanding sumber lain (butuh kolom sumber di split)")
     ap.add_argument("--select-sources", nargs="+", default=None,
                     help="pilih checkpoint dari rata-rata macro-F1 validasi per sumber ini (misalnya sd198 scin)")
+    ap.add_argument("--class-boost", nargs="+", default=None, metavar="KELAS=FAKTOR",
+                    help="kalikan bobot loss kelas tertentu, mis. 'jamur (tinea)=1.5' 'psoriasis=1.5'")
     ap.add_argument("--out-models", type=Path, default=ROOT / "models")
     ap.add_argument("--out-results", type=Path, default=ROOT / "results" / "training")
     args = ap.parse_args()
@@ -166,6 +168,9 @@ def main():
 
     counts = np.bincount(train_df["y"], weights=sample_w, minlength=len(classes))
     class_w = torch.tensor(counts.sum() / (len(counts) * counts), dtype=torch.float32, device=device)
+    for item in args.class_boost or []:
+        kelas, faktor = item.rsplit("=", 1)
+        class_w[classes.index(kelas)] *= float(faktor)
     crit = nn.CrossEntropyLoss(weight=class_w, label_smoothing=args.label_smoothing)
 
     model = build_model(args.arch, len(classes), args.drop_rate)

@@ -30,16 +30,44 @@ DISCLAIMER = "Hasil ini bukan diagnosis. Konfirmasi dengan pemeriksaan penunjang
 MODEL_FILES = {
     # Model final: ConvNeXt-Tiny seed 2, dipilih dari macro-F1 validasi tertinggi.
     "convnext_tiny": [MODELS_DIR / "convnext_tiny_s2_best.pt"],
+    # Dua model data gabungan (SD-198 + SCIN + Fitzpatrick17k). Bersama convnext_tiny di atas
+    # membentuk model final gabungan (results/gabungan_baru/RINGKASAN.md).
+    "convnext_tiny:w2": [MODELS_DIR / "convnext_tiny_gabsel_w2_s2_best.pt"],
+    "convnext_tiny:boost": [MODELS_DIR / "convnext_tiny_gabsel_boost_s4_best.pt"],
     "efficientnet_b0": [MODELS_DIR / "efficientnet_b0_best.pt", RESULTS_DIR / "efficientnet_b0_best.pt"],
     "resnet50": [MODELS_DIR / "resnet50_best.pt", RESULTS_DIR / "resnet50_best.pt"],
 }
 MODEL_LABELS = {
     "convnext_tiny": "ConvNeXt-Tiny",
+    "convnext_tiny:w2": "ConvNeXt-Tiny (data gabungan, bobot SD-198 x2)",
+    "convnext_tiny:boost": "ConvNeXt-Tiny (data gabungan, tinea dan psoriasis diperkuat)",
     "efficientnet_b0": "EfficientNet-B0",
     "resnet50": "ResNet50",
 }
 # Hasil test set model di folder models/ (results/v3/ringkasan_evaluasi.csv).
 TEST_ACCURACY = {"convnext_tiny": 0.835, "efficientnet_b0": 0.783, "resnet50": 0.670}
+# Model final = rata-rata probabilitas tiga ConvNeXt-Tiny. Urutan penting: model pertama dipakai Grad-CAM.
+FINAL_ENSEMBLE = ("convnext_tiny:w2", "convnext_tiny:boost", "convnext_tiny")
+# Akurasi uji model final per sumber (results/gabungan_baru/perbandingan_per_sumber.csv).
+FINAL_TEST_ACCURACY = {"SD-198": (86.1, 115), "SCIN (foto ponsel)": (77.5, 218), "Fitzpatrick17k": (91.7, 24)}
+
+# Pemeriksaan penunjang per kelas, dari konsultasi dengan dokter pembimbing (11 Des 2026).
+# Eksim dan dermatitis seboroik: diagnosis klinis (dermatitis seboroik sesuai ingatan anggota tim yang hadir;
+# bagian rekaman itu tidak terbaca jelas, jadi tetap dikonfirmasi ke dokter).
+SUPPORTING_EXAMS = {
+    "jamur (tinea)": ("Kerokan kulit dengan KOH, lalu dilihat di mikroskop untuk mencari jamur.",
+                      "Positif menegakkan tinea. Negatif belum menyingkirkan, karena bergantung pada pengambilan sampel "
+                      "dan apakah lesi sudah diolesi obat."),
+    "eksim": ("Diagnosis klinis dari anamnesis dan pemeriksaan fisik; tidak ada pemeriksaan penunjang khusus.", ""),
+    "psoriasis": ("Biopsi kulit dengan pemeriksaan patologi anatomi (PA).", ""),
+    "dermatitis seboroik": ("Diagnosis klinis dari anamnesis dan pemeriksaan fisik; tidak ada pemeriksaan penunjang khusus.", ""),
+}
+
+
+def supporting_exams(classes):
+    """[(kelas, pemeriksaan, catatan)] untuk daftar kelas (tanpa duplikat, urutan dipertahankan)."""
+    return [(c, *SUPPORTING_EXAMS[c]) for c in dict.fromkeys(classes) if c in SUPPORTING_EXAMS]
+
 
 TRANSFORM = transforms.Compose(
     [transforms.Resize((224, 224)), transforms.ToTensor(), transforms.Normalize(MEAN, STD)]
@@ -64,7 +92,7 @@ def load_models(paths, device_name, signature):
     device = torch.device(device_name)
     models = {}
     for arch, checkpoint in paths:
-        model = timm.create_model(arch, pretrained=False, num_classes=len(classes))
+        model = timm.create_model(arch.split(":")[0], pretrained=False, num_classes=len(classes))
         model.load_state_dict(torch.load(checkpoint, map_location=device, weights_only=True))
         models[arch] = model.to(device).eval()
     return models, classes, device
@@ -89,22 +117,36 @@ def is_current_model(arch):
     return path is not None and path.parent == MODELS_DIR
 
 
+def has_final_ensemble(models):
+    return all(arch in models and is_current_model(arch) for arch in FINAL_ENSEMBLE)
+
+
+def is_final(model_names):
+    """True untuk model final: gabungan tiga model, atau ConvNeXt-Tiny tunggal bila dua model lain belum ada."""
+    names = tuple(model_names)
+    return names == FINAL_ENSEMBLE or names == ("convnext_tiny",)
+
+
 def prediction_options(models):
     """Pilihan model sesuai file yang tersedia (model final di urutan pertama).
 
-    Gabungan hanya memakai model dari models/. Checkpoint lama jauh lebih lemah,
-    jadi mencampurnya dengan model final justru menurunkan hasil.
+    Model final = gabungan tiga ConvNeXt-Tiny bila ketiga file ada di models/.
+    Jika dua file data gabungan belum ada, model final kembali ke ConvNeXt-Tiny lama.
+    Checkpoint lama (di luar models/) jauh lebih lemah, jadi tidak dicampur.
     """
     options = {}
+    ensemble = has_final_ensemble(models)
+    if ensemble:
+        options["Model final (gabungan 3 ConvNeXt-Tiny)"] = FINAL_ENSEMBLE
     for arch in MODEL_FILES:
-        if arch in models:
+        if arch in models and arch in ("convnext_tiny", "efficientnet_b0", "resnet50"):
             label = MODEL_LABELS[arch]
             if arch == "convnext_tiny":
-                label += " (model final)"
+                label += " (model lama, data SD-198)" if ensemble else " (model final)"
             elif not is_current_model(arch):
                 label += " (checkpoint lama)"
             options[label] = (arch,)
-    current = tuple(arch for arch in models if is_current_model(arch))
+    current = tuple(arch for arch in models if is_current_model(arch) and arch not in FINAL_ENSEMBLE[:2])
     if len(current) > 1:
         options[f"Gabungan {len(current)} model"] = current
     return options
@@ -280,6 +322,16 @@ def name(cls):
     return DISPLAY_NAMES.get(cls, cls)
 
 
+def exam_card(predictions, uncertain):
+    classes = [predictions[0][0]] + ([predictions[1][0]] if uncertain else [])
+    rows = "".join(
+        f'<div style="margin-top:8px"><b>{name(c)}:</b> {exam}'
+        + (f'<br><span class="ck-small">{note}</span>' if note else "") + "</div>"
+        for c, exam, note in supporting_exams(classes)
+    )
+    html(f'<div class="ck-card"><h4>Pemeriksaan penunjang yang disarankan</h4>{rows}</div>')
+
+
 def confident_card(predictions, final_model):
     cls, p = predictions[0]
     reliability = (
@@ -304,7 +356,7 @@ def confident_card(predictions, final_model):
 def uncertain_card(predictions, final_model):
     (c1, p1), (c2, p2) = predictions[0], predictions[1]
     reliability = (
-        " Pada data uji, hasil dengan tingkat keyakinan ini benar pada sekitar 6 dari 10 kasus."
+        " Pada data uji, hasil dengan tingkat keyakinan ini benar pada sekitar 6 sampai 7 dari 10 kasus."
         if final_model else ""
     )
     html(f"""
@@ -427,7 +479,10 @@ def main():
         st.header("Pengaturan lanjutan")
         choice = st.radio("Model yang dipakai", list(options))
         model_names = options[choice]
-        if len(model_names) > 1:
+        if tuple(model_names) == FINAL_ENSEMBLE:
+            st.caption("Akurasi pada foto uji: " + "; ".join(
+                f"{src} {str(acc).replace('.', ',')}% ({n} foto)" for src, (acc, n) in FINAL_TEST_ACCURACY.items()) + ".")
+        elif len(model_names) > 1:
             st.caption("Kombinasi gabungan ini belum dievaluasi pada foto uji.")
         elif model_names[0] in TEST_ACCURACY and is_current_model(model_names[0]):
             arch = model_names[0]
@@ -476,7 +531,7 @@ def main():
 
     predictions = predict(models, classes, device, processed, model_names)
     top_class, top_probability = predictions[0]
-    final_model = model_names == ("convnext_tiny",)
+    final_model = is_final(model_names)
 
     left, right = st.columns([1, 1.15], gap="large")
     with left:
@@ -510,6 +565,7 @@ def main():
             confident_card(predictions, final_model)
         else:
             uncertain_card(predictions, final_model)
+        exam_card(predictions, top_probability < CONFIDENCE_THRESHOLD)
         st.button("Analisis foto lain", type="primary", use_container_width=True, on_click=reset_photo)
         with st.expander("Rincian kualitas foto"):
             st.write(f"Kecerahan: {quality['brightness']:.0f} (dianggap gelap jika di bawah {photo_quality.DARK_THRESHOLD:.0f})")
