@@ -381,13 +381,16 @@ def load_gate(signature):
     return ood_gate.load_bank()
 
 
-def is_unknown(models, device, image):
-    """True jika foto di luar sebaran data latih (penjaga foto, ood/gate.py)."""
+def photo_familiarity(models, device, image):
+    """'dikenal', 'kurang mirip' atau 'tidak dikenal' (penjaga foto, ood/gate.py)."""
     if "convnext_tiny" not in models or not ood_gate.BANK_FILE.is_file():
-        return False
-    bank, k, threshold = load_gate(ood_gate.BANK_FILE.stat().st_mtime_ns)
+        return "dikenal"
+    bank, k, warn, reject = load_gate(ood_gate.BANK_FILE.stat().st_mtime_ns)
     features = ood_gate.embed(models["convnext_tiny"], TRANSFORM(image).unsqueeze(0).to(device))
-    return bool(ood_gate.knn_score(features, bank, k)[0] > threshold)
+    score = float(ood_gate.knn_score(features, bank, k)[0])
+    if score > reject:
+        return "tidak dikenal"
+    return "kurang mirip" if score > warn else "dikenal"
 
 
 def reset_photo():
@@ -445,7 +448,8 @@ def main():
     if processed is None:
         quality_rejected(image, quality)
         return
-    if is_unknown(models, device, processed):
+    familiarity = photo_familiarity(models, device, processed)
+    if familiarity == "tidak dikenal":
         unknown_rejected(image)
         return
 
@@ -473,6 +477,14 @@ def main():
                 st.caption("Foto agak gelap; kecerahan sudah dinaikkan otomatis sebelum dianalisis.")
     with right:
         html(f'<div class="ck-row"><h3 style="margin:0;font-size:20px">Hasil analisis</h3>{quality_badge(quality)}</div>')
+        if familiarity == "kurang mirip":
+            html(
+                '<div class="ck-card" style="background:#FFF4D6;border:1.5px solid #E0B44A;color:#3D2A00">'
+                '<h4 style="color:#3D2A00">Foto kurang mirip dengan foto yang dipelajari</h4>'
+                '<div style="font-size:13.5px;line-height:1.45;color:#5A3E00">Sudut, pencahayaan, atau '
+                'bagian tubuh pada foto ini jarang ada di data latih, sehingga hasil di bawah lebih '
+                'mungkin keliru. Pada data uji, foto seperti ini hanya benar sekitar 3 dari 10 kasus.</div></div>'
+            )
         if top_probability >= CONFIDENCE_THRESHOLD:
             confident_card(predictions, final_model)
         else:

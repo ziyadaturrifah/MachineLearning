@@ -8,7 +8,11 @@ rendah, foto dianggap di luar sebaran dan tidak diprediksi.
 
 Metode: Sun et al., "Out-of-Distribution Detection with Deep Nearest
 Neighbors", ICML 2022 (fitur dinormalisasi L2, skor = jarak ke tetangga ke-k).
-Ambang diambil dari data validasi: 95% foto validasi lolos.
+Dua ambang:
+  ambang_peringatan : persentil 95% skor data validasi. Di atasnya hasil tetap
+                      ditampilkan dengan peringatan (foto kurang mirip data latih).
+  ambang_tolak      : persentil 1% skor set foto bukan kulit. Di atasnya foto
+                      ditolak dan tidak diprediksi.
 """
 
 from __future__ import annotations
@@ -38,8 +42,10 @@ def knn_score(features: np.ndarray, bank: np.ndarray, k: int) -> np.ndarray:
 
 
 def load_bank(path: Path = BANK_FILE):
-    """Kembalikan (bank, k, ambang) atau None jika file belum ada."""
+    """Kembalikan (bank, k, ambang_peringatan, ambang_tolak) atau None jika file belum ada."""
     if not Path(path).is_file():
         return None
     data = np.load(path)
-    return data["features"].astype(np.float32), int(data["k"]), float(data["threshold"])
+    warn = float(data["threshold"])
+    reject = float(data["threshold_reject"]) if "threshold_reject" in data else warn
+    return data["features"].astype(np.float32), int(data["k"]), warn, reject

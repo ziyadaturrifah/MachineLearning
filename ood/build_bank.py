@@ -12,6 +12,9 @@ Kelompok uji:
     val, test              : foto lesi empat kelas (seharusnya lolos)
     penyakit kulit lain    : contoh dari 194 kelas SD-198 lainnya (seharusnya ditolak)
     bukan kulit            : foto barang/pemandangan dari --non-skin (seharusnya ditolak)
+
+Set "bukan kulit" ikut dipakai menentukan ambang tolak, jadi angka penolakannya
+optimistis; uji ulang dengan foto baru yang tidak dipakai di sini.
 """
 
 from __future__ import annotations
@@ -39,6 +42,7 @@ CLASSES = ROOT / "ProjectML_Kulit" / "results_sd198_cleaned" / "classes.json"
 WEIGHTS = ROOT / "models" / "convnext_tiny_s2_best.pt"
 K = 5
 ACCEPT_RATE = 0.95
+REJECT_QUANTILE = 0.01
 TRANSFORM = transforms.Compose([
     transforms.Resize((224, 224)), transforms.ToTensor(),
     transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
@@ -112,25 +116,35 @@ def main():
         scores[name] = knn_score(featurize(model, images, device), bank, K)
         msp[name] = max_softmax(model, images, device)
     threshold = float(np.quantile(scores["val"], ACCEPT_RATE))
+    if "bukan kulit" in scores:
+        reject = float(np.quantile(scores["bukan kulit"], REJECT_QUANTILE))
+    else:
+        reject = float(scores["val"].max())
+    reject = max(reject, threshold)
 
     rows, per_photo = [], []
     for name, (files, _) in groups.items():
         s = scores[name]
-        row = {"kelompok": name, "n": len(s), "lolos": float((s <= threshold).mean())}
+        row = {"kelompok": name, "n": len(s),
+               "tanpa_peringatan": float((s <= threshold).mean()),
+               "dengan_peringatan": float(((s > threshold) & (s <= reject)).mean()),
+               "ditolak": float((s > reject).mean())}
         if name not in ("val", "test"):
             row["auroc_knn"] = auroc(scores["test"], s)
             row["auroc_keyakinan_softmax"] = auroc(-msp["test"], -msp[name])
         rows.append(row)
-        per_photo += [{"kelompok": name, "file": f, "skor": float(v), "lolos": bool(v <= threshold),
+        per_photo += [{"kelompok": name, "file": f, "skor": float(v), "status": "lolos" if v <= threshold else ("peringatan" if v <= reject else "ditolak"),
                        "keyakinan_maks": float(m)} for f, v, m in zip(files, s, msp[name])]
 
     args.out_bank.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(args.out_bank, features=bank.astype(np.float16), k=K, threshold=threshold)
+    np.savez_compressed(args.out_bank, features=bank.astype(np.float16), k=K, threshold=threshold,
+                        threshold_reject=reject)
     args.out_results.mkdir(parents=True, exist_ok=True)
     summary = pd.DataFrame(rows)
     summary.to_csv(args.out_results / "ringkasan_penjaga.csv", index=False)
     pd.DataFrame(per_photo).to_csv(args.out_results / "skor_per_foto.csv", index=False)
-    print(f"k={K}, ambang={threshold:.4f} (persentil {ACCEPT_RATE:.0%} skor validasi)")
+    print(f"k={K}, ambang peringatan={threshold:.4f} (persentil {ACCEPT_RATE:.0%} validasi), "
+          f"ambang tolak={reject:.4f} (persentil {REJECT_QUANTILE:.0%} foto bukan kulit)")
     print(summary.round(3).to_string(index=False))
 
 
