@@ -66,12 +66,14 @@ lalu taruh di folder `models/`:
 | File | Wajib? | Keterangan |
 |---|---|---|
 | `convnext_tiny_s2_best.pt` | **wajib** | model final yang dipakai demo |
+| `feature_bank_convnext_tiny_s2.npz` | **wajib untuk penjaga foto** | data penjaga foto ([ood/](ood/README.md)); tanpa file ini foto yang bukan lesi kulit tidak ditolak |
 | `efficientnet_b0_best.pt` | opsional | model pembanding |
 | `resnet50_best.pt` | opsional | model pembanding |
 
 Kalau `models/convnext_tiny_s2_best.pt` tidak ada, demo menampilkan peringatan
 merah dan memakai checkpoint lama di `ProjectML_Kulit/results_sd198_cleaned/`,
-yang jauh lebih lemah. Model hanya untuk keperluan akademik kelompok karena
+yang jauh lebih lemah. Kalau `models/feature_bank_convnext_tiny_s2.npz` tidak ada,
+aplikasi tetap jalan tetapi penjaga foto nonaktif. Model hanya untuk keperluan akademik kelompok karena
 lisensi mirror dataset belum jelas.
 
 ## Menjalankan demo web
