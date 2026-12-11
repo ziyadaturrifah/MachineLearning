@@ -1,0 +1,4 @@
+model_a,model_b,hanya_a_benar,hanya_b_benar,p_mcnemar
+resnet50,efficientnet_b0,24,24,1.0
+resnet50,ensemble,24,25,1.0
+efficientnet_b0,ensemble,0,1,1.0

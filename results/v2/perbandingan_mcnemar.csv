@@ -1,0 +1,7 @@
+model_a,model_b,hanya_a_benar,hanya_b_benar,p_mcnemar
+resnet50,efficientnet_b0,3,16,0.004425048828125
+resnet50,convnext_tiny,4,22,0.0005335211753845215
+resnet50,ensemble,2,19,0.00022125244140625
+efficientnet_b0,convnext_tiny,5,10,0.30175781249999994
+efficientnet_b0,ensemble,1,5,0.21875
+convnext_tiny,ensemble,5,4,1.0

@@ -10,3 +10,13 @@ ProjectML_Kulit/results_sd198_cleaned/*.pt
 ProjectML_Kulit/results_sd198_cleaned/deployment_trainval/*.pt
 ProjectML_Kulit/results_sd198_cleaned/seed_experiment/
 ProjectML_Kulit/images_ext/
+
+# model hasil train/train.py (unggah ke GitHub Releases)
+models/*.pt
+# turunan gambar dataset, jangan di-commit
+results/**/local_only/
+.pytest_cache/
+
+# data lokal aplikasi dokter (akun, riwayat, foto): jangan di-commit
+instance/
+tools/

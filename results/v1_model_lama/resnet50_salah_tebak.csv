@@ -1,0 +1,68 @@
+filename,label_asli,kelas,prediksi,yakin
+036811HB.jpg,Tinea_Manus,jamur (tinea),eksim,0.32253817
+044376HB.jpg,Scalp_Psoriasis,psoriasis,dermatitis seboroik,0.2989762
+232160-1.jpg,Psoriasis,psoriasis,eksim,0.29709247
+044296VB.jpg,Infantile_Atopic_Dermatitis,eksim,jamur (tinea),0.291411
+044244HB.jpg,Infantile_Atopic_Dermatitis,eksim,jamur (tinea),0.29093403
+030001VB.jpg,Dry_Skin_Eczema,eksim,jamur (tinea),0.2903324
+044529HB.jpg,Psoriasis,psoriasis,eksim,0.2900325
+040038VB.jpg,Acute_Eczema,eksim,psoriasis,0.28884956
+043287HB.jpg,Seborrheic_Dermatitis,dermatitis seboroik,psoriasis,0.28838974
+040651VB.jpg,Nummular_Eczema,eksim,jamur (tinea),0.28828362
+036796VB.jpg,Tinea_Pedis,jamur (tinea),eksim,0.28816274
+040072HB.jpg,Eczema,eksim,jamur (tinea),0.28815964
+037067HB.jpg,Tinea_Manus,jamur (tinea),eksim,0.28598773
+037614HB.jpg,Tinea_Corporis,jamur (tinea),eksim,0.28459388
+044848HB.jpg,Psoriasis,psoriasis,eksim,0.2826194
+10289-DSC02405.jpg,Nummular_Eczema,eksim,psoriasis,0.28097025
+045207VB.jpg,Tinea_Corporis,jamur (tinea),eksim,0.2804941
+037791VB.jpg,Tinea_Corporis,jamur (tinea),eksim,0.28033277
+037111HB.jpg,Tinea_Manus,jamur (tinea),eksim,0.28028646
+000386HB.jpg,Nummular_Eczema,eksim,psoriasis,0.27998003
+043380HB.jpg,Psoriasis,psoriasis,eksim,0.27857116
+029262HB.jpg,Dyshidrosiform_Eczema,eksim,jamur (tinea),0.27832776
+044225VB.jpg,Infantile_Atopic_Dermatitis,eksim,jamur (tinea),0.27686217
+037346HB.jpg,Tinea_Faciale,jamur (tinea),psoriasis,0.27683413
+044748HB.jpg,Inverse_Psoriasis,psoriasis,eksim,0.27596793
+10257-Palm[1].Ps.jpg,Psoriasis,psoriasis,eksim,0.2754057
+038596HB.jpg,Tinea_Faciale,jamur (tinea),dermatitis seboroik,0.2753583
+044401HB.jpg,Psoriasis,psoriasis,jamur (tinea),0.27406204
+040022HB.jpg,Acute_Eczema,eksim,psoriasis,0.27405283
+037095HB.jpg,Tinea_Manus,jamur (tinea),eksim,0.27335426
+040108HB.jpg,Eczema,eksim,jamur (tinea),0.27300754
+044746VB.jpg,Psoriasis,psoriasis,eksim,0.27213266
+029347HB.jpg,Dyshidrosiform_Eczema,eksim,psoriasis,0.27200338
+037876VB.jpg,Tinea_Faciale,jamur (tinea),psoriasis,0.27197036
+036715HB.jpg,Tinea_Pedis,jamur (tinea),psoriasis,0.27182662
+043282HB.jpg,Seborrheic_Dermatitis,dermatitis seboroik,psoriasis,0.27163318
+040041VB.jpg,Acute_Eczema,eksim,psoriasis,0.27146733
+037351HB.jpg,Tinea_Faciale,jamur (tinea),dermatitis seboroik,0.2708014
+10195-2.jpg,Psoriasis,psoriasis,eksim,0.27012467
+040024HB.jpg,Acute_Eczema,eksim,jamur (tinea),0.26985484
+043409VB.jpg,Inverse_Psoriasis,psoriasis,jamur (tinea),0.26863548
+044837VB.jpg,Psoriasis,psoriasis,jamur (tinea),0.26824856
+038609VB.jpg,Tinea_Faciale,jamur (tinea),psoriasis,0.26781106
+037149HB.jpg,Tinea_Faciale,jamur (tinea),dermatitis seboroik,0.26699987
+046401HB.jpg,Dyshidrosiform_Eczema,eksim,psoriasis,0.26667807
+037072VB.jpg,Tinea_Manus,jamur (tinea),psoriasis,0.26634464
+10370-DSC02905.jpg,Tinea_Corporis,jamur (tinea),eksim,0.2662803
+043118HB.jpg,Seborrheic_Dermatitis,dermatitis seboroik,psoriasis,0.26622117
+036780HB.jpg,Tinea_Pedis,jamur (tinea),psoriasis,0.26570684
+030010HB.jpg,Dry_Skin_Eczema,eksim,dermatitis seboroik,0.2654423
+040097HB.jpg,Eczema,eksim,psoriasis,0.26540565
+044339HB.jpg,Scalp_Psoriasis,psoriasis,jamur (tinea),0.26533902
+044430HB.jpg,Inverse_Psoriasis,psoriasis,jamur (tinea),0.26510543
+038647HB.jpg,Tinea_Faciale,jamur (tinea),eksim,0.26485842
+029340HB.jpg,Dyshidrosiform_Eczema,eksim,jamur (tinea),0.26421028
+036657HB.jpg,Tinea_Pedis,jamur (tinea),dermatitis seboroik,0.2641327
+044378HB.jpg,Inverse_Psoriasis,psoriasis,jamur (tinea),0.26408714
+037616HB.jpg,Tinea_Corporis,jamur (tinea),eksim,0.26393005
+044752VB.jpg,Inverse_Psoriasis,psoriasis,jamur (tinea),0.26352653
+10424-DSC01855.jpg,Tinea_Faciale,jamur (tinea),eksim,0.2628129
+030004HB.jpg,Dry_Skin_Eczema,eksim,jamur (tinea),0.2623993
+045482VB.jpg,Psoriasis,psoriasis,jamur (tinea),0.2609942
+030068VB.jpg,Dry_Skin_Eczema,eksim,jamur (tinea),0.25993106
+044194VB.jpg,Eczema,eksim,jamur (tinea),0.25980094
+038604HB.jpg,Tinea_Faciale,jamur (tinea),dermatitis seboroik,0.25935265
+044264HB.jpg,Infantile_Atopic_Dermatitis,eksim,psoriasis,0.25891078
+037874VB.jpg,Tinea_Faciale,jamur (tinea),dermatitis seboroik,0.2573921
