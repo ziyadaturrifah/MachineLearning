@@ -85,7 +85,8 @@ def analyze(image: Image.Image, model_names: tuple[str, ...], reject_unusable: b
     result: dict[str, Any] = {
         "image": image, "quality": info, "quality_note": note, "rejected": info["action"] == "reject",
         "preds": None, "cam": None, "processed": None, "model_names": model_names,
-        "model_label": " + ".join(legacy.MODEL_LABELS[name] for name in model_names),
+        "model_label": ("Gabungan 3 ConvNeXt-Tiny" if tuple(model_names) == legacy.FINAL_ENSEMBLE
+                        else " + ".join(legacy.MODEL_LABELS[name] for name in model_names)),
         "familiarity": None, "reject_reason": "quality" if info["action"] == "reject" else None,
     }
     if result["rejected"]:

@@ -82,6 +82,7 @@ def cmd_demo_cases(args) -> int:
     if not engine.has_final_model(models):
         print("Model final belum ada di models/. Letakkan convnext_tiny_s2_best.pt dulu.")
         return 1
+    names = engine.legacy.FINAL_ENSEMBLE if engine.legacy.has_final_ensemble(models) else ("convnext_tiny",)
     rng = random.Random(42)
     today = datetime.now().astimezone().replace(hour=0, minute=0, second=0, microsecond=0)
     added = 0
@@ -91,7 +92,7 @@ def cmd_demo_cases(args) -> int:
             continue
         with Image.open(path) as opened:
             image = opened.convert("RGB")
-        result = engine.analyze(image, ("convnext_tiny",), with_cam=False)
+        result = engine.analyze(image, names, with_cam=False)
         when = today - timedelta(days=rng.randint(0, 13), hours=-rng.randint(8, 16), minutes=-rng.randint(0, 59))
         when = min(when, datetime.now().astimezone() - timedelta(minutes=1))
         info = result["quality"]
@@ -102,7 +103,7 @@ def cmd_demo_cases(args) -> int:
             db.insert_case(status="ditolak", **base)
         else:
             top, probability = result["preds"][0]
-            db.insert_case(status="dianalisis", model_key="convnext_tiny", top_class=top, top_prob=probability,
+            db.insert_case(status="dianalisis", model_key="+".join(names), top_class=top, top_prob=probability,
                            probs=dict(result["preds"]), final_dx=row["kelas"], final_dx_by="label dataset",
                            final_dx_at=when.isoformat(timespec="seconds"), **base)
         added += 1

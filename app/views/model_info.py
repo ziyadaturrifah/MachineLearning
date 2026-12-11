@@ -8,8 +8,37 @@ import streamlit as st
 from app import charts, config, evalinfo, theme
 
 
+def _render_final_ensemble() -> None:
+    """Model final: hasil uji per sumber foto (results/gabungan_baru)."""
+    path = config.ROOT / "results" / "gabungan_baru" / "perbandingan_per_sumber.csv"
+    if not path.is_file():
+        return
+    table = pd.read_csv(path)
+    keep = table[table["model"].isin(["gabungan", "convnext_tiny_s2"])].copy()
+    keep["Model"] = keep["model"].map({"gabungan": "Model final: gabungan 3 ConvNeXt-Tiny",
+                                       "convnext_tiny_s2": "Model sebelumnya: ConvNeXt-Tiny (SD-198 saja)"})
+    keep = keep.rename(columns={"sumber": "Sumber foto", "n": "Foto uji", "akurasi": "Akurasi", "akurasi_ci": "IK 95%"})
+    keep["Akurasi"] = keep["Akurasi"] * 100
+    keep["IK 95%"] = keep["IK 95%"].map(lambda v: "-".join(f"{float(x) * 100:.0f}%" for x in v.split("-")))
+    order = {"Semua": 0, "SD-198": 1, "SCIN (foto ponsel)": 2, "Fitzpatrick17k": 3}
+    keep = keep.sort_values(by=["Model", "Sumber foto"], key=lambda col: col.map(order) if col.name == "Sumber foto" else col,
+                            ascending=[True, True])
+    with st.container(key="card_final_sumber"):
+        theme.html_block('<div class="card-title">Model final: akurasi uji per sumber foto</div>'
+                         '<div class="card-sub">Dipilih dari data validasi, lalu diuji satu kali. Foto SCIN adalah foto ponsel; '
+                         'tinea dan psoriasis pada foto ponsel masih lemah (9 dari 26 dan 10 dari 28 benar). '
+                         'Foto uji Fitzpatrick17k hanya 24, jadi angkanya sangat tidak pasti.</div>')
+        st.dataframe(
+            keep[["Model", "Sumber foto", "Foto uji", "Akurasi", "IK 95%"]], hide_index=True, width="stretch",
+            column_config={"Akurasi": st.column_config.ProgressColumn("Akurasi", format="%.1f%%", min_value=0, max_value=100)},
+        )
+    st.markdown("")
+    st.markdown("##### Model sebelumnya (hanya foto SD-198, results/v3)")
+
+
 def render() -> None:
-    theme.page_header("Performa model", "Hasil evaluasi di 115 foto uji SD-198. Angka diambil dari results/v3, bukan dihitung ulang di sini.")
+    theme.page_header("Performa model", "Model final (gabungan 3 ConvNeXt-Tiny) dan model SD-198 sebelumnya. Angka diambil dari berkas hasil evaluasi, bukan dihitung ulang di sini.")
+    _render_final_ensemble()
     final = evalinfo.load_final()
     if final is None:
         st.warning("File hasil evaluasi (results/v3) tidak ditemukan.", icon=":material/warning:")

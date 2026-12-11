@@ -192,7 +192,7 @@ def _render_result(user: dict, an: dict, result: dict, model_names: tuple[str, .
                     "hanya benar sekitar 3 dari 10 kasus. Anggap hasil di bawah sebagai petunjuk awal saja.",
                     "warn", "alert"))
             theme.html_block(theme.prob_bars(preds))
-            if level == "tinggi" and tuple(model_names) == ("convnext_tiny",):
+            if level == "tinggi" and engine.legacy.is_final(model_names):
                 theme.html_block(theme.notice(
                     "Pada data uji, hasil dengan tingkat keyakinan ini benar pada sekitar 9 dari 10 kasus.",
                     "ok", "check"))
