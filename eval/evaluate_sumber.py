@@ -35,7 +35,9 @@ def main():
     ap.add_argument("--ensemble", nargs="+", default=None,
                     help="tambahkan baris 'gabungan' = rata-rata probabilitas model-model ini")
     ap.add_argument("--weights-dir", type=Path, default=ROOT / "models")
+    ap.add_argument("--out", type=Path, default=OUT, help="folder keluaran (default results/gabungan)")
     args = ap.parse_args()
+    out = args.out
     classes = json.loads(CLASSES.read_text(encoding="utf-8"))
     test = pd.read_csv(SPLIT).query("split == 'test'").reset_index(drop=True)
     images = []
@@ -45,7 +47,7 @@ def main():
     y = test["y"].to_numpy()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    OUT.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
     preds, rows = {}, []
     cache = {}
     names = list(args.models) + (["gabungan"] if args.ensemble else [])
@@ -63,7 +65,7 @@ def main():
         frame = test[["path", "sumber", "kelas"]].copy()
         frame[classes] = probs
         frame["prediksi"] = [classes[i] for i in preds[name]]
-        frame.to_csv(OUT / f"{name}_probabilitas_test.csv", index=False)
+        frame.to_csv(out / f"{name}_probabilitas_test.csv", index=False)
         groups = [("semua", np.ones(len(test), bool))] + [
             (s, (test["sumber"] == s).to_numpy()) for s in NAMA_SUMBER]
         for sumber, m in groups:
@@ -75,7 +77,7 @@ def main():
                              akurasi=k / n, akurasi_ci=f"{lo:.3f}-{hi:.3f}",
                              macro_f1=f1, macro_f1_ci=f"{flo:.3f}-{fhi:.3f}"))
     table = pd.DataFrame(rows)
-    table.to_csv(OUT / "perbandingan_per_sumber.csv", index=False)
+    table.to_csv(out / "perbandingan_per_sumber.csv", index=False)
     print(table.to_string(index=False, float_format=lambda v: f"{v:.3f}"))
 
     if len(names) >= 2:
@@ -88,7 +90,7 @@ def main():
                               hanya_a_benar=int((ca & ~cb).sum()), hanya_b_benar=int((~ca & cb).sum()),
                               p_mcnemar=mcnemar_exact(ca, cb)[2]))
         mc = pd.DataFrame(tests)
-        mc.to_csv(OUT / "perbandingan_mcnemar.csv", index=False)
+        mc.to_csv(out / "perbandingan_mcnemar.csv", index=False)
         print(mc.to_string(index=False))
 
 
