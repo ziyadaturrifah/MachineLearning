@@ -86,12 +86,20 @@ def analyze(image: Image.Image, model_names: tuple[str, ...], reject_unusable: b
         "image": image, "quality": info, "quality_note": note, "rejected": info["action"] == "reject",
         "preds": None, "cam": None, "processed": None, "model_names": model_names,
         "model_label": " + ".join(legacy.MODEL_LABELS[name] for name in model_names),
+        "familiarity": None, "reject_reason": "quality" if info["action"] == "reject" else None,
     }
     if result["rejected"]:
         result["elapsed_ms"] = round((time.perf_counter() - started) * 1000)
         return result
 
     processed = quality.enhance(image) if info["action"] == "enhance" else image
+    # Penjaga foto (ood/): tolak foto yang bukan lesi kulit, beri peringatan bila kurang mirip
+    result["familiarity"] = legacy.photo_familiarity(models, device, processed)
+    if result["familiarity"] == "tidak dikenal":
+        result["rejected"] = True
+        result["reject_reason"] = "unknown"
+        result["elapsed_ms"] = round((time.perf_counter() - started) * 1000)
+        return result
     preds = legacy.predict(models, classes, device, processed, model_names)
     result["processed"] = processed
     result["preds"] = preds

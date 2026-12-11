@@ -13,6 +13,16 @@ STATUS_TEXT = {"ok": ("Kualitas baik", "ok"), "dark": ("Kurang cahaya", "warn"),
 LEVEL_TONE = {"tinggi": "ok", "sedang": "warn", "rendah": "bad"}
 UPLOAD_TYPES = ["jpg", "jpeg", "png", "webp"]
 DX_NONE = "Belum ditentukan"
+PHOTO_TIPS = (
+    "Pencahayaan terang dan merata, tanpa lampu kilat.",
+    "Jarak 15-30 cm dari kulit, lesi di tengah dan fokus.",
+    "Satu lesi per foto. Hindari benda, perhiasan, atau latar yang memenuhi foto.",
+)
+UNKNOWN_TIPS = (
+    "Pastikan foto berisi lesi kulit, bukan benda, hewan, atau latar lain.",
+    "Ambil foto dari dekat sehingga lesi memenuhi sebagian besar foto.",
+    "Sistem hanya mengenali dermatitis seboroik, eksim, tinea, dan psoriasis.",
+)
 DX_OTHER = "Di luar empat kelas"
 
 
@@ -60,6 +70,8 @@ def render() -> None:
         with st.container(key="card_photo"):
             theme.html_block('<div class="card-title">Foto lesi</div>'
                              '<div class="card-sub">Cahaya merata, jarak sekitar 10-20 cm, lesi di tengah dan fokus.</div>')
+            with st.expander("Panduan pengambilan foto"):
+                theme.html_block("".join(theme.notice(tip, "info", "camera") for tip in PHOTO_TIPS))
             upload = st.file_uploader("Unggah foto", type=UPLOAD_TYPES, key=_key("up"), label_visibility="collapsed")
             camera = None
             if st.toggle("Ambil foto dengan kamera", key=_key("camtoggle")):
@@ -120,10 +132,14 @@ def _render_rejected(user: dict, an: dict, result: dict) -> None:
     if not an["logged"]:
         db.insert_case(
             user_id=user["id"], status="ditolak", patient_code=_meta("pc") or None,
-            quality_status=result["quality"]["status"], quality_action="reject",
+            quality_status=result["quality"]["status"],
+            quality_action="unknown" if result.get("reject_reason") == "unknown" else "reject",
             brightness=result["quality"]["brightness"], sharpness=result["quality"]["sharpness"],
         )
         an["logged"] = True
+    if result.get("reject_reason") == "unknown":
+        _render_unknown(result)
+        return
     c1, c2 = st.columns([1, 1.25], gap="large")
     with c1:
         with st.container(key="card_rejected"):
@@ -132,6 +148,23 @@ def _render_rejected(user: dict, an: dict, result: dict) -> None:
             theme.html_block(theme.notice("Ambil ulang foto sesuai tips di atas. Kejadian ini dicatat di dasbor tanpa menyimpan gambar.", "info", "info"))
     with c2:
         _quality_card(result)
+
+
+def _render_unknown(result: dict) -> None:
+    """Foto yang bukan lesi kulit (penjaga foto, ood/gate.py): tidak dianalisis."""
+    c1, c2 = st.columns([1, 1.25], gap="large")
+    with c1:
+        with st.container(key="card_unknown_photo"):
+            st.image(result["image"], width="stretch")
+    with c2:
+        with st.container(key="card_unknown"):
+            theme.html_block(
+                f'<div style="margin-bottom:.4rem">{theme.badge("Tidak dikenali", "bad")}</div>'
+                '<div class="card-title">Foto tidak dikenali sebagai lesi kulit</div>'
+                '<div class="card-sub">Foto ini terlalu berbeda dari foto lesi yang dipelajari sistem, '
+                'sehingga tidak dianalisis agar tidak memberi hasil yang menyesatkan.</div>')
+            theme.html_block("".join(theme.notice(tip, "info", "info") for tip in UNKNOWN_TIPS))
+            theme.html_block(theme.notice("Kejadian ini dicatat di dasbor tanpa menyimpan gambar.", "info", "info"))
 
 
 def _meta(name: str):
@@ -153,11 +186,23 @@ def _render_result(user: dict, an: dict, result: dict, model_names: tuple[str, .
                 f'<div>{theme.badge("Keyakinan " + level, LEVEL_TONE[level])} '
                 f'{theme.badge(result["model_label"], "neutral")} {theme.badge(str(result["elapsed_ms"]) + " ms", "neutral")}</div>'
             )
+            if result.get("familiarity") == "kurang mirip":
+                theme.html_block(theme.notice(
+                    "Foto kurang mirip dengan foto yang dipelajari sistem. Pada data uji, hasil untuk foto seperti ini "
+                    "hanya benar sekitar 3 dari 10 kasus. Anggap hasil di bawah sebagai petunjuk awal saja.",
+                    "warn", "alert"))
             theme.html_block(theme.prob_bars(preds))
+            if level == "tinggi" and tuple(model_names) == ("convnext_tiny",):
+                theme.html_block(theme.notice(
+                    "Pada data uji, hasil dengan tingkat keyakinan ini benar pada sekitar 9 dari 10 kasus.",
+                    "ok", "check"))
             if level != "tinggi":
                 theme.html_block(theme.notice(
-                    f"Keyakinan {level}. Pertimbangkan {config.class_label(top)} dan {config.class_label(second)} "
+                    f"Hasil kurang meyakinkan (keyakinan {level}). Pertimbangkan {config.class_label(top)} dan {config.class_label(second)} "
                     "sebagai diagnosis banding, dan pastikan dengan pemeriksaan penunjang.", "warn", "alert"))
+            if level != "tinggi" and {top, second} == {"eksim", "jamur (tinea)"}:
+                theme.html_block(theme.notice(
+                    "Pemeriksaan KOH dapat membantu membedakan eksim dan tinea.", "info", "info"))
             note = evalinfo.pair_note(top, second, evalinfo.load_final())
             if note:
                 theme.html_block(theme.notice(note, "info", "info"))
