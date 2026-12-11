@@ -32,6 +32,8 @@ NAMA_SUMBER = {"sd198": "SD-198", "scin": "SCIN (foto ponsel)", "fitzpatrick17k"
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+", required=True)
+    ap.add_argument("--ensemble", nargs="+", default=None,
+                    help="tambahkan baris 'gabungan' = rata-rata probabilitas model-model ini")
     ap.add_argument("--weights-dir", type=Path, default=ROOT / "models")
     args = ap.parse_args()
     classes = json.loads(CLASSES.read_text(encoding="utf-8"))
@@ -45,10 +47,18 @@ def main():
 
     OUT.mkdir(parents=True, exist_ok=True)
     preds, rows = {}, []
-    for name in args.models:
-        arch, size = model_spec(name, 224)
-        model = load_model(arch, args.weights_dir / f"{name}_best.pt", len(classes), device)
-        probs = predict_probs(model, images, size, device)
+    cache = {}
+    names = list(args.models) + (["gabungan"] if args.ensemble else [])
+    for name in names:
+        if name == "gabungan":
+            probs = np.mean([cache[n] for n in args.ensemble], axis=0)
+        else:
+            arch, size = model_spec(name, 224)
+            model = load_model(arch, args.weights_dir / f"{name}_best.pt", len(classes), device)
+            probs = predict_probs(model, images, size, device)
+            del model
+            torch.cuda.empty_cache()
+        cache[name] = probs
         preds[name] = probs.argmax(1)
         frame = test[["path", "sumber", "kelas"]].copy()
         frame[classes] = probs
@@ -64,14 +74,12 @@ def main():
             rows.append(dict(model=name, sumber=NAMA_SUMBER.get(sumber, "Semua"), n=n, benar=k,
                              akurasi=k / n, akurasi_ci=f"{lo:.3f}-{hi:.3f}",
                              macro_f1=f1, macro_f1_ci=f"{flo:.3f}-{fhi:.3f}"))
-        del model
-        torch.cuda.empty_cache()
     table = pd.DataFrame(rows)
     table.to_csv(OUT / "perbandingan_per_sumber.csv", index=False)
     print(table.to_string(index=False, float_format=lambda v: f"{v:.3f}"))
 
-    if len(args.models) == 2:
-        a, b = args.models
+    if len(names) >= 2:
+        a, b = names[0], names[-1]
         tests = []
         for s in ["semua", *NAMA_SUMBER]:
             m = np.ones(len(test), bool) if s == "semua" else (test["sumber"] == s).to_numpy()
