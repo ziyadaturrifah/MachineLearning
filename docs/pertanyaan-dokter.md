@@ -25,3 +25,11 @@ ulang. Foto agak gelap diperbaiki otomatis (Mode A).
 - [ ] Bagaimana aturan persetujuan pasien untuk menyimpan foto? Jawaban: ...
 - [ ] Apakah dokter bersedia menilai 20-30 foto uji secara buta untuk dibandingkan
       dengan model? Jawaban: ...
+
+## 4. Pemeriksaan penunjang (konsultasi 11 Des 2026)
+Jawaban dokter, sudah dipakai di aplikasi (`SUPPORTING_EXAMS` di `demo_app.py`):
+tinea = KOH (negatif belum menyingkirkan), eksim = klinis (anamnesis dan pemeriksaan fisik),
+psoriasis = biopsi dengan pemeriksaan PA.
+- [ ] Dermatitis seboroik: pemeriksaan penunjang apa yang dokter sarankan? Saat ini aplikasi menulis
+      "umumnya diagnosis klinis; KOH bila perlu menyingkirkan tinea" dan menandainya menunggu konfirmasi. Jawaban: ...
+

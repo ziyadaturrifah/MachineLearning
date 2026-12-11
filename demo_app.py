@@ -51,6 +51,24 @@ FINAL_ENSEMBLE = ("convnext_tiny:w2", "convnext_tiny:boost", "convnext_tiny")
 # Akurasi uji model final per sumber (results/gabungan_baru/perbandingan_per_sumber.csv).
 FINAL_TEST_ACCURACY = {"SD-198": (86.1, 115), "SCIN (foto ponsel)": (77.5, 218), "Fitzpatrick17k": (91.7, 24)}
 
+# Pemeriksaan penunjang per kelas, dari konsultasi dengan dokter pembimbing (11 Des 2026).
+# Dermatitis seboroik belum disebut dokter: isinya umum dan ditandai menunggu konfirmasi.
+SUPPORTING_EXAMS = {
+    "jamur (tinea)": ("Kerokan kulit dengan KOH, lalu dilihat di mikroskop untuk mencari jamur.",
+                      "Positif menegakkan tinea. Negatif belum menyingkirkan, karena bergantung pada pengambilan sampel "
+                      "dan apakah lesi sudah diolesi obat."),
+    "eksim": ("Diagnosis klinis dari anamnesis dan pemeriksaan fisik; tidak ada pemeriksaan penunjang khusus.", ""),
+    "psoriasis": ("Biopsi kulit dengan pemeriksaan patologi anatomi (PA).", ""),
+    "dermatitis seboroik": ("Umumnya diagnosis klinis dari anamnesis dan pemeriksaan fisik; KOH bila perlu menyingkirkan tinea.",
+                            "Menunggu konfirmasi dokter pembimbing."),
+}
+
+
+def supporting_exams(classes):
+    """[(kelas, pemeriksaan, catatan)] untuk daftar kelas (tanpa duplikat, urutan dipertahankan)."""
+    return [(c, *SUPPORTING_EXAMS[c]) for c in dict.fromkeys(classes) if c in SUPPORTING_EXAMS]
+
+
 TRANSFORM = transforms.Compose(
     [transforms.Resize((224, 224)), transforms.ToTensor(), transforms.Normalize(MEAN, STD)]
 )
@@ -304,6 +322,16 @@ def name(cls):
     return DISPLAY_NAMES.get(cls, cls)
 
 
+def exam_card(predictions, uncertain):
+    classes = [predictions[0][0]] + ([predictions[1][0]] if uncertain else [])
+    rows = "".join(
+        f'<div style="margin-top:8px"><b>{name(c)}:</b> {exam}'
+        + (f'<br><span class="ck-small">{note}</span>' if note else "") + "</div>"
+        for c, exam, note in supporting_exams(classes)
+    )
+    html(f'<div class="ck-card"><h4>Pemeriksaan penunjang yang disarankan</h4>{rows}</div>')
+
+
 def confident_card(predictions, final_model):
     cls, p = predictions[0]
     reliability = (
@@ -537,6 +565,7 @@ def main():
             confident_card(predictions, final_model)
         else:
             uncertain_card(predictions, final_model)
+        exam_card(predictions, top_probability < CONFIDENCE_THRESHOLD)
         st.button("Analisis foto lain", type="primary", use_container_width=True, on_click=reset_photo)
         with st.expander("Rincian kualitas foto"):
             st.write(f"Kecerahan: {quality['brightness']:.0f} (dianggap gelap jika di bawah {photo_quality.DARK_THRESHOLD:.0f})")

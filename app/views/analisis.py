@@ -200,9 +200,12 @@ def _render_result(user: dict, an: dict, result: dict, model_names: tuple[str, .
                 theme.html_block(theme.notice(
                     f"Hasil kurang meyakinkan (keyakinan {level}). Pertimbangkan {config.class_label(top)} dan {config.class_label(second)} "
                     "sebagai diagnosis banding, dan pastikan dengan pemeriksaan penunjang.", "warn", "alert"))
+            for kelas, exam, note in engine.legacy.supporting_exams([top] + ([second] if level != "tinggi" else [])):
+                theme.html_block(theme.notice(
+                    f"Pemeriksaan penunjang ({config.class_label(kelas)}): {exam} {note}".strip(), "info", "info"))
             if level != "tinggi" and {top, second} == {"eksim", "jamur (tinea)"}:
                 theme.html_block(theme.notice(
-                    "Pemeriksaan KOH dapat membantu membedakan eksim dan tinea.", "info", "info"))
+                    "Eksim dan tinea sering tertukar; pemeriksaan KOH membantu membedakannya.", "info", "info"))
             note = evalinfo.pair_note(top, second, evalinfo.load_final())
             if note:
                 theme.html_block(theme.notice(note, "info", "info"))
