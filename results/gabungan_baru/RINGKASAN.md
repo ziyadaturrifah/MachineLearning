@@ -122,3 +122,23 @@ Usia tersedia di SCIN, tetapi hanya untuk 26 kasus tinea dan 29 psoriasis (dari 
 dipakai). SD-198 dan Fitzpatrick17k tidak punya usia. Dengan pembagian per kasus, data sebanyak itu
 tidak cukup untuk melatih maupun membuktikan manfaat usia. Disarankan: kumpulkan usia bersama foto
 klinik dari dokter, lalu coba.
+
+## 7. Putaran 4: tambah seed, rata-rata semua model (model final tidak berubah)
+
+Tiga model tambahan (`train/run_percobaan4.sh`): boost seed 2 (0,698), boost seed 3 (0,688), bobot SD-198 x2 seed 3 (0,704).
+Aturan yang ditetapkan sebelum melihat hasil: rata-rata **semua** model (tanpa memilih subset) dipakai jika skor
+validasinya tidak lebih dari 0,01 di bawah gabungan terpilih (0,750), karena 0,750 adalah nilai maksimum dari 92
+kombinasi dan cenderung optimistis.
+
+| Kandidat | Skor validasi |
+|---|---:|
+| Gabungan terpilih (`s2` + `w2_s2` + `boost_s4`) | 0,750 |
+| Rata-rata semua 10 model | 0,713 |
+| Rata-rata 9 model (tanpa `convnext_tiny_s2`) | 0,710 |
+| Model tunggal terbaik (`gabsel_s4`) | 0,728 |
+
+Rata-rata semua model jauh di bawah ambang, jadi model final tetap gabungan di bagian 2. Rata-rata semua model
+(0,71) juga lebih rendah dari model tunggal terbaik (0,73), dan itu petunjuk bahwa 0,750 sebagian adalah hasil
+memilih yang tertinggi dari banyak kombinasi. Kemampuan sebenarnya di validasi kemungkinan sekitar 0,71-0,73.
+Sepuluh model dengan tiga resep dan tiga seed menunjukkan dataran: menambah seed tidak menaikkan skor.
+Data uji tidak dibuka lagi (hanya sekali, untuk model final).

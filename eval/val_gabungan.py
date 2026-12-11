@@ -70,6 +70,9 @@ def main():
     for k in range(1, min(args.max_ensemble, len(probs)) + 1):
         for combo in itertools.combinations(probs, k):
             rows.append(dict(model="+".join(combo), n_model=k, **score(np.mean([probs[n] for n in combo], axis=0))))
+    if len(probs) > args.max_ensemble:  # rata-rata SEMUA model: tanpa memilih subset, jadi tidak optimistis
+        rows.append(dict(model=f"SEMUA({len(probs)})", n_model=len(probs),
+                         **score(np.mean(list(probs.values()), axis=0))))
     table = pd.DataFrame(rows).sort_values("skor_pilih", ascending=False)
     OUT.mkdir(parents=True, exist_ok=True)
     table.to_csv(OUT / f"validasi_{args.tag}.csv", index=False)
