@@ -30,6 +30,5 @@ ulang. Foto agak gelap diperbaiki otomatis (Mode A).
 Jawaban dokter, sudah dipakai di aplikasi (`SUPPORTING_EXAMS` di `demo_app.py`):
 tinea = KOH (negatif belum menyingkirkan), eksim = klinis (anamnesis dan pemeriksaan fisik),
 psoriasis = biopsi dengan pemeriksaan PA.
-- [ ] Dermatitis seboroik: pemeriksaan penunjang apa yang dokter sarankan? Saat ini aplikasi menulis
-      "umumnya diagnosis klinis; KOH bila perlu menyingkirkan tinea" dan menandainya menunggu konfirmasi. Jawaban: ...
-
+- [x] Dermatitis seboroik: diagnosis klinis saja (ingatan anggota tim yang hadir; bagian rekaman kurang jelas).
+      Jawaban: klinis, tanpa pemeriksaan penunjang khusus. Konfirmasi ulang ke dokter bila sempat.

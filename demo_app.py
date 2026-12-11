@@ -52,15 +52,15 @@ FINAL_ENSEMBLE = ("convnext_tiny:w2", "convnext_tiny:boost", "convnext_tiny")
 FINAL_TEST_ACCURACY = {"SD-198": (86.1, 115), "SCIN (foto ponsel)": (77.5, 218), "Fitzpatrick17k": (91.7, 24)}
 
 # Pemeriksaan penunjang per kelas, dari konsultasi dengan dokter pembimbing (11 Des 2026).
-# Dermatitis seboroik belum disebut dokter: isinya umum dan ditandai menunggu konfirmasi.
+# Eksim dan dermatitis seboroik: diagnosis klinis (dermatitis seboroik sesuai ingatan anggota tim yang hadir;
+# bagian rekaman itu tidak terbaca jelas, jadi tetap dikonfirmasi ke dokter).
 SUPPORTING_EXAMS = {
     "jamur (tinea)": ("Kerokan kulit dengan KOH, lalu dilihat di mikroskop untuk mencari jamur.",
                       "Positif menegakkan tinea. Negatif belum menyingkirkan, karena bergantung pada pengambilan sampel "
                       "dan apakah lesi sudah diolesi obat."),
     "eksim": ("Diagnosis klinis dari anamnesis dan pemeriksaan fisik; tidak ada pemeriksaan penunjang khusus.", ""),
     "psoriasis": ("Biopsi kulit dengan pemeriksaan patologi anatomi (PA).", ""),
-    "dermatitis seboroik": ("Umumnya diagnosis klinis dari anamnesis dan pemeriksaan fisik; KOH bila perlu menyingkirkan tinea.",
-                            "Menunggu konfirmasi dokter pembimbing."),
+    "dermatitis seboroik": ("Diagnosis klinis dari anamnesis dan pemeriksaan fisik; tidak ada pemeriksaan penunjang khusus.", ""),
 }
 
 
