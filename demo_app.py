@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -92,7 +93,7 @@ def prediction_options(models):
                 label += " (model final)"
             options[label] = (arch,)
     if len(models) > 1:
-        options[f"Ensemble {len(models)} model"] = tuple(models)
+        options[f"Gabungan {len(models)} model"] = tuple(models)
     return options
 
 
@@ -130,78 +131,141 @@ def gradcam_overlay(model, image, device, class_index):
     return show_cam_on_image(rgb, heatmap, use_rgb=True)
 
 
+PHOTO_GUIDE = """
+- **Cahaya:** foto di tempat terang, sebaiknya cahaya alami dari jendela. Hindari lampu kilat.
+- **Jarak:** sekitar 15–30 cm dari kulit, dengan lesi memenuhi sebagian besar foto.
+- **Fokus:** ketuk layar pada lesi sampai gambar tajam, lalu tahan ponsel dengan stabil.
+- **Sudut:** foto tegak lurus dari atas lesi, jangan miring.
+- **Satu lesi per foto.** Jika ada beberapa lesi, foto satu per satu.
+"""
+
+CLASS_HINTS = {
+    frozenset({"eksim", "jamur (tinea)"}): (
+        "Eksim dan tinea sering tampak mirip. Pemeriksaan KOH dapat membantu membedakannya."
+    ),
+}
+
+
+def clean_message(message):
+    """Hapus istilah internal (Mode A/B) dari pesan modul kualitas."""
+    return re.sub(r"\s*\(Mode [AB]\)", "", message)
+
+
+def show_quality(quality):
+    if quality["status"] == "ok":
+        st.success("✓ Kualitas foto baik")
+    elif quality["action"] == "enhance":
+        st.info("✓ Foto agak gelap, kecerahan sudah dinaikkan otomatis")
+    with st.expander("Rincian kualitas foto"):
+        st.write(f"Kecerahan: {quality['brightness']:.0f} (dianggap gelap jika di bawah {photo_quality.DARK_THRESHOLD:.0f})")
+        st.write(f"Ketajaman: {quality['sharpness']:.0f} (dianggap buram jika di bawah {photo_quality.BLUR_THRESHOLD:.0f})")
+
+
+def show_result(predictions, final_model):
+    """final_model: angka benar/salah di data uji hanya berlaku untuk model final."""
+    (first, p1), (second, p2) = predictions[0], predictions[1]
+    if p1 >= CONFIDENCE_THRESHOLD:
+        st.success(f"### {first}\nKemungkinan terbesar · keyakinan **{p1:.0%}**")
+        st.caption(
+            "Keyakinan tinggi."
+            + (" Pada foto uji, hasil dengan keyakinan setinggi ini benar sekitar 9 dari 10 kali."
+               if final_model else "")
+        )
+    else:
+        st.warning(
+            f"### Kurang yakin\nDua kemungkinan teratas: **{first}** ({p1:.0%}) atau **{second}** ({p2:.0%})"
+        )
+        st.caption(
+            ("Pada foto uji, hasil yang kurang yakin hanya benar sekitar 6 dari 10 kali. "
+             if final_model else "")
+            + "Pertimbangkan keduanya sebagai diagnosis banding dan lakukan pemeriksaan lanjutan."
+        )
+    hint = CLASS_HINTS.get(frozenset({first, second}))
+    if hint:
+        st.info(hint)
+    with st.expander("Rincian keempat kelas"):
+        for name, probability in predictions:
+            st.write(f"{name}: **{probability:.1%}**")
+            st.progress(min(max(probability, 0.0), 1.0))
+
+
 def main():
-    st.set_page_config(page_title="Dermatology Demo", layout="wide")
-    st.title("Demo Deteksi Penyakit Kulit")
-    st.warning(
-        "Prototipe penelitian untuk membantu dokter membedakan dermatitis seboroik, "
-        f"eksim, tinea, dan psoriasis. {DISCLAIMER}"
+    st.set_page_config(page_title="Deteksi Penyakit Kulit", page_icon="🩺", layout="wide")
+    st.title("Deteksi Penyakit Kulit")
+    st.caption(
+        "Prototipe penelitian untuk membantu dokter membedakan dermatitis seboroik, eksim, "
+        "tinea, dan psoriasis dari foto."
     )
 
     models, classes, device = load_demo_models()
     options = prediction_options(models)
-    choice = st.radio("Model", list(options), horizontal=True)
-    model_names = options[choice]
-    accuracy = [f"{MODEL_LABELS[a]} {TEST_ACCURACY[a]:.0%}" for a in model_names
-                if a in TEST_ACCURACY and str(available_models()[a]).startswith(str(MODELS_DIR))]
-    st.caption(
-        f"Perangkat: {device}"
-        + (f" | Akurasi pada 115 foto uji SD-198: {', '.join(accuracy)}" if accuracy else "")
-        + ". Foto dari ponsel atau klinik bisa memberi hasil lebih rendah."
-    )
-    uploaded = st.file_uploader("Unggah foto kulit", type=["jpg", "jpeg", "png", "webp"])
+    with st.sidebar:
+        st.header("Pengaturan lanjutan")
+        choice = st.radio("Model yang dipakai", list(options))
+        model_names = options[choice]
+        accuracy = [f"{MODEL_LABELS[a]} {TEST_ACCURACY[a] * 100:.1f}%".replace(".", ",") for a in model_names
+                    if a in TEST_ACCURACY and str(available_models()[a]).startswith(str(MODELS_DIR))]
+        if accuracy:
+            st.caption(f"Akurasi pada 115 foto uji SD-198: {', '.join(accuracy)}.")
+        st.caption(
+            "Foto dari ponsel atau klinik bisa memberi hasil lebih rendah daripada foto uji. "
+            f"Perangkat: {device}."
+        )
 
-    if not uploaded:
+    tab_upload, tab_camera = st.tabs(["📁 Unggah foto", "📷 Ambil dengan kamera"])
+    with tab_upload:
+        uploaded = st.file_uploader("Pilih foto lesi kulit", type=["jpg", "jpeg", "png", "webp"])
+    with tab_camera:
+        captured = None
+        if st.toggle("Nyalakan kamera"):
+            captured = st.camera_input("Arahkan kamera ke lesi kulit")
+    source = uploaded or captured
+
+    with st.expander("📋 Panduan memotret lesi", expanded=source is None):
+        st.markdown(PHOTO_GUIDE)
+
+    if source is None:
+        st.info(DISCLAIMER)
         return
 
-    image = Image.open(uploaded).convert("RGB")
+    image = Image.open(source).convert("RGB")
     processed, quality = photo_quality.prepare(image)
-    left, right = st.columns(2)
-    with left:
-        st.subheader("Foto asli")
-        st.image(image, use_container_width=True)
-    with right:
-        st.subheader("Pemeriksaan kualitas")
-        st.write(f"Kecerahan: **{quality['brightness']:.1f}** (gelap jika < {photo_quality.DARK_THRESHOLD:.0f})")
-        st.write(f"Ketajaman: **{quality['sharpness']:.1f}** (buram jika < {photo_quality.BLUR_THRESHOLD:.0f})")
-        st.write(f"Status: **{quality['status']}**")
 
     if processed is None:
-        st.error(quality["message"])
+        left, right = st.columns([1, 1])
+        with left:
+            st.image(image, caption="Foto yang diunggah", use_container_width=True)
+        with right:
+            st.error(f"**Foto belum bisa dianalisis.** {clean_message(quality['message'])}")
+            st.markdown("Lihat **Panduan memotret lesi** di atas, lalu coba lagi.")
         return
 
-    if quality["action"] == "enhance":
-        st.info(quality["message"])
-        st.image(processed, caption="Foto setelah peningkatan kecerahan (Mode A)", use_container_width=True)
-    elif quality["status"] != "ok":
-        st.warning(quality["message"])
-
     predictions = predict(models, classes, device, processed, model_names)
-    top_class, top_probability = predictions[0]
+    top_class = predictions[0][0]
 
-    st.subheader("Probabilitas empat kelas")
-    for name, probability in predictions:
-        st.write(f"{name}: **{probability * 100:.1f}%**")
-        st.progress(min(max(probability, 0.0), 1.0))
+    left, right = st.columns([1, 1])
+    with left:
+        st.image(processed, caption="Foto yang dianalisis", use_container_width=True)
+    with right:
+        st.subheader("Hasil")
+        show_result(predictions, final_model=model_names == ("convnext_tiny",))
+        show_quality(quality)
+        st.error(DISCLAIMER)
 
-    if top_probability < CONFIDENCE_THRESHOLD:
-        st.warning(
-            f"Prediksi tidak cukup meyakinkan: {top_class} ({top_probability * 100:.1f}%). "
-            "Pertimbangkan diagnosis banding dari dua kelas teratas."
-        )
-    else:
-        st.info(f"Prediksi utama: {top_class} ({top_probability * 100:.1f}%).")
-    st.error(DISCLAIMER)
-
+    st.subheader("Area yang paling diperhatikan model")
     cam_arch = model_names[0]
-    st.subheader("Grad-CAM")
     cam_image = gradcam_overlay(models[cam_arch], processed, device, classes.index(top_class))
-    st.image(
-        cam_image,
-        caption=f"Area yang paling diperhatikan {MODEL_LABELS[cam_arch]} untuk kelas: {top_class}",
-        width=350,
-    )
-    st.caption("Peta panas membantu memeriksa model, bukan bukti bahwa prediksinya benar.")
+    left, right = st.columns([1, 1])
+    with left:
+        st.image(cam_image, caption=f"Peta perhatian untuk kelas: {top_class}", use_container_width=True)
+    with right:
+        st.markdown(
+            "Warna **merah** menandai bagian foto yang paling memengaruhi hasil, "
+            "**biru** yang paling sedikit.\n\n"
+            "Peta ini membantu memeriksa apakah model melihat lesi, bukan latar belakang. "
+            "Peta ini bukan bukti bahwa hasilnya benar."
+        )
+        st.caption(f"Metode Grad-CAM, model {MODEL_LABELS[cam_arch]}.")
 
 
 if __name__ == "__main__":
