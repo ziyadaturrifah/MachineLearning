@@ -1,0 +1,219 @@
+path,kelas,skor,status,prediksi,benar
+ProjectML_Kulit/images_ext/scin/eksim/-217828380359571871.jpg,eksim,0.6207162,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-4055728304670056584.jpg,eksim,0.4740982,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-3060870142909393201.jpg,eksim,0.5675558,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/9160515254792469987.jpg,eksim,0.43746215,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/psoriasis/8992004962400932960.jpg,psoriasis,0.6323059,peringatan,eksim,False
+ProjectML_Kulit/images_ext/scin/dermatitis seboroik/-1064371581402118828.jpg,dermatitis seboroik,0.6782317,peringatan,dermatitis seboroik,True
+ProjectML_Kulit/images_ext/scin/psoriasis/-2229874505067100772.jpg,psoriasis,0.5750812,peringatan,eksim,False
+ProjectML_Kulit/images_ext/scin/psoriasis/-7197570031691513639.jpg,psoriasis,0.5867105,peringatan,eksim,False
+ProjectML_Kulit/images_ext/scin/psoriasis/8864468044677215289.jpg,psoriasis,0.5916495,peringatan,eksim,False
+ProjectML_Kulit/images_ext/scin/eksim/-8001825271725063018.jpg,eksim,0.5963929,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/-4532887949010625524.jpg,jamur (tinea),0.45527482,lolos,psoriasis,False
+ProjectML_Kulit/images_ext/scin/eksim/-1824718034048585128.jpg,eksim,0.58681166,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/9160110829566727554.jpg,eksim,0.56998384,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-3075979742684785566.jpg,eksim,0.36120665,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-3392381039030885615.jpg,eksim,0.6672972,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-8694897122406900841.jpg,eksim,0.6726824,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/psoriasis/7871700326319775130.jpg,psoriasis,0.63061726,peringatan,psoriasis,True
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/-5627415538111651837.jpg,jamur (tinea),0.43913013,lolos,jamur (tinea),True
+ProjectML_Kulit/images_ext/scin/eksim/-1943598390620715649.jpg,eksim,0.65411574,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/1492312306800241080.jpg,eksim,0.6644967,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-4496469068484871833.jpg,eksim,0.51438355,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-8141952024667250088.jpg,eksim,0.48616588,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/psoriasis/-5896619613088824953.jpg,psoriasis,0.6077056,peringatan,eksim,False
+ProjectML_Kulit/images_ext/scin/psoriasis/-7847308518165789474.jpg,psoriasis,0.4674229,lolos,eksim,False
+ProjectML_Kulit/images_ext/scin/psoriasis/8071861076323429989.jpg,psoriasis,0.678635,peringatan,jamur (tinea),False
+ProjectML_Kulit/images_ext/scin/eksim/1667670265093717504.jpg,eksim,0.6039268,peringatan,jamur (tinea),False
+ProjectML_Kulit/images_ext/scin/eksim/4720183375709878314.jpg,eksim,0.4808123,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/8331386767938452427.jpg,eksim,0.7330403,ditolak,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-6419297879712059575.jpg,eksim,0.47644854,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/5247870091491922306.jpg,eksim,0.32684743,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-2101790873047080311.jpg,eksim,0.26976073,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-2883972481327235052.jpg,eksim,0.70483774,ditolak,eksim,True
+ProjectML_Kulit/images_ext/scin/psoriasis/-8772961446987205402.jpg,psoriasis,0.651277,peringatan,jamur (tinea),False
+ProjectML_Kulit/images_ext/scin/psoriasis/4506423340198493706.jpg,psoriasis,0.6057234,peringatan,psoriasis,True
+ProjectML_Kulit/images_ext/scin/eksim/4708050091267005435.jpg,eksim,0.22030294,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/psoriasis/7090753179594042307.jpg,psoriasis,0.56987333,peringatan,psoriasis,True
+ProjectML_Kulit/images_ext/scin/eksim/4167512713743208617.jpg,eksim,0.25320828,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/4979683425058230208.jpg,eksim,0.2567562,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/5750318483769606914.jpg,eksim,0.21046817,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/3087583442204718089.jpg,eksim,0.5966904,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-3846279000500284888.jpg,eksim,0.5978643,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-7937865557030767709.jpg,eksim,0.23822385,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/3590489756829695100.jpg,eksim,0.2322582,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/3486270610847283622.jpg,eksim,0.572993,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/5273994334219859930.jpg,eksim,0.46955872,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/7846736155743319968.jpg,eksim,0.47456896,lolos,jamur (tinea),False
+ProjectML_Kulit/images_ext/scin/psoriasis/-5602132154858494455.jpg,psoriasis,0.53072953,lolos,dermatitis seboroik,False
+ProjectML_Kulit/images_ext/scin/psoriasis/-7007004398067269404.jpg,psoriasis,0.47166896,lolos,eksim,False
+ProjectML_Kulit/images_ext/scin/psoriasis/1176774025356260928.jpg,psoriasis,0.32083607,lolos,eksim,False
+ProjectML_Kulit/images_ext/scin/eksim/-4708708668469568522.jpg,eksim,0.4469918,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/2201802054019753371.jpg,eksim,0.2913521,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/350422294891149231.jpg,eksim,0.3564933,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-2492813239341820608.jpg,eksim,0.5928381,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-4616753435096520897.jpg,eksim,0.65851295,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/5775990779869281049.jpg,eksim,0.7468873,ditolak,eksim,True
+ProjectML_Kulit/images_ext/scin/psoriasis/-8842292788471353312.jpg,psoriasis,0.6207711,peringatan,eksim,False
+ProjectML_Kulit/images_ext/scin/eksim/-2127765395475907847.jpg,eksim,0.5307194,lolos,jamur (tinea),False
+ProjectML_Kulit/images_ext/scin/eksim/6555757341065064659.jpg,eksim,0.2973423,lolos,jamur (tinea),False
+ProjectML_Kulit/images_ext/scin/eksim/9163018680451228289.jpg,eksim,0.56842744,peringatan,psoriasis,False
+ProjectML_Kulit/images_ext/scin/eksim/-1763889179252826896.jpg,eksim,0.49099892,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-2943413650732655098.jpg,eksim,0.5650431,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-6647050650728287843.jpg,eksim,0.47580516,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/-4687895683354412584.jpg,jamur (tinea),0.47695583,lolos,eksim,False
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/7188888656900818350.jpg,jamur (tinea),0.36294007,lolos,eksim,False
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/8193758077558706216.jpg,jamur (tinea),0.26213682,lolos,eksim,False
+ProjectML_Kulit/images_ext/scin/eksim/-5739874987360699327.jpg,eksim,0.63553834,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/4951628289237899688.jpg,eksim,0.48059,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/497830851996098095.jpg,eksim,0.60415447,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-3559887002495639296.jpg,eksim,0.6153864,peringatan,jamur (tinea),False
+ProjectML_Kulit/images_ext/scin/eksim/-5585694356558553861.jpg,eksim,0.664433,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-7327719726285041195.jpg,eksim,0.7354654,ditolak,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-5385363078483571059.jpg,eksim,0.39599258,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/2194676804291575959.jpg,eksim,0.63459134,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/8818467866023834874.jpg,eksim,0.523764,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-5303561896917410185.jpg,eksim,0.3908065,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/2015786501232861249.jpg,eksim,0.71502125,ditolak,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/2351708259605842110.jpg,eksim,0.5954666,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-5436801439030306050.jpg,eksim,0.77036035,ditolak,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-7455302269080614532.jpg,eksim,0.45547736,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/1235468610727528349.jpg,eksim,0.7110356,ditolak,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-8983451384190487339.jpg,eksim,0.39659727,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/3396135614317995918.jpg,eksim,0.4429642,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-2370427552192888875.jpg,eksim,0.3090344,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-4126715263123745816.jpg,eksim,0.5994978,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-5819370851064882925.jpg,eksim,0.42492467,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/6452571516539655170.jpg,eksim,0.298989,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/6426235072748873062.jpg,jamur (tinea),0.13289809,lolos,jamur (tinea),True
+ProjectML_Kulit/images_ext/scin/eksim/3041814759944506684.jpg,eksim,0.49030662,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/387057920669957143.jpg,eksim,0.5218587,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/7398836301890412764.jpg,eksim,0.494196,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/dermatitis seboroik/-8877845456614824276.jpg,dermatitis seboroik,0.43709278,lolos,dermatitis seboroik,True
+ProjectML_Kulit/images_ext/scin/dermatitis seboroik/1433958952540266520.jpg,dermatitis seboroik,0.63628155,peringatan,dermatitis seboroik,True
+ProjectML_Kulit/images_ext/scin/dermatitis seboroik/6788598053020136543.jpg,dermatitis seboroik,0.65982395,peringatan,dermatitis seboroik,True
+ProjectML_Kulit/images_ext/scin/eksim/-1487279598764450262.jpg,eksim,0.34372592,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/348648893331376928.jpg,eksim,0.5876019,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/4917406368489395452.jpg,jamur (tinea),0.6591158,peringatan,eksim,False
+ProjectML_Kulit/images_ext/scin/eksim/-2262809891586051574.jpg,eksim,0.6645366,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-8247766852758261010.jpg,eksim,0.62681645,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/1340877522828995354.jpg,eksim,0.57056874,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-8500170905733656840.jpg,eksim,0.6613275,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/7518962439947022924.jpg,eksim,0.6419141,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/1844783267320439523.jpg,jamur (tinea),0.4986897,lolos,eksim,False
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/6562895429148392810.jpg,jamur (tinea),0.31454563,lolos,eksim,False
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/890245323579798391.jpg,jamur (tinea),0.409697,lolos,eksim,False
+ProjectML_Kulit/images_ext/scin/psoriasis/-4387878168031721243.jpg,psoriasis,0.7333735,ditolak,psoriasis,True
+ProjectML_Kulit/images_ext/scin/psoriasis/-8914122025340168726.jpg,psoriasis,0.7522064,ditolak,psoriasis,True
+ProjectML_Kulit/images_ext/scin/psoriasis/7916549527449276941.jpg,psoriasis,0.7991807,ditolak,psoriasis,True
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/-4937708744703119052.jpg,jamur (tinea),0.737954,ditolak,eksim,False
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/-5186550649781875810.jpg,jamur (tinea),0.55398357,peringatan,jamur (tinea),True
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/4534129297077811279.jpg,jamur (tinea),0.3641417,lolos,jamur (tinea),True
+ProjectML_Kulit/images_ext/scin/psoriasis/-3715706815257709557.jpg,psoriasis,0.73380184,ditolak,eksim,False
+ProjectML_Kulit/images_ext/scin/psoriasis/7696689117428908725.jpg,psoriasis,0.5851075,peringatan,jamur (tinea),False
+ProjectML_Kulit/images_ext/scin/psoriasis/8215734151924472275.jpg,psoriasis,0.5073802,lolos,jamur (tinea),False
+ProjectML_Kulit/images_ext/scin/eksim/-2864613777793771222.jpg,eksim,0.39692354,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-7179944250348052903.jpg,eksim,0.4012972,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-4866206385258043774.jpg,eksim,0.6801683,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-3376925888490618855.jpg,eksim,0.2620396,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/4415498759330524593.jpg,eksim,0.77769846,ditolak,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/6232206426187065634.jpg,eksim,0.6512809,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/867514820499314695.jpg,eksim,0.5249372,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/psoriasis/5221022206957404585.jpg,psoriasis,0.7746795,ditolak,psoriasis,True
+ProjectML_Kulit/images_ext/scin/psoriasis/6525081194563600991.jpg,psoriasis,0.67143947,peringatan,jamur (tinea),False
+ProjectML_Kulit/images_ext/scin/psoriasis/-3462740509400916083.jpg,psoriasis,0.69281584,peringatan,psoriasis,True
+ProjectML_Kulit/images_ext/scin/psoriasis/-3672112169353359007.jpg,psoriasis,0.73000264,ditolak,psoriasis,True
+ProjectML_Kulit/images_ext/scin/psoriasis/-7509574689240125941.jpg,psoriasis,0.58455664,peringatan,eksim,False
+ProjectML_Kulit/images_ext/scin/eksim/-4066123629157567317.jpg,eksim,0.6178617,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/3464484999750120313.jpg,eksim,0.5824641,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-4714341773131742889.jpg,eksim,0.6875402,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/262312026683398078.jpg,eksim,0.7148123,ditolak,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-2844774690650130144.jpg,eksim,0.41117465,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-621787522718545414.jpg,eksim,0.4348514,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-8195592784620502255.jpg,eksim,0.45329773,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/psoriasis/-4545384043516507025.jpg,psoriasis,0.49348885,lolos,eksim,False
+ProjectML_Kulit/images_ext/scin/psoriasis/4996466932504717551.jpg,psoriasis,0.40305662,lolos,psoriasis,True
+ProjectML_Kulit/images_ext/scin/eksim/-3193028068058629771.jpg,eksim,0.51136476,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/-364154373276501459.jpg,jamur (tinea),0.4537878,lolos,eksim,False
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/-4765187259227023973.jpg,jamur (tinea),0.37540483,lolos,eksim,False
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/1124459451503686850.jpg,jamur (tinea),0.47047967,lolos,eksim,False
+ProjectML_Kulit/images_ext/scin/eksim/7810546855565179160.jpg,eksim,0.36159837,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/9190556274702426550.jpg,eksim,0.5634174,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-1389285495169670132.jpg,eksim,0.49192572,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/2285038803115437045.jpg,eksim,0.5907303,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/8776999472503933093.jpg,eksim,0.43270886,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-3300838075406312078.jpg,eksim,0.58994186,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/1348128985059204469.jpg,eksim,0.5938841,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/8989852283896041210.jpg,eksim,0.43717623,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/dermatitis seboroik/-4350785058303591747.jpg,dermatitis seboroik,0.39854497,lolos,dermatitis seboroik,True
+ProjectML_Kulit/images_ext/scin/dermatitis seboroik/-6246785189053882526.jpg,dermatitis seboroik,0.39066625,lolos,psoriasis,False
+ProjectML_Kulit/images_ext/scin/dermatitis seboroik/6179748076080093700.jpg,dermatitis seboroik,0.50426775,lolos,dermatitis seboroik,True
+ProjectML_Kulit/images_ext/scin/eksim/-3796420587199097151.jpg,eksim,0.2919327,lolos,jamur (tinea),False
+ProjectML_Kulit/images_ext/scin/eksim/2927436103858535186.jpg,eksim,0.21770167,lolos,jamur (tinea),False
+ProjectML_Kulit/images_ext/scin/eksim/8681306625887584552.jpg,eksim,0.25568068,lolos,jamur (tinea),False
+ProjectML_Kulit/images_ext/scin/eksim/6852359404630667928.jpg,eksim,0.65688825,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-1233886198250242183.jpg,eksim,0.1996066,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-6050634240540363674.jpg,eksim,0.26404947,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-2446371075135592847.jpg,eksim,0.6876094,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-7219597010345065107.jpg,eksim,0.8046997,ditolak,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/1360469701886435797.jpg,eksim,0.79996675,ditolak,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-2586434783203273300.jpg,eksim,0.32478333,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-7358627726010271489.jpg,eksim,0.47179508,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/4127654605376625453.jpg,eksim,0.17758632,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/7936931623873788776.jpg,eksim,0.26299912,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-1552485516831343050.jpg,eksim,0.5438751,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/2305782266588201159.jpg,eksim,0.52944285,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/8224859598218783812.jpg,eksim,0.7594557,ditolak,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-2919962940384238401.jpg,eksim,0.49458313,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/6392970153223976603.jpg,eksim,0.6225039,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/7137165278055001552.jpg,eksim,0.3750785,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/5601317951892375531.jpg,eksim,0.58780634,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-923054950838727613.jpg,eksim,0.55976623,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/2967422214128041718.jpg,eksim,0.35236925,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-1067701776636141108.jpg,eksim,0.70264804,ditolak,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-8777387090414987749.jpg,eksim,0.3443364,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/840490466332246453.jpg,eksim,0.57557017,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/3036449672348158586.jpg,eksim,0.5544085,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/9144708776812100913.jpg,eksim,0.51821226,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-1069928544911808619.jpg,eksim,0.48249114,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-1375753469531822079.jpg,eksim,0.56224924,peringatan,psoriasis,False
+ProjectML_Kulit/images_ext/scin/eksim/-3730319197749165846.jpg,eksim,0.5882442,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/-2236217581770445072.jpg,jamur (tinea),0.27434444,lolos,eksim,False
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/-6062430344900061391.jpg,jamur (tinea),0.5846859,peringatan,eksim,False
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/-8902160227641179797.jpg,jamur (tinea),0.3654257,lolos,jamur (tinea),True
+ProjectML_Kulit/images_ext/scin/eksim/-5665949552425967322.jpg,eksim,0.28688097,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-8378561516321812076.jpg,eksim,0.29422498,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/5387719994505219906.jpg,eksim,0.34963804,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/-1367082708485351334.jpg,jamur (tinea),0.6543708,peringatan,eksim,False
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/-336361439202523804.jpg,jamur (tinea),0.6628127,peringatan,eksim,False
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/-5666047124632357223.jpg,jamur (tinea),0.6898768,peringatan,eksim,False
+ProjectML_Kulit/images_ext/scin/eksim/4943233056358001391.jpg,eksim,0.7366377,ditolak,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/8080281084121986786.jpg,eksim,0.5635588,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-6241322428464148939.jpg,eksim,0.6297269,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-4464072633492818446.jpg,eksim,0.48969018,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/674915767807505490.jpg,eksim,0.54902554,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/7414013956444549648.jpg,eksim,0.47286427,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/4178776714672732978.jpg,jamur (tinea),0.3905716,lolos,jamur (tinea),True
+ProjectML_Kulit/images_ext/scin/eksim/4637981093780563997.jpg,eksim,0.76175344,ditolak,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-1468052965323478288.jpg,eksim,0.5638294,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/4176484932394784870.jpg,eksim,0.42314613,lolos,jamur (tinea),False
+ProjectML_Kulit/images_ext/scin/eksim/8119988496098366430.jpg,eksim,0.697911,ditolak,psoriasis,False
+ProjectML_Kulit/images_ext/scin/eksim/2852593862813573778.jpg,eksim,0.448825,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/3067216138573649753.jpg,eksim,0.37308538,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/-3443499009691532250.jpg,jamur (tinea),0.5130826,lolos,jamur (tinea),True
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/3630731220712902717.jpg,jamur (tinea),0.15447468,lolos,jamur (tinea),True
+ProjectML_Kulit/images_ext/scin/jamur (tinea)/8898861788754959017.jpg,jamur (tinea),0.21419919,lolos,jamur (tinea),True
+ProjectML_Kulit/images_ext/scin/eksim/-7924894911403946589.jpg,eksim,0.38675773,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/6456021302980464190.jpg,eksim,0.3658074,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/8531651954355692658.jpg,eksim,0.34188652,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-3960777895415462837.jpg,eksim,0.7688461,ditolak,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-7643304277082298715.jpg,eksim,0.4562093,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-9107413470822203358.jpg,eksim,0.5306783,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/6274168298656312080.jpg,eksim,0.25315917,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-862558295135857219.jpg,eksim,0.4340129,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/6837737674648343890.jpg,eksim,0.4741838,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/8795885615476833533.jpg,eksim,0.51746666,lolos,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/-7637867445705022563.jpg,eksim,0.34551853,lolos,psoriasis,False
+ProjectML_Kulit/images_ext/scin/eksim/-4308398826912860778.jpg,eksim,0.6830022,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/509954653626260883.jpg,eksim,0.5940392,peringatan,eksim,True
+ProjectML_Kulit/images_ext/scin/eksim/724924647087331057.jpg,eksim,0.69009316,peringatan,eksim,True
