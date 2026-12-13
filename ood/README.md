@@ -33,6 +33,23 @@ Deep Nearest Neighbors*, ICML 2022). Ada dua ambang:
 - Penyakit kulit di luar empat kelas jarang ditolak, karena tampak seperti lesi
   kulit; sebagian besar hanya mendapat peringatan.
 
+## Pada foto ponsel (SCIN)
+
+`python ood/uji_scin.py` menjalankan penjaga yang sama pada foto SCIN (hasil di
+`results/ood/ringkasan_penjaga_scin_test.csv` dan `skor_scin_per_foto_test.csv`).
+Ambang dari foto atlas ternyata kurang cocok untuk foto ponsel. Pada 218 foto uji SCIN:
+
+| Status | n | Persen | Benar ditebak model final |
+|---|---:|---:|---:|
+| Biasa | 116 | 53,2% | 90 (77,6%) |
+| Dengan peringatan | 78 | 35,8% | 58 (74,4%) |
+| Ditolak | 24 | 11,0% | 21 (87,5%) |
+
+Sekitar sepersepuluh foto ponsel ditolak, padahal 21 dari 24 foto itu ditebak benar.
+Peringatan di foto ponsel juga tidak memisahkan foto yang benar dan salah (74,4% lawan
+77,6%), tidak seperti di SD-198. Bank fitur dibangun ulang dari 533 foto latih SD-198
+bila `models/feature_bank_convnext_tiny_s2.npz` tidak ada.
+
 ## Menjalankan
 
 ```
